@@ -1,3 +1,16 @@
+<!-- skiaform:start -->
+# Skiaform Markup
+
+PDF markup for architects, from [Skiaform](https://skiaform.com/). Skiaform Markup is a rebranded fork of
+[Open PDF Studio](https://github.com/OpenAEC-Foundation/open-pdf-studio) by the OpenAEC Foundation, used and
+modified under the GNU LGPL v3 or later (see `LICENSE.md` and `LICENSING.md`). All credit for the core editor
+goes to the Open PDF Studio contributors; Skiaform's changes are in `skiaform/` and on the `skiaform` branch.
+
+The upstream README follows.
+
+---
+<!-- skiaform:end -->
+
 **English** · [Nederlands](README.nl.md)
 
 <div align="center">
