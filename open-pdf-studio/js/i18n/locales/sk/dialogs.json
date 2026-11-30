@@ -35,7 +35,7 @@
   "printQueue": {
     "toolbarLabel": "Akcie tlačových úloh",
     "openInStudio": "Otvoriť v Studio",
-    "openInStudioTip": "Otvoriť vybranú úlohu v Open PDF Studio (Enter alebo dvojité kliknutie). Viaceré vybrané úlohy sa otvoria ako jeden zlúčený dokument.",
+    "openInStudioTip": "Otvoriť vybranú úlohu v Skiaform Markup (Enter alebo dvojité kliknutie). Viaceré vybrané úlohy sa otvoria ako jeden zlúčený dokument.",
     "mergeSelected": "Zlúčiť vybrané…",
     "mergeSelectedTip": "Zlúčiť vybrané úlohy v poradí zoznamu do jedného PDF a uložiť ho",
     "saveAs": "Uložiť ako…",
@@ -75,11 +75,11 @@
     "adding": "Pridávajú sa súbory PDF…",
     "saving": "Ukladá sa…",
     "merging": "Zlučuje sa {{done}} z {{count}}…",
-    "opening": "Otvára sa v Open PDF Studio…",
+    "opening": "Otvára sa v Skiaform Markup…",
     "deleting": "Odstraňuje sa…",
     "saved": "Uložené ako {{name}}",
     "merged": "Zlúčené a uložené ako {{name}}",
-    "opened": "Otvorené v Open PDF Studio",
+    "opened": "Otvorené v Skiaform Markup",
     "deleted": "Odstránené: {{count}}",
     "failed": "Zlyhalo: {{message}}",
     "mergedFileName": "Zlúčené",
@@ -457,7 +457,7 @@
   },
   "update": {
     "title": "Aktualizácia softvéru",
-    "newVersionAvailable": "K dispozícii je nová verzia Open PDF Studio.",
+    "newVersionAvailable": "K dispozícii je nová verzia Skiaform Markup.",
     "currentVersion": "Aktuálna verzia:",
     "newVersion": "Nová verzia:",
     "releaseNotes": "Poznámky k vydaniu:",
@@ -644,7 +644,7 @@
   },
   "defaultPdfApp": {
     "title": "Predvolená PDF aplikácia",
-    "message": "Open PDF Studio nie je nastavený ako predvolená aplikácia na otváranie PDF súborov. Chcete ho nastaviť ako predvolený?",
+    "message": "Skiaform Markup nie je nastavený ako predvolená aplikácia na otváranie PDF súborov. Chcete ho nastaviť ako predvolený?",
     "setAsDefault": "Nastaviť ako predvolený",
     "dontAskAgain": "Už sa nepýtať",
     "notNow": "Teraz nie"
@@ -1383,7 +1383,7 @@
   "recovery": {
     "title": "Obnoviť neuloženú prácu",
     "menu": "Recover unsaved work ({{count}})…",
-    "intro": "Open PDF Studio sa naposledy neukončil normálne. Neuložená práca z týchto dokumentov bola zachovaná:",
+    "intro": "Skiaform Markup sa naposledy neukončil normálne. Neuložená práca z týchto dokumentov bola zachovaná:",
     "savedAt": "Zachované {{time}}",
     "pages": "Strany: {{count}}",
     "untitled": "Dokument bez názvu",
@@ -1404,7 +1404,7 @@
     "deleteFailed": "Odstránenie zlyhalo: {{error}}",
     "tabLabel": "obnovené",
     "tabTip": "Obnovené po neočakávanom ukončení. Uloženie zapisuje do pôvodného súboru.",
-    "reloadStopped": "Okno Open PDF Studio niekoľkokrát po sebe prestalo fungovať a už sa automaticky znova nenačíta. Uložte svoju prácu a aplikáciu reštartujte."
+    "reloadStopped": "Okno Skiaform Markup niekoľkokrát po sebe prestalo fungovať a už sa automaticky znova nenačíta. Uložte svoju prácu a aplikáciu reštartujte."
   },
   "protectPdf": {
     "title": "Zabezpečenie dokumentu",
@@ -1996,7 +1996,7 @@
       "routing": "Routing",
       "howToRespond": "Reply to this mail with \"Approved\" or \"Rejected\" and keep {{ref}} in the subject.",
       "howToSign": "Signers: return the signed PDF and keep {{ref}} in the file name.",
-      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Open PDF Studio; it is not a legally binding signature service and does not verify identities."
+      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Skiaform Markup; it is not a legally binding signature service and does not verify identities."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Enable the provider first.",
@@ -2607,7 +2607,7 @@
   "virusNotice": {
     "title": "About virus scanner warnings",
     "menu": "Virus scanner warning?",
-    "intro": "A virus scanner sometimes gives a warning about the installer of Open PDF Studio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
+    "intro": "A virus scanner sometimes gives a warning about the installer of Skiaform Markup or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
     "signed": "For downloads from our official release page this is a false alarm: those files are digitally signed.",
     "action": "Do you get such a warning? Leave your virus scanner switched on and send the warning to us. We report it to the maker of the scanner, so that the warning goes away.",
     "include": "Please include the name of the virus scanner, the name of the detection and the file name.",

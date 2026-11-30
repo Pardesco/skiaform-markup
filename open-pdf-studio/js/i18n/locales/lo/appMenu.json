@@ -15,18 +15,18 @@
   "closeAll": "ປິດທັງໝົດ",
   "aboutPanel": {
     "title": "ກ່ຽວກັບ",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "ໂປຣແກຣມແກ້ໄຂ PDF ແບບມືອາຊີບ, ຟຣີ ແລະ ເປັນໂອເພນຊອດ.",
     "description": "ເບິ່ງ, ບັນທຶກໂນ້ດ, ແກ້ໄຂ ແລະ ຈັດການເອກະສານ PDF ດ້ວຍເຄື່ອງມືຄົບຊຸດທີ່ສ້າງຂຶ້ນບົນມາດຕະຖານເປີດ. ບໍ່ມີຄ່າສະໝັກລາຍເດືອນ, ບໍ່ມີຄ່າລິຂະສິດ, ບໍ່ມີການຜູກມັດຈາກຜູ້ໃຫ້ບໍລິການ.",
     "featureFree": "ຟຣີຕະຫຼອດໄປ, ບໍ່ມີຄ່າສະໝັກໃຊ້ງານ",
     "featureOpen": "ໂອເພນຊອດ, ໂຄ້ດໂປ່ງໃສກວດສອບໄດ້",
     "featureNoLock": "ບໍ່ຜູກມັດກັບຜູ້ໃຫ້ບໍລິການ, ນຳໃຊ້ຮູບແບບເປີດ",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "ພັດທະນາ, ສະໜັບສະໜູນ ແລະ ສົ່ງເສີມຊອບແວໂອເພນຊອດສຳລັບຂະແໜງການກໍ່ສ້າງ ແລະ ອື່ນໆ. ລາຄາໂປ່ງໃສ, ໂຄ້ດໂປ່ງໃສ.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "website": "ເວັບໄຊ",
     "contact": "ຕິດຕໍ່",
-    "copyright": "© 2026 OpenAEC Foundation",
-    "license": "ພາຍໃຕ້ສັນຍາອະນຸຍາດ MIT. ນຳໃຊ້ໄດ້ຟຣີທັງສ່ວນຕົວ ແລະ ທຸລະກິດ.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "version": "ເວີຊັນ"
   },
   "whatsNew": {

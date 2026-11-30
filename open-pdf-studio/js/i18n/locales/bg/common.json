@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "Файлът не можа да бъде прочетен от хранилището. Опитайте отново.",
   "hostInvalidPdf": "{{name}} не е валиден PDF файл и не можа да бъде отворен.",
-  "hostNoContact": "Страницата около Open PDF Studio не отговаря, затова файловете не могат да се отварят или записват. Презаредете страницата и опитайте отново.",
+  "hostNoContact": "Страницата около Skiaform Markup не отговаря, затова файловете не могат да се отварят или записват. Презаредете страницата и опитайте отново.",
   "hostSaveConflict": "Някой друг е записал този файл междувременно. Вашите промени са записани като отделно копие: {{name}}. Следващите записвания отиват в това копие.",
   "hostSaveNotLocked": "Този файл не е резервиран за вас, така че други могат да го променят едновременно. Вашите промени се записват като нови версии; нищо не се презаписва.",
   "hostReadOnlySave": "Този файл е отворен само за четене, така че промените не могат да бъдат записани в него. Използвайте „Запиши като“, за да изтеглите копие.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Невалиден диапазон от страници. Моля, въведете валидни номера на страници.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "Няма избран PDF",
   "noDocumentsHint": "Натиснете \"Отвори PDF\", за да прегледате и анотирате PDF",
   "solid": "Плътна",
@@ -357,7 +357,7 @@
     "fileAssoc": "Този преносим вариант не е регистриран в Windows. За да отваряте PDF файлове с него, щракнете с десния бутон върху PDF, изберете Отваряне с > Избор на друго приложение и посочете open-pdf-studio.exe в тази папка.",
     "explorerThumbnails": "Миниатюрите на PDF във File Explorer са налични само в инсталираната версия.",
     "virtualPrinter": "Виртуалният принтер е наличен само в инсталираната версия: той се добавя към Windows с администраторски права.",
-    "notWritable": "Open PDF Studio не може да записва в папката {{dir}}, затова този път настройките ви се съхраняват в потребителския ви профил. Преместете преносимата папка на място с право на запис, например USB памет или папката Документи."
+    "notWritable": "Skiaform Markup не може да записва в папката {{dir}}, затова този път настройките ви се съхраняват в потребителския ви профил. Преместете преносимата папка на място с право на запис, например USB памет или папката Документи."
   },
   "protectedPdfNoPrint": "Правата на този документ не позволяват печат.",
   "share": {

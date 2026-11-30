@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "แอปพลิเคชัน PDF เริ่มต้น",
     "currentDefault": "ค่าเริ่มต้นปัจจุบัน:",
-    "setDefault": "ตั้ง Open PDF Studio เป็นตัวอ่าน PDF เริ่มต้น",
-    "setDefaultHelp": "การดำเนินการนี้จะเปิดการตั้งค่าระบบของคุณ ซึ่งคุณสามารถเลือก Open PDF Studio เป็นแอปพลิเคชันเริ่มต้นสำหรับเปิดไฟล์ PDF",
-    "windowsInstructions": "เปิดการตั้งค่า Windows แล้ว\n\nเพื่อตั้ง Open PDF Studio เป็นค่าเริ่มต้น:\n1. เลื่อนลงไปที่ \"เลือกแอปเริ่มต้นตามประเภทไฟล์\"\n2. ค้นหา .pdf\n3. คลิกและเลือก Open PDF Studio",
+    "setDefault": "ตั้ง Skiaform Markup เป็นตัวอ่าน PDF เริ่มต้น",
+    "setDefaultHelp": "การดำเนินการนี้จะเปิดการตั้งค่าระบบของคุณ ซึ่งคุณสามารถเลือก Skiaform Markup เป็นแอปพลิเคชันเริ่มต้นสำหรับเปิดไฟล์ PDF",
+    "windowsInstructions": "เปิดการตั้งค่า Windows แล้ว\n\nเพื่อตั้ง Skiaform Markup เป็นค่าเริ่มต้น:\n1. เลื่อนลงไปที่ \"เลือกแอปเริ่มต้นตามประเภทไฟล์\"\n2. ค้นหา .pdf\n3. คลิกและเลือก Skiaform Markup",
     "windowsFailed": "ไม่สามารถเปิดการตั้งค่า Windows ได้\n\nกรุณาเปิดการตั้งค่า > แอป > แอปเริ่มต้น ด้วยตนเอง",
-    "macInstructions": "เพื่อตั้ง Open PDF Studio เป็นตัวอ่าน PDF เริ่มต้นบน macOS:\n\n1. คลิกขวาที่ไฟล์ PDF ใดก็ได้ใน Finder\n2. เลือก \"ดูข้อมูล\"\n3. ภายใต้ \"เปิดด้วย\" เลือก Open PDF Studio\n4. คลิก \"เปลี่ยนทั้งหมด...\"",
-    "linuxInstructions": "เพื่อตั้ง Open PDF Studio เป็นตัวอ่าน PDF เริ่มต้นบน Linux:\n\nรันในเทอร์มินัล:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "เพื่อตั้ง Skiaform Markup เป็นตัวอ่าน PDF เริ่มต้นบน macOS:\n\n1. คลิกขวาที่ไฟล์ PDF ใดก็ได้ใน Finder\n2. เลือก \"ดูข้อมูล\"\n3. ภายใต้ \"เปิดด้วย\" เลือก Skiaform Markup\n4. คลิก \"เปลี่ยนทั้งหมด...\"",
+    "linuxInstructions": "เพื่อตั้ง Skiaform Markup เป็นตัวอ่าน PDF เริ่มต้นบน Linux:\n\nรันในเทอร์มินัล:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "ตรวจสอบ Finder > ดูข้อมูล",
     "notSet": "ยังไม่ได้ตั้งค่า",
     "chosenInSystemSettings": "เลือกไว้ในการตั้งค่าระบบ",
-    "sandboxInstructions": "Open PDF Studio ทำงานเป็นแพ็กเกจ {{package}} และไม่สามารถเปลี่ยนแอป PDF เริ่มต้นได้เอง\n\nเลือก Open PDF Studio ในการตั้งค่าระบบที่หัวข้อแอปพลิเคชันเริ่มต้น หรือคลิกขวาที่ไฟล์ PDF แล้วใช้ เปิดด้วย",
-    "xdgMimeMissing": "ไม่ได้ติดตั้ง xdg-mime (แพ็กเกจ xdg-utils) จึงไม่สามารถตั้งค่าแอป PDF เริ่มต้นจากที่นี่ได้\n\nติดตั้ง xdg-utils หรือเลือก Open PDF Studio ในการตั้งค่าระบบที่หัวข้อแอปพลิเคชันเริ่มต้น",
-    "linuxDone": "ตอนนี้ Open PDF Studio เป็นแอปเริ่มต้นสำหรับไฟล์ PDF แล้ว",
-    "linuxFailed": "ไม่สามารถตั้ง Open PDF Studio เป็นแอป PDF เริ่มต้นได้\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup ทำงานเป็นแพ็กเกจ {{package}} และไม่สามารถเปลี่ยนแอป PDF เริ่มต้นได้เอง\n\nเลือก Skiaform Markup ในการตั้งค่าระบบที่หัวข้อแอปพลิเคชันเริ่มต้น หรือคลิกขวาที่ไฟล์ PDF แล้วใช้ เปิดด้วย",
+    "xdgMimeMissing": "ไม่ได้ติดตั้ง xdg-mime (แพ็กเกจ xdg-utils) จึงไม่สามารถตั้งค่าแอป PDF เริ่มต้นจากที่นี่ได้\n\nติดตั้ง xdg-utils หรือเลือก Skiaform Markup ในการตั้งค่าระบบที่หัวข้อแอปพลิเคชันเริ่มต้น",
+    "linuxDone": "ตอนนี้ Skiaform Markup เป็นแอปเริ่มต้นสำหรับไฟล์ PDF แล้ว",
+    "linuxFailed": "ไม่สามารถตั้ง Skiaform Markup เป็นแอป PDF เริ่มต้นได้\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "ตัวสำรวจไฟล์",
@@ -251,7 +251,7 @@
     "otherHandler": "ขณะนี้ภาพขนาดย่อของ PDF มาจาก {{name}}",
     "defaultApp": "แอป PDF เริ่มต้นของคุณแสดงภาพขนาดย่อของตัวเอง ({{name}}) Windows จะใช้ภาพเหล่านั้นตราบใดที่แอปนั้นยังเป็นแอป PDF เริ่มต้นของคุณ",
     "replaceTitle": "ภาพขนาดย่อของ PDF",
-    "replaceConfirm": "{{name}} มีภาพขนาดย่อของ PDF ในตัวสำรวจไฟล์อยู่แล้ว\n\nต้องการแสดงภาพขนาดย่อจาก Open PDF Studio แทนสำหรับบัญชี Windows ของคุณหรือไม่ การปิดตัวเลือกนี้จะคืนภาพขนาดย่อเดิม",
+    "replaceConfirm": "{{name}} มีภาพขนาดย่อของ PDF ในตัวสำรวจไฟล์อยู่แล้ว\n\nต้องการแสดงภาพขนาดย่อจาก Skiaform Markup แทนสำหรับบัญชี Windows ของคุณหรือไม่ การปิดตัวเลือกนี้จะคืนภาพขนาดย่อเดิม",
     "failed": "ไม่สามารถเปลี่ยนการตั้งค่าภาพขนาดย่อของตัวสำรวจไฟล์ได้"
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "ไม่สามารถอ่านสถานะของเครื่องพิมพ์ได้",
     "howTitle": "วิธีการทำงาน",
     "how1": "ในโปรแกรมใดก็ได้ ให้เลือกพิมพ์แล้วเลือก {{printer}}",
-    "how2": "งานพิมพ์จะแสดงในหน้าต่างเครื่องพิมพ์ของ Open PDF Studio",
+    "how2": "งานพิมพ์จะแสดงในหน้าต่างเครื่องพิมพ์ของ Skiaform Markup",
     "how3": "ดูตัวอย่าง จัดลำดับใหม่ รวม และบันทึกงานเป็น PDF เดียว หรือเปิดใน Studio",
     "openWindow": "เปิดหน้าต่างเครื่องพิมพ์",
     "openWindowTip": "แสดงงานพิมพ์ที่ดักจับไว้"

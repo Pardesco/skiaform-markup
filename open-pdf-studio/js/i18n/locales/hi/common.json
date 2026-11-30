@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "फ़ाइल को स्टोरेज से पढ़ा नहीं जा सका। फिर से प्रयास करें।",
   "hostInvalidPdf": "{{name}} मान्य PDF फ़ाइल नहीं है और उसे खोला नहीं जा सका।",
-  "hostNoContact": "Open PDF Studio वाला पेज जवाब नहीं दे रहा है, इसलिए फ़ाइलें न खोली जा सकती हैं न सहेजी जा सकती हैं। पेज फिर से लोड करें और फिर से प्रयास करें।",
+  "hostNoContact": "Skiaform Markup वाला पेज जवाब नहीं दे रहा है, इसलिए फ़ाइलें न खोली जा सकती हैं न सहेजी जा सकती हैं। पेज फिर से लोड करें और फिर से प्रयास करें।",
   "hostSaveConflict": "इस बीच किसी और ने यह फ़ाइल सहेज ली। आपके बदलाव एक अलग प्रति के रूप में सहेजे गए: {{name}}। आगे की बचतें उसी प्रति में होंगी।",
   "hostSaveNotLocked": "यह फ़ाइल आपके लिए आरक्षित नहीं है, इसलिए दूसरे भी इसे एक ही समय में बदल सकते हैं। आपके बदलाव नए संस्करणों के रूप में सहेजे जाते हैं; कुछ भी अधिलेखित नहीं होता।",
   "hostReadOnlySave": "यह फ़ाइल केवल पढ़ने के लिए खुली है, इसलिए इसमें बदलाव सहेजे नहीं जा सकते। प्रति डाउनलोड करने के लिए \"इस रूप में सहेजें\" का उपयोग करें।",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "अमान्य पृष्ठ सीमा। कृपया वैध पृष्ठ संख्या दर्ज करें।",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "कोई PDF चयनित नहीं",
   "noDocumentsHint": "PDF ब्राउज़ करने और एनोटेट करने के लिए \"PDF खोलें\" पर क्लिक करें",
   "solid": "ठोस",
@@ -357,7 +357,7 @@
     "fileAssoc": "यह पोर्टेबल प्रति Windows में पंजीकृत नहीं है। इससे PDF फ़ाइलें खोलने के लिए किसी PDF पर राइट-क्लिक करें, इसके साथ खोलें > कोई अन्य ऐप चुनें चुनें, और इस फ़ोल्डर में open-pdf-studio.exe चुनें।",
     "explorerThumbnails": "फ़ाइल एक्सप्लोरर में PDF थंबनेल केवल इंस्टॉल किए गए संस्करण में उपलब्ध हैं।",
     "virtualPrinter": "वर्चुअल प्रिंटर केवल इंस्टॉल किए गए संस्करण में उपलब्ध है: इसे व्यवस्थापक अधिकारों के साथ Windows में जोड़ा जाता है।",
-    "notWritable": "Open PDF Studio फ़ोल्डर {{dir}} में नहीं लिख सकता, इसलिए इस बार आपकी सेटिंग्स आपकी उपयोगकर्ता प्रोफ़ाइल में संग्रहीत हैं। पोर्टेबल फ़ोल्डर को किसी लिखने योग्य स्थान, जैसे USB ड्राइव या अपने Documents फ़ोल्डर, में ले जाएँ।"
+    "notWritable": "Skiaform Markup फ़ोल्डर {{dir}} में नहीं लिख सकता, इसलिए इस बार आपकी सेटिंग्स आपकी उपयोगकर्ता प्रोफ़ाइल में संग्रहीत हैं। पोर्टेबल फ़ोल्डर को किसी लिखने योग्य स्थान, जैसे USB ड्राइव या अपने Documents फ़ोल्डर, में ले जाएँ।"
   },
   "protectedPdfNoPrint": "इस दस्तावेज़ की अनुमतियाँ प्रिंट करने की अनुमति नहीं देतीं।",
   "share": {

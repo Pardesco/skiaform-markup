@@ -15,18 +15,18 @@
   "closeAll": "Luk alle",
   "aboutPanel": {
     "title": "Om",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT uden lænker",
     "description": "Et professionelt PDF-redigeringsprogram til visning, annotering og redigering af PDF-dokumenter. Bygget med open source-teknologier.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Fra latin \"at dele og fordele\" - vi befrier virksomheder fra leverandørlås gennem professionelle open source-løsninger. Gennemsigtige priser, gennemsigtig kode.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Gratis for altid, ingen abonnementer",
     "featureOpen": "Open source, gennemsigtig kode",
     "featureNoLock": "Ingen leverandørlås, åbne formater",
-    "license": "Licenseret under MIT. Gratis til personlig og kommerciel brug.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Hjemmeside",
     "contact": "Kontakt",
-    "copyright": "© 2026 OpenAEC Foundation. Licenseret under MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Version"
   },
   "whatsNew": {

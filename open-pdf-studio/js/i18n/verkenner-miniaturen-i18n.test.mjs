@@ -50,7 +50,7 @@ test('de invulplek {{name}} staat waar het Engels hem heeft, en nergens anders',
 test('de vraag noemt de productnaam en houdt de witregel', () => {
   for (const taal of readdirSync(LOCALES)) {
     const d = lees(taal).explorerThumbnails;
-    assert.match(d.replaceConfirm, /Open PDF Studio/, taal);
+    assert.match(d.replaceConfirm, /Skiaform Markup/, taal);
     assert.match(d.replaceConfirm, /\n\n/, taal);
   }
 });

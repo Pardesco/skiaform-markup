@@ -28,7 +28,7 @@ ACCENT = (0xD9, 0x77, 0x06)  # --theme-accent
 WHITE = (0xFF, 0xFF, 0xFF)
 MUTED = (0xB4, 0xB4, 0xBA)
 
-PRODUCT = "Open PDF Studio"
+PRODUCT = "Skiaform Markup"
 
 # DPI -> (sidebar width, sidebar height, header width, header height) in px.
 SIZES = {
@@ -87,7 +87,7 @@ def sidebar(dpi, width, height):
     )
 
     y += rule_h + gap_tag
-    tag = "OpenAEC Foundation"
+    tag = "Skiaform"
     w = text_width(draw, tag, tag_font)
     draw.text(((width - w) / 2, y), tag, font=tag_font, fill=MUTED)
     return img

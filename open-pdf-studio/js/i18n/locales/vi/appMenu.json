@@ -15,18 +15,18 @@
   "closeAll": "Đóng tất cả",
   "aboutPanel": {
     "title": "Giới thiệu",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "CNTT Không Xiềng Xích",
     "description": "Trình biên tập PDF chuyên nghiệp để xem, chú thích và chỉnh sửa tài liệu PDF. Được xây dựng bằng công nghệ mã nguồn mở.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Từ tiếng Latin \"chia sẻ và phân phối\" - chúng tôi giải phóng doanh nghiệp khỏi sự phụ thuộc vào nhà cung cấp thông qua các giải pháp mã nguồn mở chuyên nghiệp. Giá cả minh bạch, mã nguồn minh bạch.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Miễn phí mãi mãi, không cần đăng ký",
     "featureOpen": "Mã nguồn mở, mã nguồn minh bạch",
     "featureNoLock": "Không phụ thuộc nhà cung cấp, định dạng mở",
-    "license": "Được cấp phép theo MIT. Miễn phí cho sử dụng cá nhân và thương mại.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Trang web",
     "contact": "Liên hệ",
-    "copyright": "© 2026 OpenAEC Foundation. Giấy phép MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Phiên bản"
   },
   "whatsNew": {

@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "Faili haikuweza kusomwa kutoka kwenye hifadhi. Jaribu tena.",
   "hostInvalidPdf": "{{name}} si faili halali ya PDF na haikuweza kufunguliwa.",
-  "hostNoContact": "Ukurasa unaozunguka Open PDF Studio haujibu, kwa hivyo faili haziwezi kufunguliwa wala kuhifadhiwa. Pakia upya ukurasa kisha ujaribu tena.",
+  "hostNoContact": "Ukurasa unaozunguka Skiaform Markup haujibu, kwa hivyo faili haziwezi kufunguliwa wala kuhifadhiwa. Pakia upya ukurasa kisha ujaribu tena.",
   "hostSaveConflict": "Mtu mwingine amehifadhi faili hili wakati huo huo. Mabadiliko yako yamehifadhiwa kama nakala tofauti: {{name}}. Uhifadhi unaofuata utaenda kwenye nakala hiyo.",
   "hostSaveNotLocked": "Faili hili halijahifadhiwa kwa ajili yako pekee, kwa hiyo wengine wanaweza kulibadilisha wakati huo huo. Mabadiliko yako yanahifadhiwa kama matoleo mapya; hakuna kinachoandikwa juu.",
   "hostReadOnlySave": "Faili hili limefunguliwa kwa kusoma tu, kwa hiyo mabadiliko hayawezi kuhifadhiwa ndani yake. Tumia Hifadhi Kama ili kupakua nakala.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Masafa ya kurasa si sahihi. Tafadhali ingiza nambari sahihi za kurasa.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "Hakuna PDF Iliyochaguliwa",
   "noDocumentsHint": "Bofya \"Fungua PDF\" ili kuvinjari na kuandika maoni kwenye PDF",
   "solid": "Imara",
@@ -357,7 +357,7 @@
     "fileAssoc": "Nakala hii inayobebeka haijasajiliwa kwenye Windows. Ili kufungua faili za PDF nayo, bofya kulia PDF, chagua Fungua kwa > Chagua programu nyingine, kisha uchague open-pdf-studio.exe katika folda hii.",
     "explorerThumbnails": "Vijipicha vya PDF katika File Explorer vinapatikana tu katika toleo lililosakinishwa.",
     "virtualPrinter": "Printa pepe inapatikana tu katika toleo lililosakinishwa: huongezwa kwenye Windows kwa haki za msimamizi.",
-    "notWritable": "Open PDF Studio haiwezi kuandika kwenye folda {{dir}}, kwa hiyo mara hii mipangilio yako imehifadhiwa kwenye wasifu wako wa mtumiaji. Hamisha folda inayobebeka hadi mahali panapoweza kuandikwa, kama diski ya USB au folda yako ya Documents."
+    "notWritable": "Skiaform Markup haiwezi kuandika kwenye folda {{dir}}, kwa hiyo mara hii mipangilio yako imehifadhiwa kwenye wasifu wako wa mtumiaji. Hamisha folda inayobebeka hadi mahali panapoweza kuandikwa, kama diski ya USB au folda yako ya Documents."
   },
   "protectedPdfNoPrint": "Ruhusa za hati hii haziruhusu kuchapisha.",
   "share": {

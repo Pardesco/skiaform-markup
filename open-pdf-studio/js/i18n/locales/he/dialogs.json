@@ -35,7 +35,7 @@
   "printQueue": {
     "toolbarLabel": "פעולות על עבודות הדפסה",
     "openInStudio": "פתיחה ב-Studio",
-    "openInStudioTip": "פתיחת העבודה שנבחרה ב-Open PDF Studio (Enter או לחיצה כפולה). כמה עבודות שנבחרו ייפתחו כמסמך ממוזג אחד.",
+    "openInStudioTip": "פתיחת העבודה שנבחרה ב-Skiaform Markup (Enter או לחיצה כפולה). כמה עבודות שנבחרו ייפתחו כמסמך ממוזג אחד.",
     "mergeSelected": "מיזוג הנבחרים…",
     "mergeSelectedTip": "מיזוג העבודות שנבחרו, לפי סדר הרשימה, לקובץ PDF אחד ושמירתו",
     "saveAs": "שמירה בשם…",
@@ -75,11 +75,11 @@
     "adding": "מוסיף קובצי PDF…",
     "saving": "שומר…",
     "merging": "ממזג {{done}} מתוך {{count}}…",
-    "opening": "פותח ב-Open PDF Studio…",
+    "opening": "פותח ב-Skiaform Markup…",
     "deleting": "מוחק…",
     "saved": "נשמר בשם {{name}}",
     "merged": "מוזג ונשמר בשם {{name}}",
-    "opened": "נפתח ב-Open PDF Studio",
+    "opened": "נפתח ב-Skiaform Markup",
     "deleted": "נמחקו: {{count}}",
     "failed": "נכשל: {{message}}",
     "mergedFileName": "ממוזג",
@@ -457,7 +457,7 @@
   },
   "update": {
     "title": "עדכון תוכנה",
-    "newVersionAvailable": "גרסה חדשה של Open PDF Studio זמינה.",
+    "newVersionAvailable": "גרסה חדשה של Skiaform Markup זמינה.",
     "currentVersion": "גרסה נוכחית:",
     "newVersion": "גרסה חדשה:",
     "releaseNotes": "הערות שחרור:",
@@ -644,7 +644,7 @@
   },
   "defaultPdfApp": {
     "title": "יישום PDF ברירת מחדל",
-    "message": "Open PDF Studio אינו מוגדר כיישום ברירת המחדל לפתיחת קבצי PDF. האם ברצונך להגדיר אותו כברירת מחדל?",
+    "message": "Skiaform Markup אינו מוגדר כיישום ברירת המחדל לפתיחת קבצי PDF. האם ברצונך להגדיר אותו כברירת מחדל?",
     "setAsDefault": "הגדר כברירת מחדל",
     "dontAskAgain": "אל תשאל שוב",
     "notNow": "לא כעת"
@@ -1383,7 +1383,7 @@
   "recovery": {
     "title": "שחזור עבודה שלא נשמרה",
     "menu": "Recover unsaved work ({{count}})…",
-    "intro": "Open PDF Studio לא נסגר כרגיל בפעם הקודמת. עבודה שלא נשמרה במסמכים אלה נשמרה בצד:",
+    "intro": "Skiaform Markup לא נסגר כרגיל בפעם הקודמת. עבודה שלא נשמרה במסמכים אלה נשמרה בצד:",
     "savedAt": "נשמר ב-{{time}}",
     "pages": "עמודים: {{count}}",
     "untitled": "מסמך ללא שם",
@@ -1404,7 +1404,7 @@
     "deleteFailed": "המחיקה נכשלה: {{error}}",
     "tabLabel": "שוחזר",
     "tabTip": "שוחזר לאחר סגירה בלתי צפויה. השמירה כותבת לקובץ המקורי.",
-    "reloadStopped": "החלון של Open PDF Studio הפסיק לפעול כמה פעמים ברציפות ואינו נטען עוד מחדש באופן אוטומטי. שמור את עבודתך והפעל מחדש את היישום."
+    "reloadStopped": "החלון של Skiaform Markup הפסיק לפעול כמה פעמים ברציפות ואינו נטען עוד מחדש באופן אוטומטי. שמור את עבודתך והפעל מחדש את היישום."
   },
   "protectPdf": {
     "title": "אבטחת מסמך",
@@ -1996,7 +1996,7 @@
       "routing": "Routing",
       "howToRespond": "Reply to this mail with \"Approved\" or \"Rejected\" and keep {{ref}} in the subject.",
       "howToSign": "Signers: return the signed PDF and keep {{ref}} in the file name.",
-      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Open PDF Studio; it is not a legally binding signature service and does not verify identities."
+      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Skiaform Markup; it is not a legally binding signature service and does not verify identities."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Enable the provider first.",
@@ -2607,7 +2607,7 @@
   "virusNotice": {
     "title": "About virus scanner warnings",
     "menu": "Virus scanner warning?",
-    "intro": "A virus scanner sometimes gives a warning about the installer of Open PDF Studio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
+    "intro": "A virus scanner sometimes gives a warning about the installer of Skiaform Markup or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
     "signed": "For downloads from our official release page this is a false alarm: those files are digitally signed.",
     "action": "Do you get such a warning? Leave your virus scanner switched on and send the warning to us. We report it to the maker of the scanner, so that the warning goes away.",
     "include": "Please include the name of the virus scanner, the name of the detection and the file name.",

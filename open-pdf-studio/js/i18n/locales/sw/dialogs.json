@@ -35,7 +35,7 @@
   "printQueue": {
     "toolbarLabel": "Vitendo vya kazi ya uchapishaji",
     "openInStudio": "Fungua katika Studio",
-    "openInStudioTip": "Fungua kazi iliyochaguliwa katika Open PDF Studio (Enter au bofya mara mbili). Kazi kadhaa zilizochaguliwa hufunguka kama hati moja iliyounganishwa.",
+    "openInStudioTip": "Fungua kazi iliyochaguliwa katika Skiaform Markup (Enter au bofya mara mbili). Kazi kadhaa zilizochaguliwa hufunguka kama hati moja iliyounganishwa.",
     "mergeSelected": "Unganisha zilizochaguliwa…",
     "mergeSelectedTip": "Unganisha kazi zilizochaguliwa, kwa mpangilio wa orodha, kuwa PDF moja na uihifadhi",
     "saveAs": "Hifadhi kama…",
@@ -75,11 +75,11 @@
     "adding": "Inaongeza faili za PDF…",
     "saving": "Inahifadhi…",
     "merging": "Inaunganisha {{done}} kati ya {{count}}…",
-    "opening": "Inafungua katika Open PDF Studio…",
+    "opening": "Inafungua katika Skiaform Markup…",
     "deleting": "Inafuta…",
     "saved": "Imehifadhiwa kama {{name}}",
     "merged": "Imeunganishwa na kuhifadhiwa kama {{name}}",
-    "opened": "Imefunguliwa katika Open PDF Studio",
+    "opened": "Imefunguliwa katika Skiaform Markup",
     "deleted": "Zilizofutwa: {{count}}",
     "failed": "Imeshindwa: {{message}}",
     "mergedFileName": "Imeunganishwa",
@@ -457,7 +457,7 @@
   },
   "update": {
     "title": "Sasisha Programu",
-    "newVersionAvailable": "Toleo jipya la Open PDF Studio linapatikana.",
+    "newVersionAvailable": "Toleo jipya la Skiaform Markup linapatikana.",
     "currentVersion": "Toleo la sasa:",
     "newVersion": "Toleo jipya:",
     "releaseNotes": "Maelezo ya Toleo:",
@@ -644,7 +644,7 @@
   },
   "defaultPdfApp": {
     "title": "Programu Chaguo-msingi ya PDF",
-    "message": "Open PDF Studio haijawekwa kama programu chaguo-msingi ya kufungua faili za PDF. Je, ungependa kuiweka kama chaguo-msingi?",
+    "message": "Skiaform Markup haijawekwa kama programu chaguo-msingi ya kufungua faili za PDF. Je, ungependa kuiweka kama chaguo-msingi?",
     "setAsDefault": "Weka kama Chaguo-msingi",
     "dontAskAgain": "Usiulize Tena",
     "notNow": "Si Sasa"
@@ -1383,7 +1383,7 @@
   "recovery": {
     "title": "Rejesha kazi ambayo haijahifadhiwa",
     "menu": "Recover unsaved work ({{count}})…",
-    "intro": "Open PDF Studio haikufungwa kwa kawaida mara ya mwisho. Kazi ambayo haijahifadhiwa ya hati hizi imetunzwa:",
+    "intro": "Skiaform Markup haikufungwa kwa kawaida mara ya mwisho. Kazi ambayo haijahifadhiwa ya hati hizi imetunzwa:",
     "savedAt": "Imetunzwa {{time}}",
     "pages": "Kurasa: {{count}}",
     "untitled": "Hati isiyo na jina",
@@ -1404,7 +1404,7 @@
     "deleteFailed": "Kufuta kumeshindikana: {{error}}",
     "tabLabel": "imerejeshwa",
     "tabTip": "Imerejeshwa baada ya kufungwa bila kutarajia. Kuhifadhi kunaandika kwenye faili asili.",
-    "reloadStopped": "Dirisha la Open PDF Studio liliacha kufanya kazi mara kadhaa mfululizo na halipakiwi tena kiotomatiki. Hifadhi kazi yako na uanzishe programu upya."
+    "reloadStopped": "Dirisha la Skiaform Markup liliacha kufanya kazi mara kadhaa mfululizo na halipakiwi tena kiotomatiki. Hifadhi kazi yako na uanzishe programu upya."
   },
   "protectPdf": {
     "title": "Usalama wa Hati",
@@ -1996,7 +1996,7 @@
       "routing": "Routing",
       "howToRespond": "Reply to this mail with \"Approved\" or \"Rejected\" and keep {{ref}} in the subject.",
       "howToSign": "Signers: return the signed PDF and keep {{ref}} in the file name.",
-      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Open PDF Studio; it is not a legally binding signature service and does not verify identities."
+      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Skiaform Markup; it is not a legally binding signature service and does not verify identities."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Enable the provider first.",
@@ -2607,7 +2607,7 @@
   "virusNotice": {
     "title": "About virus scanner warnings",
     "menu": "Virus scanner warning?",
-    "intro": "A virus scanner sometimes gives a warning about the installer of Open PDF Studio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
+    "intro": "A virus scanner sometimes gives a warning about the installer of Skiaform Markup or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
     "signed": "For downloads from our official release page this is a false alarm: those files are digitally signed.",
     "action": "Do you get such a warning? Leave your virus scanner switched on and send the warning to us. We report it to the maker of the scanner, so that the warning goes away.",
     "include": "Please include the name of the virus scanner, the name of the detection and the file name.",

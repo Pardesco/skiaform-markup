@@ -130,8 +130,8 @@ export async function bouwOpmerkingenRapport(invoer) {
 
   const pdf = await PDFDocument.create();
   pdf.setTitle(labels.titel);
-  pdf.setCreator('Open PDF Studio');
-  pdf.setProducer('Open PDF Studio');
+  pdf.setCreator('Skiaform Markup');
+  pdf.setProducer('Skiaform Markup');
 
   let fonts = null;
   if (invoer && invoer.kiesFonts) {

@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Nevažeći raspon stranica. Molimo unesite valjane brojeve stranica.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "Nema odabranog PDF-a",
   "noDocumentsHint": "Kliknite \"Otvori PDF\" za pregledavanje i označavanje PDF-a",
   "solid": "Puna",
@@ -357,7 +357,7 @@
     "fileAssoc": "Ova prijenosna kopija nije registrirana u sustavu Windows. Da biste njome otvarali PDF datoteke, desnom tipkom kliknite PDF, odaberite Otvori pomoću > Odaberite drugu aplikaciju i odaberite open-pdf-studio.exe u ovoj mapi.",
     "explorerThumbnails": "Minijature PDF-a u Eksploreru datoteka dostupne su samo u instaliranoj verziji.",
     "virtualPrinter": "Virtualni pisač dostupan je samo u instaliranoj verziji: dodaje se u Windows s administratorskim pravima.",
-    "notWritable": "Open PDF Studio ne može pisati u mapu {{dir}}, pa se vaše postavke ovaj put spremaju u vaš korisnički profil. Premjestite prijenosnu mapu na mjesto s pravom pisanja, primjerice na USB stick ili u mapu Dokumenti."
+    "notWritable": "Skiaform Markup ne može pisati u mapu {{dir}}, pa se vaše postavke ovaj put spremaju u vaš korisnički profil. Premjestite prijenosnu mapu na mjesto s pravom pisanja, primjerice na USB stick ili u mapu Dokumenti."
   },
   "protectedPdfNoPrint": "Dopuštenja ovog dokumenta ne dopuštaju ispis.",
   "share": {

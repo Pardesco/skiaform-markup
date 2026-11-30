@@ -193,26 +193,26 @@ Var VPrinterState
 
 ; _OP: WRITE or REMOVE.
 !macro OPDS_SHELL_VERBS _OP
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".pdf" "OpenPDFStudio.CombineHere" "$(opdsVerbCombineHere)" "--combine-here"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".pdf" "OpenPDFStudio.Combine" "$(opdsVerbCombine)" "--combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpg" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpeg" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpe" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jfif" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".png" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".bmp" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".gif" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".webp" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".dwg" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".dxf" "OpenPDFStudio.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpg" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpeg" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpe" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".jfif" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".png" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".bmp" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".gif" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
-  !insertmacro OPDS_SHELL_VERB_${_OP} ".webp" "OpenPDFStudio.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".pdf" "SkiaformMarkup.CombineHere" "$(opdsVerbCombineHere)" "--combine-here"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".pdf" "SkiaformMarkup.Combine" "$(opdsVerbCombine)" "--combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpg" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpeg" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpe" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jfif" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".png" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".bmp" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".gif" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".webp" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".dwg" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".dxf" "SkiaformMarkup.ConvertToPdf" "$(opdsVerbConvert)" "--convert-to-pdf"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpg" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpeg" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jpe" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".jfif" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".png" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".bmp" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".gif" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
+  !insertmacro OPDS_SHELL_VERB_${_OP} ".webp" "SkiaformMarkup.Combine" "$(opdsVerbConvertCombine)" "--convert-combine"
 !macroend
 
 ; The check boxes for the PDF association, the printer and the desktop
@@ -234,10 +234,10 @@ Var VPrinterState
   ; --- PDF file association ---
   ${If} $AssocPDFState == ${BST_CHECKED}
     DetailPrint "Setting ${PRODUCTNAME} as default PDF application..."
-    WriteRegStr SHCTX "Software\Classes\OpenPDFStudio.pdf" "" "PDF Document"
-    WriteRegStr SHCTX "Software\Classes\OpenPDFStudio.pdf\DefaultIcon" "" "$INSTDIR\file-icon.ico,0"
-    WriteRegStr SHCTX "Software\Classes\OpenPDFStudio.pdf\shell\open\command" "" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\""
-    WriteRegStr SHCTX "Software\Classes\.pdf" "" "OpenPDFStudio.pdf"
+    WriteRegStr SHCTX "Software\Classes\SkiaformMarkup.pdf" "" "PDF Document"
+    WriteRegStr SHCTX "Software\Classes\SkiaformMarkup.pdf\DefaultIcon" "" "$INSTDIR\file-icon.ico,0"
+    WriteRegStr SHCTX "Software\Classes\SkiaformMarkup.pdf\shell\open\command" "" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\""
+    WriteRegStr SHCTX "Software\Classes\.pdf" "" "SkiaformMarkup.pdf"
     System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0x0000, p 0, p 0)'
     DetailPrint "PDF file association set."
   ${Else}
@@ -288,10 +288,10 @@ Var VPrinterState
 !macro NSIS_HOOK_PREUNINSTALL
 
   ReadRegStr $R0 SHCTX "Software\Classes\.pdf" ""
-  ${If} $R0 == "OpenPDFStudio.pdf"
+  ${If} $R0 == "SkiaformMarkup.pdf"
     DeleteRegValue SHCTX "Software\Classes\.pdf" ""
   ${EndIf}
-  DeleteRegKey SHCTX "Software\Classes\OpenPDFStudio.pdf"
+  DeleteRegKey SHCTX "Software\Classes\SkiaformMarkup.pdf"
   ; File Explorer right-click: Combine / Convert to PDF (#945)
   !insertmacro OPDS_SHELL_VERBS REMOVE
   Delete "$INSTDIR\file-icon.ico"

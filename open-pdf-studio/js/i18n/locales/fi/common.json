@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "Tiedostoa ei voitu lukea tallennustilasta. Yritä uudelleen.",
   "hostInvalidPdf": "{{name}} ei ole kelvollinen PDF-tiedosto, eikä sitä voitu avata.",
-  "hostNoContact": "Open PDF Studion ympäröivä sivu ei vastaa, joten tiedostoja ei voi avata eikä tallentaa. Lataa sivu uudelleen ja yritä uudelleen.",
+  "hostNoContact": "Skiaform Markupn ympäröivä sivu ei vastaa, joten tiedostoja ei voi avata eikä tallentaa. Lataa sivu uudelleen ja yritä uudelleen.",
   "hostSaveConflict": "Joku muu on tallentanut tämän tiedoston sillä välin. Muutoksesi tallennettiin erilliseksi kopioksi: {{name}}. Myöhemmät tallennukset menevät siihen kopioon.",
   "hostSaveNotLocked": "Tätä tiedostoa ei ole varattu sinulle, joten muut voivat muuttaa sitä samaan aikaan. Muutoksesi tallennetaan uusina versioina; mitään ei korvata.",
   "hostReadOnlySave": "Tämä tiedosto on avattu vain luku -tilassa, joten muutoksia ei voi tallentaa siihen. Lataa kopio komennolla Tallenna nimellä.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Virheellinen sivualue. Syötä kelvolliset sivunumerot.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "PDF-tiedostoa ei ole valittu",
   "noDocumentsHint": "Napsauta \"Avaa PDF\" selataksesi ja merkintöjä lisätäksesi PDF-tiedostoon",
   "solid": "Yhtenäinen",
@@ -357,7 +357,7 @@
     "fileAssoc": "Tätä siirrettävää kopiota ei ole rekisteröity Windowsiin. Jos haluat avata PDF-tiedostoja sillä, napsauta PDF-tiedostoa hiiren kakkospainikkeella, valitse Avaa sovelluksessa > Valitse toinen sovellus ja valitse tämän kansion open-pdf-studio.exe.",
     "explorerThumbnails": "PDF-pikkukuvat Resurssienhallinnassa ovat käytettävissä vain asennetussa versiossa.",
     "virtualPrinter": "Virtuaalitulostin on käytettävissä vain asennetussa versiossa: se lisätään Windowsiin järjestelmänvalvojan oikeuksin.",
-    "notWritable": "Open PDF Studio ei voi kirjoittaa kansioon {{dir}}, joten asetuksesi tallennetaan tällä kertaa käyttäjäprofiiliisi. Siirrä siirrettävä kansio paikkaan, johon voi kirjoittaa, kuten USB-muistille tai Tiedostot-kansioon."
+    "notWritable": "Skiaform Markup ei voi kirjoittaa kansioon {{dir}}, joten asetuksesi tallennetaan tällä kertaa käyttäjäprofiiliisi. Siirrä siirrettävä kansio paikkaan, johon voi kirjoittaa, kuten USB-muistille tai Tiedostot-kansioon."
   },
   "protectedPdfNoPrint": "Tämän asiakirjan oikeudet eivät salli tulostamista.",
   "share": {

@@ -1001,7 +1001,7 @@
     "errorFileEmpty": "Soubor je prázdný.",
     "errorFileTooLarge": "Soubor je pro sadu nástrojů příliš velký.",
     "errorFileInvalid": "Tento soubor není platná sada nástrojů.",
-    "errorFileNewer": "Tato sada nástrojů byla vytvořena v novější verzi Open PDF Studio. Pro import aktualizujte aplikaci.",
+    "errorFileNewer": "Tato sada nástrojů byla vytvořena v novější verzi Skiaform Markup. Pro import aktualizujte aplikaci.",
     "damagedStatus": "Uložené sady nástrojů nelze přečíst. Poškozený soubor byl ponechán jako „{{name}}“.",
     "errorXfdfInvalid": "This file is not a readable XFDF file.",
     "errorXfdfNoTools": "The XFDF file holds no markups that can become tools (lines, arrows, rectangles, ellipses, polygons, polylines, clouds or measurements)."

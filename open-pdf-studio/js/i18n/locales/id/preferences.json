@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "Aplikasi PDF Bawaan",
     "currentDefault": "Bawaan saat ini:",
-    "setDefault": "Atur Open PDF Studio sebagai Penampil PDF Bawaan",
-    "setDefaultHelp": "Ini akan membuka pengaturan sistem di mana Anda dapat memilih Open PDF Studio sebagai aplikasi bawaan untuk membuka file PDF.",
-    "windowsInstructions": "Pengaturan Windows dibuka.\n\nUntuk mengatur Open PDF Studio sebagai bawaan:\n1. Gulir ke bawah ke \"Pilih aplikasi bawaan berdasarkan jenis file\"\n2. Temukan .pdf\n3. Klik dan pilih Open PDF Studio",
+    "setDefault": "Atur Skiaform Markup sebagai Penampil PDF Bawaan",
+    "setDefaultHelp": "Ini akan membuka pengaturan sistem di mana Anda dapat memilih Skiaform Markup sebagai aplikasi bawaan untuk membuka file PDF.",
+    "windowsInstructions": "Pengaturan Windows dibuka.\n\nUntuk mengatur Skiaform Markup sebagai bawaan:\n1. Gulir ke bawah ke \"Pilih aplikasi bawaan berdasarkan jenis file\"\n2. Temukan .pdf\n3. Klik dan pilih Skiaform Markup",
     "windowsFailed": "Tidak dapat membuka Pengaturan Windows.\n\nSilakan buka secara manual Pengaturan > Aplikasi > Aplikasi Bawaan.",
-    "macInstructions": "Untuk mengatur Open PDF Studio sebagai penampil PDF bawaan di macOS:\n\n1. Klik kanan file PDF mana pun di Finder\n2. Pilih \"Dapatkan Info\"\n3. Di bawah \"Buka dengan\", pilih Open PDF Studio\n4. Klik \"Ubah Semua...\"",
-    "linuxInstructions": "Untuk mengatur Open PDF Studio sebagai penampil PDF bawaan di Linux:\n\nJalankan di terminal:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "Untuk mengatur Skiaform Markup sebagai penampil PDF bawaan di macOS:\n\n1. Klik kanan file PDF mana pun di Finder\n2. Pilih \"Dapatkan Info\"\n3. Di bawah \"Buka dengan\", pilih Skiaform Markup\n4. Klik \"Ubah Semua...\"",
+    "linuxInstructions": "Untuk mengatur Skiaform Markup sebagai penampil PDF bawaan di Linux:\n\nJalankan di terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "Periksa Finder > Dapatkan Info",
     "notSet": "Belum diatur",
     "chosenInSystemSettings": "Dipilih di pengaturan sistem",
-    "sandboxInstructions": "Open PDF Studio berjalan sebagai paket {{package}} dan tidak dapat mengubah aplikasi PDF default sendiri.\n\nPilih Open PDF Studio di pengaturan sistem pada Aplikasi Default, atau klik kanan file PDF dan gunakan Buka Dengan.",
-    "xdgMimeMissing": "xdg-mime (paket xdg-utils) tidak terpasang, sehingga aplikasi PDF default tidak dapat diatur dari sini.\n\nPasang xdg-utils, atau pilih Open PDF Studio di pengaturan sistem pada Aplikasi Default.",
-    "linuxDone": "Open PDF Studio sekarang menjadi aplikasi default untuk file PDF.",
-    "linuxFailed": "Tidak dapat menjadikan Open PDF Studio sebagai aplikasi PDF default.\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup berjalan sebagai paket {{package}} dan tidak dapat mengubah aplikasi PDF default sendiri.\n\nPilih Skiaform Markup di pengaturan sistem pada Aplikasi Default, atau klik kanan file PDF dan gunakan Buka Dengan.",
+    "xdgMimeMissing": "xdg-mime (paket xdg-utils) tidak terpasang, sehingga aplikasi PDF default tidak dapat diatur dari sini.\n\nPasang xdg-utils, atau pilih Skiaform Markup di pengaturan sistem pada Aplikasi Default.",
+    "linuxDone": "Skiaform Markup sekarang menjadi aplikasi default untuk file PDF.",
+    "linuxFailed": "Tidak dapat menjadikan Skiaform Markup sebagai aplikasi PDF default.\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "Penjelajah File",
@@ -251,7 +251,7 @@
     "otherHandler": "Gambar mini PDF saat ini disediakan oleh {{name}}.",
     "defaultApp": "Aplikasi PDF default Anda menampilkan gambar mininya sendiri ({{name}}). Windows memakainya selama aplikasi itu menjadi aplikasi PDF default Anda.",
     "replaceTitle": "Gambar mini PDF",
-    "replaceConfirm": "{{name}} sudah menyediakan gambar mini PDF di Penjelajah File.\n\nTampilkan gambar mini dari Open PDF Studio sebagai gantinya untuk akun Windows Anda? Menonaktifkan opsi ini akan memulihkan gambar mini sebelumnya.",
+    "replaceConfirm": "{{name}} sudah menyediakan gambar mini PDF di Penjelajah File.\n\nTampilkan gambar mini dari Skiaform Markup sebagai gantinya untuk akun Windows Anda? Menonaktifkan opsi ini akan memulihkan gambar mini sebelumnya.",
     "failed": "Pengaturan gambar mini Penjelajah File tidak dapat diubah."
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "Status printer tidak dapat dibaca.",
     "howTitle": "Cara kerjanya",
     "how1": "Di program mana pun, pilih Cetak lalu pilih {{printer}}.",
-    "how2": "Cetakan muncul di jendela printer Open PDF Studio.",
+    "how2": "Cetakan muncul di jendela printer Skiaform Markup.",
     "how3": "Pratinjau, urutkan ulang, gabungkan, dan simpan pekerjaan sebagai satu PDF, atau buka di Studio.",
     "openWindow": "Buka jendela printer",
     "openWindowTip": "Tampilkan pekerjaan cetak yang ditangkap"

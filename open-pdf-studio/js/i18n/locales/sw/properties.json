@@ -1001,7 +1001,7 @@
     "errorFileEmpty": "Faili ni tupu.",
     "errorFileTooLarge": "Faili ni kubwa mno kwa seti ya zana.",
     "errorFileInvalid": "Faili hii si seti halali ya zana.",
-    "errorFileNewer": "Seti hii ya zana iliundwa kwa toleo jipya zaidi la Open PDF Studio. Sasisha programu ili kuileta.",
+    "errorFileNewer": "Seti hii ya zana iliundwa kwa toleo jipya zaidi la Skiaform Markup. Sasisha programu ili kuileta.",
     "damagedStatus": "Seti za zana zilizohifadhiwa hazikuweza kusomwa. Faili iliyoharibika imehifadhiwa kama \"{{name}}\".",
     "errorXfdfInvalid": "This file is not a readable XFDF file.",
     "errorXfdfNoTools": "The XFDF file holds no markups that can become tools (lines, arrows, rectangles, ellipses, polygons, polylines, clouds or measurements)."

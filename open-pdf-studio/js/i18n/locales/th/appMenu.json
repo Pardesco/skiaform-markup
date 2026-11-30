@@ -15,18 +15,18 @@
   "closeAll": "ปิดทั้งหมด",
   "aboutPanel": {
     "title": "เกี่ยวกับ",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "ไอทีไร้โซ่ตรวน",
     "description": "โปรแกรมแก้ไข PDF ระดับมืออาชีพสำหรับดู ใส่คำอธิบายประกอบ และแก้ไขเอกสาร PDF สร้างด้วยเทคโนโลยีโอเพนซอร์ส",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "จากภาษาละติน \"แบ่งปันและกระจาย\" - เราปลดปล่อยธุรกิจจากการถูกผูกขาดโดยผู้ขายผ่านโซลูชันโอเพนซอร์สระดับมืออาชีพ ราคาโปร่งใส โค้ดโปร่งใส",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "ฟรีตลอดไป ไม่มีค่าสมาชิก",
     "featureOpen": "โอเพนซอร์ส โค้ดโปร่งใส",
     "featureNoLock": "ไม่ถูกผูกขาดโดยผู้ขาย รูปแบบเปิด",
-    "license": "อยู่ภายใต้สัญญาอนุญาต MIT ใช้งานได้ฟรีทั้งส่วนตัวและเชิงพาณิชย์",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "เว็บไซต์",
     "contact": "ติดต่อ",
-    "copyright": "© 2026 OpenAEC Foundation. สงวนลิขสิทธิ์ภายใต้ MIT",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "เวอร์ชัน"
   },
   "whatsNew": {

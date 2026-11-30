@@ -15,18 +15,18 @@
   "closeAll": "모두 닫기",
   "aboutPanel": {
     "title": "정보",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT Without Chains",
     "description": "PDF 문서의 보기, 주석 및 편집을 위한 전문 PDF 편집기입니다. 오픈 소스 기술로 제작되었습니다.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "라틴어 \"공유하고 배포하다\"에서 유래 — 전문적인 오픈 소스 솔루션으로 공급업체 종속에서 기업을 해방합니다. 투명한 가격, 투명한 코드.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "영원히 무료, 구독 없음",
     "featureOpen": "오픈 소스, 투명한 코드",
     "featureNoLock": "공급업체 종속 없음, 개방형 형식",
-    "license": "MIT 라이선스에 따라 제공됩니다. 개인 및 상업적 사용이 무료입니다.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "웹사이트",
     "contact": "문의",
-    "copyright": "© 2026 OpenAEC Foundation. MIT 라이선스에 따라 제공됩니다.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "버전"
   },
   "whatsNew": {

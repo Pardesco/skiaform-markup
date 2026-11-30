@@ -15,18 +15,18 @@
   "closeAll": "Tutup semua",
   "aboutPanel": {
     "title": "Tentang",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT Tanpa Belenggu",
     "description": "Editor PDF profesional untuk melihat, menganotasi, dan mengedit dokumen PDF. Dibangun dengan teknologi sumber terbuka.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Dari bahasa Latin \"untuk berbagi dan mendistribusikan\" - kami membebaskan bisnis dari ketergantungan vendor melalui solusi sumber terbuka profesional. Harga transparan, kode transparan.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Gratis selamanya, tanpa langganan",
     "featureOpen": "Sumber terbuka, kode transparan",
     "featureNoLock": "Tanpa ketergantungan vendor, format terbuka",
-    "license": "Dilisensikan di bawah MIT. Gratis untuk penggunaan pribadi dan komersial.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Situs Web",
     "contact": "Kontak",
-    "copyright": "© 2026 OpenAEC Foundation. Dilisensikan di bawah MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Versi"
   },
   "whatsNew": {

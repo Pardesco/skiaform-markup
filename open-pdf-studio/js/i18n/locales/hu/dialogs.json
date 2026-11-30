@@ -457,7 +457,7 @@
   },
   "update": {
     "title": "Szoftverfrissítés",
-    "newVersionAvailable": "A Open PDF Studio új verziója érhető el.",
+    "newVersionAvailable": "A Skiaform Markup új verziója érhető el.",
     "currentVersion": "Jelenlegi verzió:",
     "newVersion": "Új verzió:",
     "releaseNotes": "Kiadási megjegyzések:",
@@ -644,7 +644,7 @@
   },
   "defaultPdfApp": {
     "title": "Alapértelmezett PDF alkalmazás",
-    "message": "A Open PDF Studio nem az alapértelmezett alkalmazás a PDF fájlok megnyitásához. Szeretné beállítani alapértelmezettként?",
+    "message": "A Skiaform Markup nem az alapértelmezett alkalmazás a PDF fájlok megnyitásához. Szeretné beállítani alapértelmezettként?",
     "setAsDefault": "Beállítás alapértelmezettként",
     "dontAskAgain": "Ne kérdezze többé",
     "notNow": "Most nem"
@@ -1383,7 +1383,7 @@
   "recovery": {
     "title": "Nem mentett munka helyreállítása",
     "menu": "Recover unsaved work ({{count}})…",
-    "intro": "Az Open PDF Studio legutóbb nem állt le szabályosan. Ezeknek a dokumentumoknak a nem mentett munkája megmaradt:",
+    "intro": "Az Skiaform Markup legutóbb nem állt le szabályosan. Ezeknek a dokumentumoknak a nem mentett munkája megmaradt:",
     "savedAt": "Megőrizve: {{time}}",
     "pages": "Oldalak: {{count}}",
     "untitled": "Névtelen dokumentum",
@@ -1404,7 +1404,7 @@
     "deleteFailed": "A törlés nem sikerült: {{error}}",
     "tabLabel": "helyreállítva",
     "tabTip": "Váratlan leállás után helyreállítva. A mentés az eredeti fájlba ír.",
-    "reloadStopped": "Az Open PDF Studio ablaka többször egymás után leállt, ezért már nem töltődik újra automatikusan. Mentse a munkáját, és indítsa újra az alkalmazást."
+    "reloadStopped": "Az Skiaform Markup ablaka többször egymás után leállt, ezért már nem töltődik újra automatikusan. Mentse a munkáját, és indítsa újra az alkalmazást."
   },
   "protectPdf": {
     "title": "Dokumentumvédelem",
@@ -1996,7 +1996,7 @@
       "routing": "Routing",
       "howToRespond": "Reply to this mail with \"Approved\" or \"Rejected\" and keep {{ref}} in the subject.",
       "howToSign": "Signers: return the signed PDF and keep {{ref}} in the file name.",
-      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Open PDF Studio; it is not a legally binding signature service and does not verify identities."
+      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Skiaform Markup; it is not a legally binding signature service and does not verify identities."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Enable the provider first.",
@@ -2607,7 +2607,7 @@
   "virusNotice": {
     "title": "About virus scanner warnings",
     "menu": "Virus scanner warning?",
-    "intro": "A virus scanner sometimes gives a warning about the installer of Open PDF Studio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
+    "intro": "A virus scanner sometimes gives a warning about the installer of Skiaform Markup or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
     "signed": "For downloads from our official release page this is a false alarm: those files are digitally signed.",
     "action": "Do you get such a warning? Leave your virus scanner switched on and send the warning to us. We report it to the maker of the scanner, so that the warning goes away.",
     "include": "Please include the name of the virus scanner, the name of the detection and the file name.",

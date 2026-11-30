@@ -15,18 +15,18 @@
   "closeAll": "إغلاق الكل",
   "aboutPanel": {
     "title": "حول",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "تقنية بلا قيود",
     "description": "محرر PDF احترافي لعرض مستندات PDF والتعليق عليها وتحريرها. مبني بتقنيات مفتوحة المصدر.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "من اللاتينية \"للمشاركة والتوزيع\" - نحرر الشركات من قيود البائعين من خلال حلول مفتوحة المصدر احترافية. أسعار شفافة، كود شفاف.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "مجاني للأبد، بدون اشتراكات",
     "featureOpen": "مفتوح المصدر، كود شفاف",
     "featureNoLock": "لا تقييد من البائعين، صيغ مفتوحة",
-    "license": "مرخص بموجب MIT. مجاني للاستخدام الشخصي والتجاري.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "الموقع الإلكتروني",
     "contact": "اتصل بنا",
-    "copyright": "© 2026 OpenAEC Foundation. مرخص بموجب MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "الإصدار"
   },
   "whatsNew": {

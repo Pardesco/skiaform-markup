@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "Δεν ήταν δυνατή η ανάγνωση του αρχείου από τον χώρο αποθήκευσης. Δοκιμάστε ξανά.",
   "hostInvalidPdf": "Το {{name}} δεν είναι έγκυρο αρχείο PDF και δεν ήταν δυνατό να ανοίξει.",
-  "hostNoContact": "Η σελίδα γύρω από το Open PDF Studio δεν αποκρίνεται, οπότε δεν μπορούν να ανοιχτούν ή να αποθηκευτούν αρχεία. Φορτώστε ξανά τη σελίδα και δοκιμάστε ξανά.",
+  "hostNoContact": "Η σελίδα γύρω από το Skiaform Markup δεν αποκρίνεται, οπότε δεν μπορούν να ανοιχτούν ή να αποθηκευτούν αρχεία. Φορτώστε ξανά τη σελίδα και δοκιμάστε ξανά.",
   "hostSaveConflict": "Κάποιος άλλος αποθήκευσε αυτό το αρχείο στο μεταξύ. Οι αλλαγές σας αποθηκεύτηκαν ως ξεχωριστό αντίγραφο: {{name}}. Οι επόμενες αποθηκεύσεις θα γίνονται σε αυτό το αντίγραφο.",
   "hostSaveNotLocked": "Αυτό το αρχείο δεν είναι δεσμευμένο για εσάς, οπότε άλλοι μπορούν να το αλλάξουν ταυτόχρονα. Οι αλλαγές σας αποθηκεύονται ως νέες εκδόσεις· τίποτα δεν αντικαθίσταται.",
   "hostReadOnlySave": "Αυτό το αρχείο είναι ανοιχτό μόνο για ανάγνωση, οπότε δεν μπορούν να αποθηκευτούν αλλαγές σε αυτό. Χρησιμοποιήστε την Αποθήκευση ως για να κατεβάσετε ένα αντίγραφο.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Μη έγκυρο εύρος σελίδων. Παρακαλώ εισάγετε έγκυρους αριθμούς σελίδων.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "Δεν έχει επιλεγεί PDF",
   "noDocumentsHint": "Κάντε κλικ στο \"Άνοιγμα PDF\" για να περιηγηθείτε και να σχολιάσετε ένα PDF",
   "solid": "Συμπαγής",
@@ -357,7 +357,7 @@
     "fileAssoc": "Αυτό το φορητό αντίγραφο δεν είναι καταχωρημένο στα Windows. Για να ανοίγετε αρχεία PDF με αυτό, κάντε δεξί κλικ σε ένα PDF, επιλέξτε Άνοιγμα με > Επιλογή άλλης εφαρμογής και επιλέξτε το open-pdf-studio.exe σε αυτόν τον φάκελο.",
     "explorerThumbnails": "Οι μικρογραφίες PDF στην Εξερεύνηση αρχείων είναι διαθέσιμες μόνο στην εγκατεστημένη έκδοση.",
     "virtualPrinter": "Ο εικονικός εκτυπωτής είναι διαθέσιμος μόνο στην εγκατεστημένη έκδοση: προστίθεται στα Windows με δικαιώματα διαχειριστή.",
-    "notWritable": "Το Open PDF Studio δεν μπορεί να γράψει στον φάκελο {{dir}}, οπότε αυτή τη φορά οι ρυθμίσεις σας αποθηκεύονται στο προφίλ χρήστη σας. Μετακινήστε τον φορητό φάκελο σε θέση με δικαίωμα εγγραφής, όπως ένα USB stick ή τον φάκελο Έγγραφα."
+    "notWritable": "Το Skiaform Markup δεν μπορεί να γράψει στον φάκελο {{dir}}, οπότε αυτή τη φορά οι ρυθμίσεις σας αποθηκεύονται στο προφίλ χρήστη σας. Μετακινήστε τον φορητό φάκελο σε θέση με δικαίωμα εγγραφής, όπως ένα USB stick ή τον φάκελο Έγγραφα."
   },
   "protectedPdfNoPrint": "Τα δικαιώματα αυτού του εγγράφου δεν επιτρέπουν την εκτύπωση.",
   "share": {

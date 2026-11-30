@@ -39,7 +39,7 @@
 !define OPDS_COLOR_LINK "B45309"
 !define OPDS_COLOR_PAGE "FFFFFF"
 
-!define OPDS_LICENSE_URL "https://github.com/OpenAEC-Foundation/OpenPDFStudio/blob/main/LICENSE.md"
+!define OPDS_LICENSE_URL "https://github.com/Pardesco/skiaform-markup/blob/main/LICENSE.md"
 
 ; Size the installed files take, for the options page. ESTIMATEDSIZE is in KB.
 !define /math OPDS_SIZE_MB ${ESTIMATEDSIZE} / 1024

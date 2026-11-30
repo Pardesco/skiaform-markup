@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "تعذّرت قراءة الملف من التخزين. حاول مرة أخرى.",
   "hostInvalidPdf": "{{name}} ليس ملف PDF صالحًا وتعذّر فتحه.",
-  "hostNoContact": "الصفحة التي تحتوي على Open PDF Studio لا تستجيب، لذا لا يمكن فتح الملفات أو حفظها. أعد تحميل الصفحة وحاول مرة أخرى.",
+  "hostNoContact": "الصفحة التي تحتوي على Skiaform Markup لا تستجيب، لذا لا يمكن فتح الملفات أو حفظها. أعد تحميل الصفحة وحاول مرة أخرى.",
   "hostSaveConflict": "قام شخص آخر بحفظ هذا الملف في هذه الأثناء. تم حفظ تغييراتك كنسخة منفصلة: {{name}}. ستُحفظ المرات التالية في تلك النسخة.",
   "hostSaveNotLocked": "هذا الملف غير محجوز لك، لذا يمكن للآخرين تغييره في الوقت نفسه. تُحفظ تغييراتك كإصدارات جديدة؛ ولا يُستبدل أي شيء.",
   "hostReadOnlySave": "هذا الملف مفتوح للقراءة فقط، لذا لا يمكن حفظ التغييرات فيه. استخدم «حفظ باسم» لتنزيل نسخة.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "نطاق صفحات غير صالح. يرجى إدخال أرقام صفحات صحيحة.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "لم يتم تحديد ملف PDF",
   "noDocumentsHint": "انقر فوق \"فتح PDF\" لاستعراض ملف PDF والتعليق عليه",
   "solid": "متصل",
@@ -357,7 +357,7 @@
     "fileAssoc": "هذه النسخة المحمولة غير مسجلة في Windows. لفتح ملفات PDF بها، انقر بزر الماوس الأيمن على ملف PDF، واختر فتح باستخدام > اختيار تطبيق آخر، ثم حدد open-pdf-studio.exe في هذا المجلد.",
     "explorerThumbnails": "الصور المصغرة لملفات PDF في مستكشف الملفات متاحة في الإصدار المثبت فقط.",
     "virtualPrinter": "الطابعة الافتراضية متاحة في الإصدار المثبت فقط: تُضاف إلى Windows بصلاحيات المسؤول.",
-    "notWritable": "لا يستطيع Open PDF Studio الكتابة في المجلد {{dir}}، لذلك تُحفظ إعداداتك هذه المرة في ملف تعريف المستخدم. انقل المجلد المحمول إلى مكان قابل للكتابة، مثل ذاكرة USB أو مجلد المستندات."
+    "notWritable": "لا يستطيع Skiaform Markup الكتابة في المجلد {{dir}}، لذلك تُحفظ إعداداتك هذه المرة في ملف تعريف المستخدم. انقل المجلد المحمول إلى مكان قابل للكتابة، مثل ذاكرة USB أو مجلد المستندات."
   },
   "protectedPdfNoPrint": "لا تسمح أذونات هذا المستند بالطباعة.",
   "share": {

@@ -15,18 +15,18 @@
   "closeAll": "Tümünü kapat",
   "aboutPanel": {
     "title": "Hakkında",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "Zincirlerden Bağımsız BT",
     "description": "PDF belgelerini görüntülemek, açıklama eklemek ve düzenlemek için profesyonel bir PDF düzenleyici. Açık kaynak teknolojileri ile oluşturulmuştur.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Latince'den \"paylaşmak ve dağıtmak\" - profesyonel açık kaynak çözümlerle işletmeleri satıcı bağımlılığından kurtariyoruz. Şeffaf fiyatlandırma, şeffaf kod.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Sonsuza kadar ücretsiz, abonelik yok",
     "featureOpen": "Açık kaynak, şeffaf kod",
     "featureNoLock": "Satıcı bağımlılığı yok, açık formatlar",
-    "license": "MIT lisansı altında lisanslanmıştır. Kişisel ve ticari kullanım için ücretsizdir.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Web Sitesi",
     "contact": "İletişim",
-    "copyright": "© 2026 OpenAEC Foundation. MIT lisansı altında.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Sürüm"
   },
   "whatsNew": {

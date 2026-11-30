@@ -233,19 +233,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "Standaard PDF-toepassing",
     "currentDefault": "Huidige standaard:",
-    "setDefault": "Open PDF Studio instellen als standaard PDF-viewer",
-    "setDefaultHelp": "Dit opent uw systeeminstellingen waar u Open PDF Studio kunt selecteren als de standaardtoepassing voor het openen van PDF-bestanden.",
-    "windowsInstructions": "Windows-instellingen geopend.\n\nOm Open PDF Studio als standaard in te stellen:\n1. Scroll omlaag naar \"Standaardapps per bestandstype kiezen\"\n2. Zoek .pdf\n3. Klik en selecteer Open PDF Studio",
+    "setDefault": "Skiaform Markup instellen als standaard PDF-viewer",
+    "setDefaultHelp": "Dit opent uw systeeminstellingen waar u Skiaform Markup kunt selecteren als de standaardtoepassing voor het openen van PDF-bestanden.",
+    "windowsInstructions": "Windows-instellingen geopend.\n\nOm Skiaform Markup als standaard in te stellen:\n1. Scroll omlaag naar \"Standaardapps per bestandstype kiezen\"\n2. Zoek .pdf\n3. Klik en selecteer Skiaform Markup",
     "windowsFailed": "Kan Windows-instellingen niet openen.\n\nOpen handmatig Instellingen > Apps > Standaardapps.",
-    "macInstructions": "Om Open PDF Studio als standaard PDF-viewer in te stellen op macOS:\n\n1. Klik met de rechtermuisknop op een PDF-bestand in Finder\n2. Selecteer \"Toon info\"\n3. Onder \"Open met\" selecteer Open PDF Studio\n4. Klik op \"Wijzig alles...\"",
-    "linuxInstructions": "Om Open PDF Studio als standaard PDF-viewer in te stellen op Linux:\n\nVoer uit in terminal:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "Om Skiaform Markup als standaard PDF-viewer in te stellen op macOS:\n\n1. Klik met de rechtermuisknop op een PDF-bestand in Finder\n2. Selecteer \"Toon info\"\n3. Onder \"Open met\" selecteer Skiaform Markup\n4. Klik op \"Wijzig alles...\"",
+    "linuxInstructions": "Om Skiaform Markup als standaard PDF-viewer in te stellen op Linux:\n\nVoer uit in terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "Controleer Finder > Toon info",
     "notSet": "Niet ingesteld",
     "chosenInSystemSettings": "Gekozen in de systeeminstellingen",
-    "sandboxInstructions": "Open PDF Studio draait als {{package}}-pakket en kan de standaard-PDF-app niet zelf wijzigen.\n\nKies Open PDF Studio in de systeeminstellingen onder Standaardtoepassingen, of klik met de rechtermuisknop op een PDF-bestand en gebruik Openen met.",
-    "xdgMimeMissing": "xdg-mime (pakket xdg-utils) is niet geïnstalleerd, dus de standaard-PDF-app kan hier niet worden ingesteld.\n\nInstalleer xdg-utils, of kies Open PDF Studio in de systeeminstellingen onder Standaardtoepassingen.",
-    "linuxDone": "Open PDF Studio is nu de standaardapp voor PDF-bestanden.",
-    "linuxFailed": "Kan Open PDF Studio niet instellen als standaard-PDF-app.\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup draait als {{package}}-pakket en kan de standaard-PDF-app niet zelf wijzigen.\n\nKies Skiaform Markup in de systeeminstellingen onder Standaardtoepassingen, of klik met de rechtermuisknop op een PDF-bestand en gebruik Openen met.",
+    "xdgMimeMissing": "xdg-mime (pakket xdg-utils) is niet geïnstalleerd, dus de standaard-PDF-app kan hier niet worden ingesteld.\n\nInstalleer xdg-utils, of kies Skiaform Markup in de systeeminstellingen onder Standaardtoepassingen.",
+    "linuxDone": "Skiaform Markup is nu de standaardapp voor PDF-bestanden.",
+    "linuxFailed": "Kan Skiaform Markup niet instellen als standaard-PDF-app.\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "Verkenner",
@@ -255,7 +255,7 @@
     "otherHandler": "PDF-miniaturen worden nu geleverd door {{name}}.",
     "defaultApp": "Uw standaard-PDF-app toont eigen miniaturen ({{name}}). Windows gebruikt die zolang die app uw standaard-PDF-app is.",
     "replaceTitle": "PDF-miniaturen",
-    "replaceConfirm": "{{name}} levert al PDF-miniaturen in Verkenner.\n\nVoor uw Windows-account in plaats daarvan de miniaturen van Open PDF Studio tonen? Als u deze optie weer uitzet, komen de vorige miniaturen terug.",
+    "replaceConfirm": "{{name}} levert al PDF-miniaturen in Verkenner.\n\nVoor uw Windows-account in plaats daarvan de miniaturen van Skiaform Markup tonen? Als u deze optie weer uitzet, komen de vorige miniaturen terug.",
     "failed": "De instelling voor miniaturen in Verkenner kon niet worden gewijzigd."
   },
   "virtualPrinter": {
@@ -280,7 +280,7 @@
     "stateUnknownDetail": "De status van de printer kon niet worden gelezen.",
     "howTitle": "Zo werkt het",
     "how1": "Kies in een programma Afdrukken en selecteer {{printer}}.",
-    "how2": "De afdruk verschijnt in het printervenster van Open PDF Studio.",
+    "how2": "De afdruk verschijnt in het printervenster van Skiaform Markup.",
     "how3": "Bekijk, orden, voeg samen en sla de opdrachten op als één PDF, of open ze in Studio.",
     "openWindow": "Printervenster openen",
     "openWindowTip": "Toon de opgevangen afdrukopdrachten"

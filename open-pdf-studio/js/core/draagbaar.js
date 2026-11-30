@@ -25,7 +25,7 @@ export const GEEN_DRAAGBAAR = Object.freeze({
 });
 
 /** Releasepagina waar de nieuwste draagbare zip staat. */
-export const RELEASES_URL = 'https://github.com/OpenAEC-Foundation/open-pdf-studio/releases/latest';
+export const RELEASES_URL = 'https://github.com/Pardesco/skiaform-markup/releases/latest';
 
 /** Bestandsnaam van de draagbare zip, zoals de releaseworkflow hem uploadt. */
 export function zipNaam(versie) {

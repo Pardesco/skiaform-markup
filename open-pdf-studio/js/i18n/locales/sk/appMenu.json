@@ -15,18 +15,18 @@
   "closeAll": "Zavrieť všetko",
   "aboutPanel": {
     "title": "O aplikácii",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT bez reťazí",
     "description": "Profesionálny PDF editor na prezeranie, anotovanie a úpravu PDF dokumentov. Vytorený pomocou open source technológií.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Z latinského \"zdieľať a distribuovať\" - oslobodzujeme firmy od závislosti na dodávateľoch prostredníctvom profesionálnych open source riešení. Transparentné ceny, transparentný kód.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Zadarmo navždy, žiadne predplatné",
     "featureOpen": "Open source, transparentný kód",
     "featureNoLock": "Žiadna závislosť na dodávateľovi, otvorené formáty",
-    "license": "Licencované pod MIT. Zadarmo pre osobné aj komerčné použitie.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Webová stránka",
     "contact": "Kontakt",
-    "copyright": "© 2026 OpenAEC Foundation. Licencované pod MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Verzia"
   },
   "whatsNew": {

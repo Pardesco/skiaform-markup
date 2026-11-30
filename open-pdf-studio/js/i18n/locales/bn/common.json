@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "স্টোরেজ থেকে ফাইলটি পড়া যায়নি। আবার চেষ্টা করুন।",
   "hostInvalidPdf": "{{name}} বৈধ PDF ফাইল নয় এবং এটি খোলা যায়নি।",
-  "hostNoContact": "Open PDF Studio যে পৃষ্ঠায় আছে সেটি সাড়া দিচ্ছে না, তাই ফাইল খোলা বা সংরক্ষণ করা যাচ্ছে না। পৃষ্ঠাটি আবার লোড করে আবার চেষ্টা করুন।",
+  "hostNoContact": "Skiaform Markup যে পৃষ্ঠায় আছে সেটি সাড়া দিচ্ছে না, তাই ফাইল খোলা বা সংরক্ষণ করা যাচ্ছে না। পৃষ্ঠাটি আবার লোড করে আবার চেষ্টা করুন।",
   "hostSaveConflict": "এর মধ্যে অন্য কেউ এই ফাইলটি সংরক্ষণ করেছেন। আপনার পরিবর্তনগুলো একটি আলাদা কপি হিসেবে সংরক্ষিত হয়েছে: {{name}}। পরবর্তী সংরক্ষণ সেই কপিতে যাবে।",
   "hostSaveNotLocked": "এই ফাইলটি আপনার জন্য সংরক্ষিত নয়, তাই অন্যরাও একই সময়ে এটি পরিবর্তন করতে পারেন। আপনার পরিবর্তনগুলো নতুন সংস্করণ হিসেবে সংরক্ষিত হয়; কিছুই ওভাররাইট হয় না।",
   "hostReadOnlySave": "এই ফাইলটি শুধু পড়ার জন্য খোলা, তাই এতে পরিবর্তন সংরক্ষণ করা যাবে না। একটি কপি ডাউনলোড করতে \"এভাবে সংরক্ষণ করুন\" ব্যবহার করুন।",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "অবৈধ পৃষ্ঠা পরিসর। অনুগ্রহ করে বৈধ পৃষ্ঠা নম্বর লিখুন।",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "কোনো PDF নির্বাচিত নেই",
   "noDocumentsHint": "একটি PDF ব্রাউজ এবং টীকা করতে \"PDF খুলুন\" ক্লিক করুন",
   "solid": "অবিচ্ছিন্ন",
@@ -357,7 +357,7 @@
     "fileAssoc": "এই পোর্টেবল কপি Windows-এ নিবন্ধিত নয়। এটি দিয়ে PDF ফাইল খুলতে, কোনো PDF-এ রাইট-ক্লিক করুন, Open with > Choose another app বেছে নিন এবং এই ফোল্ডারের open-pdf-studio.exe নির্বাচন করুন।",
     "explorerThumbnails": "File Explorer-এ PDF থাম্বনেইল শুধু ইনস্টল করা সংস্করণে উপলব্ধ।",
     "virtualPrinter": "ভার্চুয়াল প্রিন্টার শুধু ইনস্টল করা সংস্করণে উপলব্ধ: এটি অ্যাডমিনিস্ট্রেটর অধিকার দিয়ে Windows-এ যোগ করা হয়।",
-    "notWritable": "Open PDF Studio {{dir}} ফোল্ডারে লিখতে পারছে না, তাই এবার আপনার সেটিংস আপনার ব্যবহারকারী প্রোফাইলে সংরক্ষিত হচ্ছে। পোর্টেবল ফোল্ডারটি লেখা যায় এমন কোনো স্থানে সরান, যেমন একটি USB ড্রাইভ বা আপনার Documents ফোল্ডার।"
+    "notWritable": "Skiaform Markup {{dir}} ফোল্ডারে লিখতে পারছে না, তাই এবার আপনার সেটিংস আপনার ব্যবহারকারী প্রোফাইলে সংরক্ষিত হচ্ছে। পোর্টেবল ফোল্ডারটি লেখা যায় এমন কোনো স্থানে সরান, যেমন একটি USB ড্রাইভ বা আপনার Documents ফোল্ডার।"
   },
   "protectedPdfNoPrint": "এই নথির অনুমতি মুদ্রণের অনুমতি দেয় না।",
   "share": {

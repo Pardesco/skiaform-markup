@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "Filen kunne ikke læses fra lageret. Prøv igen.",
   "hostInvalidPdf": "{{name}} er ikke en gyldig PDF-fil og kunne ikke åbnes.",
-  "hostNoContact": "Siden omkring Open PDF Studio svarer ikke, så filer kan ikke åbnes eller gemmes. Genindlæs siden, og prøv igen.",
+  "hostNoContact": "Siden omkring Skiaform Markup svarer ikke, så filer kan ikke åbnes eller gemmes. Genindlæs siden, og prøv igen.",
   "hostSaveConflict": "En anden har gemt denne fil i mellemtiden. Dine ændringer er gemt som en separat kopi: {{name}}. Fremtidige gemninger går til den kopi.",
   "hostSaveNotLocked": "Denne fil er ikke reserveret til dig, så andre kan ændre den samtidig. Dine ændringer gemmes som nye versioner; intet bliver overskrevet.",
   "hostReadOnlySave": "Denne fil er åbnet skrivebeskyttet, så ændringer kan ikke gemmes i den. Brug Gem som for at downloade en kopi.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Ugyldigt sideområde. Indtast venligst gyldige sidetal.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "Ingen PDF valgt",
   "noDocumentsHint": "Klik på \"Åbn PDF\" for at gennemse og annotere en PDF",
   "solid": "Heltrukket",
@@ -357,7 +357,7 @@
     "fileAssoc": "Denne bærbare kopi er ikke registreret i Windows. For at åbne PDF-filer med den skal du højreklikke på en PDF, vælge Åbn med > Vælg en anden app og vælge open-pdf-studio.exe i denne mappe.",
     "explorerThumbnails": "PDF-miniaturer i Stifinder er kun tilgængelige i den installerede version.",
     "virtualPrinter": "Den virtuelle printer er kun tilgængelig i den installerede version: den føjes til Windows med administratorrettigheder.",
-    "notWritable": "Open PDF Studio kan ikke skrive i mappen {{dir}}, så dine indstillinger gemmes denne gang i din brugerprofil. Flyt den bærbare mappe til et sted med skriveadgang, f.eks. et USB-drev eller din mappe Dokumenter."
+    "notWritable": "Skiaform Markup kan ikke skrive i mappen {{dir}}, så dine indstillinger gemmes denne gang i din brugerprofil. Flyt den bærbare mappe til et sted med skriveadgang, f.eks. et USB-drev eller din mappe Dokumenter."
   },
   "protectedPdfNoPrint": "Rettighederne for dette dokument tillader ikke udskrivning.",
   "share": {

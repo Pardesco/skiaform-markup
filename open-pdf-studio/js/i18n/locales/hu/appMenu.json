@@ -15,18 +15,18 @@
   "closeAll": "Összes bezárása",
   "aboutPanel": {
     "title": "Névjegy",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT láncok nélkül",
     "description": "Professzionális PDF szerkesztő PDF dokumentumok megtekintéséhez, jegyzeteléséhez és szerkesztéséhez. Nyílt forráskódú technológiákkal épült.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "A latin \"megosztani és terjeszteni\" szavakból - felszabadítjuk a vállalkozásokat a szállítói függőség alól professzionális nyílt forráskódú megoldásokkal. Átlátható árazás, átlátható kód.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Örökre ingyenes, nincs előfizetés",
     "featureOpen": "Nyílt forráskód, átlátható kód",
     "featureNoLock": "Nincs szállítói függőség, nyílt formátumok",
-    "license": "MIT licenc alatt. Ingyenes személyes és kereskedelmi használatra.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Weboldal",
     "contact": "Kapcsolat",
-    "copyright": "© 2026 OpenAEC Foundation. MIT licenc alatt.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Verzió"
   },
   "whatsNew": {

@@ -15,18 +15,18 @@
   "closeAll": "Cerrar todo",
   "aboutPanel": {
     "title": "Acerca de",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT Without Chains",
     "description": "Un editor PDF profesional para visualizar, anotar y editar documentos PDF. Desarrollado con tecnologías de código abierto.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Del latín \"compartir y distribuir\" - liberamos a las empresas de la dependencia de proveedores mediante soluciones profesionales de código abierto. Precios transparentes, código transparente.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Gratis para siempre, sin suscripciones",
     "featureOpen": "Código abierto, código transparente",
     "featureNoLock": "Sin dependencia del proveedor, formatos abiertos",
-    "license": "Licenciado bajo MIT. Gratis para uso personal y comercial.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Sitio web",
     "contact": "Contacto",
-    "copyright": "© 2026 OpenAEC Foundation. Licenciado bajo MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Versión"
   },
   "whatsNew": {

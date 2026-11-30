@@ -15,18 +15,18 @@
   "closeAll": "Затвори све",
   "aboutPanel": {
     "title": "О програму",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "ИТ без ланаца",
     "description": "Професионални PDF уређивач за прегледање, анотирање и уређивање PDF докумената. Изграђен са технологијама отвореног кода.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Од латинског \"делити и дистрибуирати\" - ослобађамо предузећа од зависности од произвођача кроз професионална решења отвореног кода. Транспарентне цене, транспарентан код.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Бесплатно заувек, без претплата",
     "featureOpen": "Отворен код, транспарентан код",
     "featureNoLock": "Без зависности од произвођача, отворени формати",
-    "license": "Лиценцирано под MIT. Бесплатно за личну и комерцијалну употребу.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Веб сајт",
     "contact": "Контакт",
-    "copyright": "© 2026 OpenAEC Foundation. Лиценцирано под MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Верзија"
   },
   "whatsNew": {

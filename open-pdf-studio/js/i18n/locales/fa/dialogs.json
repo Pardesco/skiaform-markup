@@ -35,7 +35,7 @@
   "printQueue": {
     "toolbarLabel": "عملیات کارهای چاپ",
     "openInStudio": "باز کردن در Studio",
-    "openInStudioTip": "باز کردن کار انتخاب‌شده در Open PDF Studio (Enter یا دوبار کلیک). اگر چند کار انتخاب شده باشد، به‌صورت یک سند ادغام‌شده باز می‌شوند.",
+    "openInStudioTip": "باز کردن کار انتخاب‌شده در Skiaform Markup (Enter یا دوبار کلیک). اگر چند کار انتخاب شده باشد، به‌صورت یک سند ادغام‌شده باز می‌شوند.",
     "mergeSelected": "ادغام انتخاب‌شده‌ها…",
     "mergeSelectedTip": "ادغام کارهای انتخاب‌شده، به ترتیب فهرست، در یک PDF و ذخیره آن",
     "saveAs": "ذخیره به‌عنوان…",
@@ -75,11 +75,11 @@
     "adding": "در حال افزودن فایل‌های PDF…",
     "saving": "در حال ذخیره…",
     "merging": "در حال ادغام {{done}} از {{count}}…",
-    "opening": "در حال باز کردن در Open PDF Studio…",
+    "opening": "در حال باز کردن در Skiaform Markup…",
     "deleting": "در حال حذف…",
     "saved": "با نام {{name}} ذخیره شد",
     "merged": "ادغام و با نام {{name}} ذخیره شد",
-    "opened": "در Open PDF Studio باز شد",
+    "opened": "در Skiaform Markup باز شد",
     "deleted": "حذف‌شده: {{count}}",
     "failed": "ناموفق: {{message}}",
     "mergedFileName": "ادغام‌شده",
@@ -457,7 +457,7 @@
   },
   "update": {
     "title": "به‌روزرسانی نرم‌افزار",
-    "newVersionAvailable": "نسخه جدیدی از Open PDF Studio در دسترس است.",
+    "newVersionAvailable": "نسخه جدیدی از Skiaform Markup در دسترس است.",
     "currentVersion": "نسخه فعلی:",
     "newVersion": "نسخه جدید:",
     "releaseNotes": "یادداشت‌های انتشار:",
@@ -644,7 +644,7 @@
   },
   "defaultPdfApp": {
     "title": "برنامه PDF پیش‌فرض",
-    "message": "Open PDF Studio به عنوان برنامه پیش‌فرض برای باز کردن فایل‌های PDF تنظیم نشده است. آیا می‌خواهید آن را به عنوان پیش‌فرض تنظیم کنید؟",
+    "message": "Skiaform Markup به عنوان برنامه پیش‌فرض برای باز کردن فایل‌های PDF تنظیم نشده است. آیا می‌خواهید آن را به عنوان پیش‌فرض تنظیم کنید؟",
     "setAsDefault": "تنظیم به عنوان پیش‌فرض",
     "dontAskAgain": "دیگر نپرس",
     "notNow": "الان نه"
@@ -1383,7 +1383,7 @@
   "recovery": {
     "title": "بازیابی کار ذخیره‌نشده",
     "menu": "Recover unsaved work ({{count}})…",
-    "intro": "Open PDF Studio دفعهٔ قبل به‌طور عادی بسته نشد. کار ذخیره‌نشدهٔ این اسناد نگه داشته شده است:",
+    "intro": "Skiaform Markup دفعهٔ قبل به‌طور عادی بسته نشد. کار ذخیره‌نشدهٔ این اسناد نگه داشته شده است:",
     "savedAt": "نگه داشته‌شده در {{time}}",
     "pages": "صفحه‌ها: {{count}}",
     "untitled": "سند بدون عنوان",
@@ -1404,7 +1404,7 @@
     "deleteFailed": "حذف ناموفق بود: {{error}}",
     "tabLabel": "بازیابی‌شده",
     "tabTip": "پس از یک بسته‌شدن غیرمنتظره بازیابی شد. ذخیره در فایل اصلی می‌نویسد.",
-    "reloadStopped": "پنجرهٔ Open PDF Studio چند بار پشت سر هم از کار افتاد و دیگر به‌طور خودکار دوباره بارگیری نمی‌شود. کار خود را ذخیره کنید و برنامه را دوباره اجرا کنید."
+    "reloadStopped": "پنجرهٔ Skiaform Markup چند بار پشت سر هم از کار افتاد و دیگر به‌طور خودکار دوباره بارگیری نمی‌شود. کار خود را ذخیره کنید و برنامه را دوباره اجرا کنید."
   },
   "protectPdf": {
     "title": "امنیت سند",
@@ -1996,7 +1996,7 @@
       "routing": "Routing",
       "howToRespond": "Reply to this mail with \"Approved\" or \"Rejected\" and keep {{ref}} in the subject.",
       "howToSign": "Signers: return the signed PDF and keep {{ref}} in the file name.",
-      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Open PDF Studio; it is not a legally binding signature service and does not verify identities."
+      "disclaimer": "The SHA-256 above identifies the exact document version. This mail was prepared in Skiaform Markup; it is not a legally binding signature service and does not verify identities."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Enable the provider first.",
@@ -2607,7 +2607,7 @@
   "virusNotice": {
     "title": "About virus scanner warnings",
     "menu": "Virus scanner warning?",
-    "intro": "A virus scanner sometimes gives a warning about the installer of Open PDF Studio or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
+    "intro": "A virus scanner sometimes gives a warning about the installer of Skiaform Markup or about the app itself. This happens now and then with new releases of small open-source programs. We are working hard to solve this.",
     "signed": "For downloads from our official release page this is a false alarm: those files are digitally signed.",
     "action": "Do you get such a warning? Leave your virus scanner switched on and send the warning to us. We report it to the maker of the scanner, so that the warning goes away.",
     "include": "Please include the name of the virus scanner, the name of the detection and the file name.",

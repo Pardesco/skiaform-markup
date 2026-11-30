@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "Varsayılan PDF Uygulaması",
     "currentDefault": "Geçerli varsayılan:",
-    "setDefault": "Open PDF Studio'yu Varsayılan PDF Görüntüleyici Olarak Ayarla",
-    "setDefaultHelp": "Bu işlem, PDF dosyalarını açmak için varsayılan uygulama olarak Open PDF Studio'yu seçebileceğiniz sistem ayarlarınızı açacaktır.",
-    "windowsInstructions": "Windows Ayarları açıldı.\n\nOpen PDF Studio'yu varsayılan olarak ayarlamak için:\n1. \"Dosya türüne göre varsayılan uygulamaları seçin\" bölümüne gidin\n2. .pdf dosyasını bulun\n3. Tıklayın ve Open PDF Studio'yu seçin",
+    "setDefault": "Skiaform Markup'yu Varsayılan PDF Görüntüleyici Olarak Ayarla",
+    "setDefaultHelp": "Bu işlem, PDF dosyalarını açmak için varsayılan uygulama olarak Skiaform Markup'yu seçebileceğiniz sistem ayarlarınızı açacaktır.",
+    "windowsInstructions": "Windows Ayarları açıldı.\n\nSkiaform Markup'yu varsayılan olarak ayarlamak için:\n1. \"Dosya türüne göre varsayılan uygulamaları seçin\" bölümüne gidin\n2. .pdf dosyasını bulun\n3. Tıklayın ve Skiaform Markup'yu seçin",
     "windowsFailed": "Windows Ayarları açılamadı.\n\nLütfen Ayarlar > Uygulamalar > Varsayılan Uygulamalar bölümünü manuel olarak açın.",
-    "macInstructions": "macOS'te Open PDF Studio'yu varsayılan PDF görüntüleyici olarak ayarlamak için:\n\n1. Finder'da herhangi bir PDF dosyasına sağ tıklayın\n2. \"Bilgi Al\" seçeneğini seçin\n3. \"Birlikte Aç\" altında Open PDF Studio'yu seçin\n4. \"Tümünü Değiştir...\" düğmesine tıklayın",
-    "linuxInstructions": "Linux'ta Open PDF Studio'yu varsayılan PDF görüntüleyici olarak ayarlamak için:\n\nTerminalde çalıştırın:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "macOS'te Skiaform Markup'yu varsayılan PDF görüntüleyici olarak ayarlamak için:\n\n1. Finder'da herhangi bir PDF dosyasına sağ tıklayın\n2. \"Bilgi Al\" seçeneğini seçin\n3. \"Birlikte Aç\" altında Skiaform Markup'yu seçin\n4. \"Tümünü Değiştir...\" düğmesine tıklayın",
+    "linuxInstructions": "Linux'ta Skiaform Markup'yu varsayılan PDF görüntüleyici olarak ayarlamak için:\n\nTerminalde çalıştırın:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "Finder > Bilgi Al seçeneğini kontrol edin",
     "notSet": "Ayarlanmadı",
     "chosenInSystemSettings": "Sistem ayarlarında seçildi",
-    "sandboxInstructions": "Open PDF Studio bir {{package}} paketi olarak çalışıyor ve varsayılan PDF uygulamasını kendisi değiştiremez.\n\nSistem ayarlarında Varsayılan Uygulamalar altında Open PDF Studio'yu seçin veya bir PDF dosyasına sağ tıklayıp Birlikte Aç'ı kullanın.",
-    "xdgMimeMissing": "xdg-mime (xdg-utils paketi) yüklü değil, bu nedenle varsayılan PDF uygulaması buradan ayarlanamaz.\n\nxdg-utils'i yükleyin veya sistem ayarlarında Varsayılan Uygulamalar altında Open PDF Studio'yu seçin.",
-    "linuxDone": "Open PDF Studio artık PDF dosyaları için varsayılan uygulama.",
-    "linuxFailed": "Open PDF Studio varsayılan PDF uygulaması olarak ayarlanamadı.\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup bir {{package}} paketi olarak çalışıyor ve varsayılan PDF uygulamasını kendisi değiştiremez.\n\nSistem ayarlarında Varsayılan Uygulamalar altında Skiaform Markup'yu seçin veya bir PDF dosyasına sağ tıklayıp Birlikte Aç'ı kullanın.",
+    "xdgMimeMissing": "xdg-mime (xdg-utils paketi) yüklü değil, bu nedenle varsayılan PDF uygulaması buradan ayarlanamaz.\n\nxdg-utils'i yükleyin veya sistem ayarlarında Varsayılan Uygulamalar altında Skiaform Markup'yu seçin.",
+    "linuxDone": "Skiaform Markup artık PDF dosyaları için varsayılan uygulama.",
+    "linuxFailed": "Skiaform Markup varsayılan PDF uygulaması olarak ayarlanamadı.\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "Dosya Gezgini",
@@ -251,7 +251,7 @@
     "otherHandler": "PDF küçük resimleri şu anda {{name}} tarafından sağlanıyor.",
     "defaultApp": "Varsayılan PDF uygulamanız kendi küçük resimlerini gösteriyor ({{name}}). Windows, o uygulama varsayılan PDF uygulamanız olduğu sürece bunları kullanır.",
     "replaceTitle": "PDF küçük resimleri",
-    "replaceConfirm": "{{name}} zaten Dosya Gezgini'nde PDF küçük resimleri sağlıyor.\n\nWindows hesabınız için bunların yerine Open PDF Studio küçük resimleri gösterilsin mi? Bu seçeneği kapattığınızda önceki küçük resimler geri gelir.",
+    "replaceConfirm": "{{name}} zaten Dosya Gezgini'nde PDF küçük resimleri sağlıyor.\n\nWindows hesabınız için bunların yerine Skiaform Markup küçük resimleri gösterilsin mi? Bu seçeneği kapattığınızda önceki küçük resimler geri gelir.",
     "failed": "Dosya Gezgini küçük resim ayarı değiştirilemedi."
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "Yazıcı durumu okunamadı.",
     "howTitle": "Nasıl çalışır",
     "how1": "Herhangi bir programda Yazdır'ı seçin ve {{printer}} yazıcısını seçin.",
-    "how2": "Yazdırma, Open PDF Studio'nun yazıcı penceresinde görünür.",
+    "how2": "Yazdırma, Skiaform Markup'nun yazıcı penceresinde görünür.",
     "how3": "İşleri önizleyin, sıralayın, birleştirin ve tek PDF olarak kaydedin ya da Studio'da açın.",
     "openWindow": "Yazıcı penceresini aç",
     "openWindowTip": "Yakalanan yazdırma işlerini göster"

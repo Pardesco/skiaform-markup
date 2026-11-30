@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "Nie udało się odczytać pliku z magazynu. Spróbuj ponownie.",
   "hostInvalidPdf": "{{name}} nie jest prawidłowym plikiem PDF i nie można go otworzyć.",
-  "hostNoContact": "Strona zawierająca Open PDF Studio nie odpowiada, więc nie można otwierać ani zapisywać plików. Odśwież stronę i spróbuj ponownie.",
+  "hostNoContact": "Strona zawierająca Skiaform Markup nie odpowiada, więc nie można otwierać ani zapisywać plików. Odśwież stronę i spróbuj ponownie.",
   "hostSaveConflict": "Ktoś inny zapisał ten plik w międzyczasie. Twoje zmiany zapisano jako osobną kopię: {{name}}. Kolejne zapisy trafią do tej kopii.",
   "hostSaveNotLocked": "Ten plik nie jest zarezerwowany dla Ciebie, więc inni mogą go zmieniać w tym samym czasie. Twoje zmiany są zapisywane jako nowe wersje; nic nie jest nadpisywane.",
   "hostReadOnlySave": "Ten plik jest otwarty tylko do odczytu, więc nie można w nim zapisać zmian. Użyj polecenia Zapisz jako, aby pobrać kopię.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "Nieprawidłowy zakres stron. Proszę wprowadzić prawidłowe numery stron.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "Nie wybrano pliku PDF",
   "noDocumentsHint": "Kliknij \"Otwórz PDF\", aby przeglądać i adnotować plik PDF",
   "solid": "Ciągła",
@@ -357,7 +357,7 @@
     "fileAssoc": "Ta przenośna kopia nie jest zarejestrowana w systemie Windows. Aby otwierać nią pliki PDF, kliknij plik PDF prawym przyciskiem myszy, wybierz Otwórz za pomocą > Wybierz inną aplikację i wskaż open-pdf-studio.exe w tym folderze.",
     "explorerThumbnails": "Miniatury PDF w Eksploratorze plików są dostępne tylko w wersji zainstalowanej.",
     "virtualPrinter": "Drukarka wirtualna jest dostępna tylko w wersji zainstalowanej: jest dodawana do systemu Windows z uprawnieniami administratora.",
-    "notWritable": "Open PDF Studio nie może zapisywać w folderze {{dir}}, więc tym razem ustawienia są zapisywane w Twoim profilu użytkownika. Przenieś folder przenośny w miejsce z prawem zapisu, na przykład na pendrive lub do folderu Dokumenty."
+    "notWritable": "Skiaform Markup nie może zapisywać w folderze {{dir}}, więc tym razem ustawienia są zapisywane w Twoim profilu użytkownika. Przenieś folder przenośny w miejsce z prawem zapisu, na przykład na pendrive lub do folderu Dokumenty."
   },
   "protectedPdfNoPrint": "Uprawnienia tego dokumentu nie zezwalają na drukowanie.",
   "share": {

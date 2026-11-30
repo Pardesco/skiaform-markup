@@ -15,18 +15,18 @@
   "closeAll": "סגירת הכול",
   "aboutPanel": {
     "title": "אודות",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "טכנולוגיה ללא כבלים",
     "description": "עורך PDF מקצועי לצפייה, הוספת הערות ועריכת מסמכי PDF. נבנה עם טכנולוגיות קוד פתוח.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "מלטינית \"לשתף ולהפיץ\" - אנו משחררים עסקים מנעילת ספקים באמצעות פתרונות קוד פתוח מקצועיים. תמחור שקוף, קוד שקוף.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "חינם לתמיד, ללא מנויים",
     "featureOpen": "קוד פתוח, קוד שקוף",
     "featureNoLock": "ללא נעילת ספקים, פורמטים פתוחים",
-    "license": "מורשה תחת MIT. חינם לשימוש אישי ומסחרי.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "אתר אינטרנט",
     "contact": "יצירת קשר",
-    "copyright": "© 2026 OpenAEC Foundation. רישיון MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "גרסה"
   },
   "whatsNew": {

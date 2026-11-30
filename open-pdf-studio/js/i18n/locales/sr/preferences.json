@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "Подразумевана PDF апликација",
     "currentDefault": "Тренутно подразумевана:",
-    "setDefault": "Постави Open PDF Studio као подразумевани PDF прегледач",
-    "setDefaultHelp": "Ово ће отворити системска подешавања где можете изабрати Open PDF Studio као подразумевану апликацију за отварање PDF фајлова.",
-    "windowsInstructions": "Windows подешавања су отворена.\n\nДа бисте поставили Open PDF Studio као подразумевани:\n1. Скролујте до \"Изаберите подразумеване апликације по типу фајла\"\n2. Пронађите .pdf\n3. Кликните и изаберите Open PDF Studio",
+    "setDefault": "Постави Skiaform Markup као подразумевани PDF прегледач",
+    "setDefaultHelp": "Ово ће отворити системска подешавања где можете изабрати Skiaform Markup као подразумевану апликацију за отварање PDF фајлова.",
+    "windowsInstructions": "Windows подешавања су отворена.\n\nДа бисте поставили Skiaform Markup као подразумевани:\n1. Скролујте до \"Изаберите подразумеване апликације по типу фајла\"\n2. Пронађите .pdf\n3. Кликните и изаберите Skiaform Markup",
     "windowsFailed": "Не могу да отворим Windows подешавања.\n\nМолимо вас да ручно отворите Подешавања > Апликације > Подразумеване апликације.",
-    "macInstructions": "Да бисте поставили Open PDF Studio као подразумевани PDF прегледач на macOS:\n\n1. Десни клик на било који PDF фајл у Finder-у\n2. Изаберите \"Get Info\"\n3. Под \"Open with\", изаберите Open PDF Studio\n4. Кликните \"Change All...\"",
-    "linuxInstructions": "Да бисте поставили Open PDF Studio као подразумевани PDF прегледач на Linux-у:\n\nПокрените у терминалу:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "Да бисте поставили Skiaform Markup као подразумевани PDF прегледач на macOS:\n\n1. Десни клик на било који PDF фајл у Finder-у\n2. Изаберите \"Get Info\"\n3. Под \"Open with\", изаберите Skiaform Markup\n4. Кликните \"Change All...\"",
+    "linuxInstructions": "Да бисте поставили Skiaform Markup као подразумевани PDF прегледач на Linux-у:\n\nПокрените у терминалу:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "Проверите Finder > Get Info",
     "notSet": "Није постављено",
     "chosenInSystemSettings": "Изабрано у подешавањима система",
-    "sandboxInstructions": "Open PDF Studio ради као {{package}} пакет и не може сам да промени подразумевану PDF апликацију.\n\nИзаберите Open PDF Studio у подешавањима система под Подразумеване апликације или десним кликом на PDF датотеку употребите Отвори помоћу.",
-    "xdgMimeMissing": "xdg-mime (пакет xdg-utils) није инсталиран, па се подразумевана PDF апликација не може подесити одавде.\n\nИнсталирајте xdg-utils или изаберите Open PDF Studio у подешавањима система под Подразумеване апликације.",
-    "linuxDone": "Open PDF Studio је сада подразумевана апликација за PDF датотеке.",
-    "linuxFailed": "Није могуће подесити Open PDF Studio као подразумевану PDF апликацију.\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup ради као {{package}} пакет и не може сам да промени подразумевану PDF апликацију.\n\nИзаберите Skiaform Markup у подешавањима система под Подразумеване апликације или десним кликом на PDF датотеку употребите Отвори помоћу.",
+    "xdgMimeMissing": "xdg-mime (пакет xdg-utils) није инсталиран, па се подразумевана PDF апликација не може подесити одавде.\n\nИнсталирајте xdg-utils или изаберите Skiaform Markup у подешавањима система под Подразумеване апликације.",
+    "linuxDone": "Skiaform Markup је сада подразумевана апликација за PDF датотеке.",
+    "linuxFailed": "Није могуће подесити Skiaform Markup као подразумевану PDF апликацију.\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "Истраживач датотека",
@@ -251,7 +251,7 @@
     "otherHandler": "Сличице PDF датотека тренутно обезбеђује {{name}}.",
     "defaultApp": "Ваша подразумевана апликација за PDF приказује сопствене сличице ({{name}}). Windows их користи док је та апликација ваша подразумевана апликација за PDF.",
     "replaceTitle": "Сличице PDF датотека",
-    "replaceConfirm": "{{name}} већ обезбеђује сличице PDF датотека у Истраживачу датотека.\n\nДа ли уместо тога за ваш Windows налог желите сличице из Open PDF Studio? Искључивањем ове опције враћају се претходне сличице.",
+    "replaceConfirm": "{{name}} већ обезбеђује сличице PDF датотека у Истраживачу датотека.\n\nДа ли уместо тога за ваш Windows налог желите сличице из Skiaform Markup? Искључивањем ове опције враћају се претходне сличице.",
     "failed": "Подешавање сличица у Истраживачу датотека није могло да се промени."
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "Стање штампача није могло да се прочита.",
     "howTitle": "Како ради",
     "how1": "У било ком програму изаберите Штампај и изаберите {{printer}}.",
-    "how2": "Штампање се појављује у прозору штампача програма Open PDF Studio.",
+    "how2": "Штампање се појављује у прозору штампача програма Skiaform Markup.",
     "how3": "Прегледајте, мењајте редослед, спајајте и чувајте задатке као један PDF или их отворите у Studio.",
     "openWindow": "Отвори прозор штампача",
     "openWindowTip": "Прикажи ухваћене задатке штампања"

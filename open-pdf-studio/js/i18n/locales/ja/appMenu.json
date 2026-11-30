@@ -15,18 +15,18 @@
   "closeAll": "すべて閉じる",
   "aboutPanel": {
     "title": "バージョン情報",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT Without Chains",
     "description": "PDF ドキュメントの表示、注釈、編集に対応したプロフェッショナルな PDF エディターです。オープンソース技術で構築されています。",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "ラテン語の「共有と配布」に由来 — 専門的なオープンソースソリューションでベンダーロックインからビジネスを解放します。透明な価格設定、透明なコード。",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "永久無料、サブスクリプション不要",
     "featureOpen": "オープンソース、透明なコード",
     "featureNoLock": "ベンダーロックインなし、オープンフォーマット",
-    "license": "MIT ライセンスの下で提供。個人利用および商用利用が無料です。",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "ウェブサイト",
     "contact": "お問い合わせ",
-    "copyright": "© 2026 OpenAEC Foundation. MIT ライセンスの下で提供。",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "バージョン"
   },
   "whatsNew": {

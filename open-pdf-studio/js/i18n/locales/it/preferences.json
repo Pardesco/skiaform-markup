@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "Applicazione PDF predefinita",
     "currentDefault": "Predefinita corrente:",
-    "setDefault": "Imposta Open PDF Studio come visualizzatore PDF predefinito",
-    "setDefaultHelp": "Verranno aperte le impostazioni di sistema dove è possibile selezionare Open PDF Studio come applicazione predefinita per aprire i file PDF.",
-    "windowsInstructions": "Impostazioni di Windows aperte.\n\nPer impostare Open PDF Studio come predefinito:\n1. Scorrere verso il basso fino a \"Scegli app predefinite per tipo di file\"\n2. Trovare .pdf\n3. Fare clic e selezionare Open PDF Studio",
+    "setDefault": "Imposta Skiaform Markup come visualizzatore PDF predefinito",
+    "setDefaultHelp": "Verranno aperte le impostazioni di sistema dove è possibile selezionare Skiaform Markup come applicazione predefinita per aprire i file PDF.",
+    "windowsInstructions": "Impostazioni di Windows aperte.\n\nPer impostare Skiaform Markup come predefinito:\n1. Scorrere verso il basso fino a \"Scegli app predefinite per tipo di file\"\n2. Trovare .pdf\n3. Fare clic e selezionare Skiaform Markup",
     "windowsFailed": "Impossibile aprire le Impostazioni di Windows.\n\nAprire manualmente Impostazioni > App > App predefinite.",
-    "macInstructions": "Per impostare Open PDF Studio come visualizzatore PDF predefinito su macOS:\n\n1. Fare clic destro su qualsiasi file PDF nel Finder\n2. Selezionare \"Ottieni informazioni\"\n3. In \"Apri con\", selezionare Open PDF Studio\n4. Fare clic su \"Modifica tutto...\"",
-    "linuxInstructions": "Per impostare Open PDF Studio come visualizzatore PDF predefinito su Linux:\n\nEseguire nel terminale:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "Per impostare Skiaform Markup come visualizzatore PDF predefinito su macOS:\n\n1. Fare clic destro su qualsiasi file PDF nel Finder\n2. Selezionare \"Ottieni informazioni\"\n3. In \"Apri con\", selezionare Skiaform Markup\n4. Fare clic su \"Modifica tutto...\"",
+    "linuxInstructions": "Per impostare Skiaform Markup come visualizzatore PDF predefinito su Linux:\n\nEseguire nel terminale:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "Controllare Finder > Ottieni informazioni",
     "notSet": "Non impostato",
     "chosenInSystemSettings": "Scelto nelle impostazioni di sistema",
-    "sandboxInstructions": "Open PDF Studio è in esecuzione come pacchetto {{package}} e non può modificare da solo l'app PDF predefinita.\n\nScegli Open PDF Studio nelle impostazioni di sistema in Applicazioni predefinite, oppure fai clic con il tasto destro su un file PDF e usa Apri con.",
-    "xdgMimeMissing": "xdg-mime (pacchetto xdg-utils) non è installato, quindi l'app PDF predefinita non può essere impostata da qui.\n\nInstalla xdg-utils oppure scegli Open PDF Studio nelle impostazioni di sistema in Applicazioni predefinite.",
-    "linuxDone": "Open PDF Studio è ora l'app predefinita per i file PDF.",
-    "linuxFailed": "Impossibile impostare Open PDF Studio come app PDF predefinita.\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup è in esecuzione come pacchetto {{package}} e non può modificare da solo l'app PDF predefinita.\n\nScegli Skiaform Markup nelle impostazioni di sistema in Applicazioni predefinite, oppure fai clic con il tasto destro su un file PDF e usa Apri con.",
+    "xdgMimeMissing": "xdg-mime (pacchetto xdg-utils) non è installato, quindi l'app PDF predefinita non può essere impostata da qui.\n\nInstalla xdg-utils oppure scegli Skiaform Markup nelle impostazioni di sistema in Applicazioni predefinite.",
+    "linuxDone": "Skiaform Markup è ora l'app predefinita per i file PDF.",
+    "linuxFailed": "Impossibile impostare Skiaform Markup come app PDF predefinita.\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "Esplora file",
@@ -251,7 +251,7 @@
     "otherHandler": "Le miniature dei PDF sono attualmente fornite da {{name}}.",
     "defaultApp": "La tua app PDF predefinita mostra le proprie miniature ({{name}}). Windows le usa finché quell'app resta l'app PDF predefinita.",
     "replaceTitle": "Miniature PDF",
-    "replaceConfirm": "{{name}} fornisce già le miniature dei PDF in Esplora file.\n\nMostrare invece le miniature di Open PDF Studio per il tuo account Windows? Disattivando questa opzione vengono ripristinate le miniature precedenti.",
+    "replaceConfirm": "{{name}} fornisce già le miniature dei PDF in Esplora file.\n\nMostrare invece le miniature di Skiaform Markup per il tuo account Windows? Disattivando questa opzione vengono ripristinate le miniature precedenti.",
     "failed": "Impossibile modificare l'impostazione delle miniature di Esplora file."
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "Impossibile leggere lo stato della stampante.",
     "howTitle": "Come funziona",
     "how1": "In qualsiasi programma scegli Stampa e seleziona {{printer}}.",
-    "how2": "La stampa compare nella finestra della stampante di Open PDF Studio.",
+    "how2": "La stampa compare nella finestra della stampante di Skiaform Markup.",
     "how3": "Visualizza l'anteprima, riordina, unisci e salva i processi come un unico PDF, oppure aprili in Studio.",
     "openWindow": "Apri finestra stampante",
     "openWindowTip": "Mostra i processi di stampa catturati"

@@ -40,7 +40,7 @@
   "printQueue": {
     "toolbarLabel": "Acties voor afdrukopdrachten",
     "openInStudio": "Openen in Studio",
-    "openInStudioTip": "Open de geselecteerde opdracht in Open PDF Studio (Enter of dubbelklikken). Meerdere geselecteerde opdrachten openen als één samengevoegd document.",
+    "openInStudioTip": "Open de geselecteerde opdracht in Skiaform Markup (Enter of dubbelklikken). Meerdere geselecteerde opdrachten openen als één samengevoegd document.",
     "mergeSelected": "Selectie samenvoegen…",
     "mergeSelectedTip": "Voeg de geselecteerde opdrachten in lijstvolgorde samen tot één PDF en sla die op",
     "saveAs": "Opslaan als…",
@@ -80,11 +80,11 @@
     "adding": "PDF-bestanden toevoegen…",
     "saving": "Opslaan…",
     "merging": "Samenvoegen {{done}} van {{count}}…",
-    "opening": "Openen in Open PDF Studio…",
+    "opening": "Openen in Skiaform Markup…",
     "deleting": "Verwijderen…",
     "saved": "Opgeslagen als {{name}}",
     "merged": "Samengevoegd en opgeslagen als {{name}}",
-    "opened": "Geopend in Open PDF Studio",
+    "opened": "Geopend in Skiaform Markup",
     "deleted": "Verwijderd: {{count}}",
     "failed": "Mislukt: {{message}}",
     "mergedFileName": "Samengevoegd",
@@ -443,7 +443,7 @@
   },
   "update": {
     "title": "Software-update",
-    "newVersionAvailable": "Er is een nieuwe versie van Open PDF Studio beschikbaar.",
+    "newVersionAvailable": "Er is een nieuwe versie van Skiaform Markup beschikbaar.",
     "currentVersion": "Huidige versie:",
     "newVersion": "Nieuwe versie:",
     "releaseNotes": "Release-opmerkingen:",
@@ -593,7 +593,7 @@
   },
   "defaultPdfApp": {
     "title": "Standaard PDF-app",
-    "message": "Open PDF Studio is niet ingesteld als de standaardapp voor het openen van PDF-bestanden. Wilt u deze als standaard instellen?",
+    "message": "Skiaform Markup is niet ingesteld als de standaardapp voor het openen van PDF-bestanden. Wilt u deze als standaard instellen?",
     "setAsDefault": "Als standaard instellen",
     "dontAskAgain": "Niet meer vragen",
     "notNow": "Niet nu"
@@ -1388,7 +1388,7 @@
   "recovery": {
     "title": "Niet-opgeslagen werk herstellen",
     "menu": "Niet-opgeslagen werk herstellen ({{count}})…",
-    "intro": "Open PDF Studio is de vorige keer niet normaal afgesloten. Van deze documenten is niet-opgeslagen werk bewaard:",
+    "intro": "Skiaform Markup is de vorige keer niet normaal afgesloten. Van deze documenten is niet-opgeslagen werk bewaard:",
     "savedAt": "Bewaard op {{time}}",
     "pages": "Pagina's: {{count}}",
     "untitled": "Naamloos document",
@@ -1409,7 +1409,7 @@
     "deleteFailed": "Verwijderen is mislukt: {{error}}",
     "tabLabel": "hersteld",
     "tabTip": "Hersteld na een onverwachte afsluiting. Opslaan schrijft naar het oorspronkelijke bestand.",
-    "reloadStopped": "Het venster van Open PDF Studio is meerdere keren kort na elkaar vastgelopen en wordt niet meer automatisch opnieuw geladen. Sla uw werk op en start de app opnieuw."
+    "reloadStopped": "Het venster van Skiaform Markup is meerdere keren kort na elkaar vastgelopen en wordt niet meer automatisch opnieuw geladen. Sla uw werk op en start de app opnieuw."
   },
   "protectPdf": {
     "title": "Documentbeveiliging",
@@ -2001,7 +2001,7 @@
       "routing": "Volgorde",
       "howToRespond": "Beantwoord deze mail met \"Goedgekeurd\" of \"Afgewezen\" en laat {{ref}} in het onderwerp staan.",
       "howToSign": "Ondertekenaars: stuur de ondertekende PDF terug en laat {{ref}} in de bestandsnaam staan.",
-      "disclaimer": "De SHA-256 hierboven identificeert de exacte documentversie. Deze mail is voorbereid in Open PDF Studio; dit is geen juridisch bindende ondertekendienst en identiteiten worden niet geverifieerd."
+      "disclaimer": "De SHA-256 hierboven identificeert de exacte documentversie. Deze mail is voorbereid in Skiaform Markup; dit is geen juridisch bindende ondertekendienst en identiteiten worden niet geverifieerd."
     },
     "errors": {
       "CONFIGURE_ADAPTER_FIRST": "Schakel de provider eerst in.",
@@ -2612,7 +2612,7 @@
   "virusNotice": {
     "title": "Over meldingen van virusscanners",
     "menu": "Melding van virusscanner?",
-    "intro": "Soms geeft een virusscanner een waarschuwing bij het installatieprogramma van Open PDF Studio of bij de app zelf. Dat gebeurt af en toe bij nieuwe versies van kleine opensourceprogramma's. We zijn er druk mee bezig om dit op te lossen.",
+    "intro": "Soms geeft een virusscanner een waarschuwing bij het installatieprogramma van Skiaform Markup of bij de app zelf. Dat gebeurt af en toe bij nieuwe versies van kleine opensourceprogramma's. We zijn er druk mee bezig om dit op te lossen.",
     "signed": "Bij downloads van onze officiële releasepagina is dat vals alarm: die bestanden zijn digitaal ondertekend.",
     "action": "Krijg je zo'n waarschuwing? Laat je virusscanner gewoon aan staan en stuur de melding naar ons. Wij geven haar door aan de maker van de scanner, zodat de waarschuwing verdwijnt.",
     "include": "Vermeld daarbij de naam van de virusscanner, de naam van de detectie en de bestandsnaam.",

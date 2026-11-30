@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "לא ניתן היה לקרוא את הקובץ מהאחסון. נסו שוב.",
   "hostInvalidPdf": "{{name}} אינו קובץ PDF תקין ולא ניתן היה לפתוח אותו.",
-  "hostNoContact": "הדף שבו נמצא Open PDF Studio אינו מגיב, ולכן לא ניתן לפתוח או לשמור קבצים. טענו מחדש את הדף ונסו שוב.",
+  "hostNoContact": "הדף שבו נמצא Skiaform Markup אינו מגיב, ולכן לא ניתן לפתוח או לשמור קבצים. טענו מחדש את הדף ונסו שוב.",
   "hostSaveConflict": "מישהו אחר שמר את הקובץ הזה בינתיים. השינויים שלך נשמרו כעותק נפרד: {{name}}. השמירות הבאות יישמרו בעותק הזה.",
   "hostSaveNotLocked": "הקובץ הזה לא שמור עבורך, כך שאחרים יכולים לשנות אותו בו־זמנית. השינויים שלך נשמרים כגרסאות חדשות; שום דבר לא נדרס.",
   "hostReadOnlySave": "הקובץ הזה פתוח לקריאה בלבד, ולכן אי אפשר לשמור בו שינויים. השתמש ב'שמירה בשם' כדי להוריד עותק.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "טווח עמודים לא חוקי. אנא הזן מספרי עמודים תקינים.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "לא נבחר PDF",
   "noDocumentsHint": "לחץ על \"פתיחת PDF\" כדי לעיין ולהוסיף הערות ל-PDF",
   "solid": "רציף",
@@ -357,7 +357,7 @@
     "fileAssoc": "עותק נייד זה אינו רשום ב-Windows. כדי לפתוח בו קובצי PDF, לחץ לחיצה ימנית על קובץ PDF, בחר פתח באמצעות > בחר אפליקציה אחרת, ובחר את open-pdf-studio.exe בתיקייה זו.",
     "explorerThumbnails": "תמונות ממוזערות של PDF בסייר הקבצים זמינות רק בגרסה המותקנת.",
     "virtualPrinter": "המדפסת הווירטואלית זמינה רק בגרסה המותקנת: היא מתווספת ל-Windows עם הרשאות מנהל.",
-    "notWritable": "Open PDF Studio אינו יכול לכתוב לתיקייה {{dir}}, ולכן הפעם ההגדרות שלך נשמרות בפרופיל המשתמש שלך. העבר את התיקייה הניידת למיקום שניתן לכתוב בו, כמו כונן USB או תיקיית המסמכים."
+    "notWritable": "Skiaform Markup אינו יכול לכתוב לתיקייה {{dir}}, ולכן הפעם ההגדרות שלך נשמרות בפרופיל המשתמש שלך. העבר את התיקייה הניידת למיקום שניתן לכתוב בו, כמו כונן USB או תיקיית המסמכים."
   },
   "protectedPdfNoPrint": "ההרשאות של מסמך זה אינן מתירות הדפסה.",
   "share": {

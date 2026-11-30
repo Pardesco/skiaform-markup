@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "ডিফল্ট PDF অ্যাপ্লিকেশন",
     "currentDefault": "বর্তমান ডিফল্ট:",
-    "setDefault": "Open PDF Studio কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করুন",
-    "setDefaultHelp": "এটি আপনার সিস্টেম সেটিংস খুলবে যেখানে আপনি PDF ফাইল খোলার জন্য ডিফল্ট অ্যাপ্লিকেশন হিসেবে Open PDF Studio নির্বাচন করতে পারবেন।",
-    "windowsInstructions": "উইন্ডোজ সেটিংস খোলা হয়েছে।\n\nOpen PDF Studio ডিফল্ট হিসেবে সেট করতে:\n1. \"ফাইলের ধরন অনুযায়ী ডিফল্ট অ্যাপ নির্বাচন করুন\" এ স্ক্রল করুন\n2. .pdf খুঁজুন\n3. ক্লিক করুন এবং Open PDF Studio নির্বাচন করুন",
+    "setDefault": "Skiaform Markup কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করুন",
+    "setDefaultHelp": "এটি আপনার সিস্টেম সেটিংস খুলবে যেখানে আপনি PDF ফাইল খোলার জন্য ডিফল্ট অ্যাপ্লিকেশন হিসেবে Skiaform Markup নির্বাচন করতে পারবেন।",
+    "windowsInstructions": "উইন্ডোজ সেটিংস খোলা হয়েছে।\n\nSkiaform Markup ডিফল্ট হিসেবে সেট করতে:\n1. \"ফাইলের ধরন অনুযায়ী ডিফল্ট অ্যাপ নির্বাচন করুন\" এ স্ক্রল করুন\n2. .pdf খুঁজুন\n3. ক্লিক করুন এবং Skiaform Markup নির্বাচন করুন",
     "windowsFailed": "উইন্ডোজ সেটিংস খোলা যায়নি।\n\nঅনুগ্রহ করে ম্যানুয়ালি সেটিংস > অ্যাপস > ডিফল্ট অ্যাপস খুলুন।",
-    "macInstructions": "macOS-এ Open PDF Studio কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করতে:\n\n1. ফাইন্ডারে যেকোনো PDF ফাইলে ডান-ক্লিক করুন\n2. \"তথ্য পান\" নির্বাচন করুন\n3. \"এর সাথে খুলুন\" এ Open PDF Studio নির্বাচন করুন\n4. \"সমস্ত পরিবর্তন করুন...\" ক্লিক করুন",
-    "linuxInstructions": "লিনাক্সে Open PDF Studio কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করতে:\n\nটার্মিনালে চালান:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "macOS-এ Skiaform Markup কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করতে:\n\n1. ফাইন্ডারে যেকোনো PDF ফাইলে ডান-ক্লিক করুন\n2. \"তথ্য পান\" নির্বাচন করুন\n3. \"এর সাথে খুলুন\" এ Skiaform Markup নির্বাচন করুন\n4. \"সমস্ত পরিবর্তন করুন...\" ক্লিক করুন",
+    "linuxInstructions": "লিনাক্সে Skiaform Markup কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করতে:\n\nটার্মিনালে চালান:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "ফাইন্ডার > তথ্য পান দেখুন",
     "notSet": "সেট করা নেই",
     "chosenInSystemSettings": "সিস্টেম সেটিংসে নির্বাচিত",
-    "sandboxInstructions": "Open PDF Studio একটি {{package}} প্যাকেজ হিসেবে চলছে এবং নিজে ডিফল্ট PDF অ্যাপ পরিবর্তন করতে পারে না।\n\nসিস্টেম সেটিংসে ডিফল্ট অ্যাপ্লিকেশন অংশে Open PDF Studio বেছে নিন, অথবা কোনো PDF ফাইলে ডান-ক্লিক করে এর সাথে খুলুন ব্যবহার করুন।",
-    "xdgMimeMissing": "xdg-mime (প্যাকেজ xdg-utils) ইনস্টল করা নেই, তাই এখান থেকে ডিফল্ট PDF অ্যাপ সেট করা যাবে না।\n\nxdg-utils ইনস্টল করুন, অথবা সিস্টেম সেটিংসে ডিফল্ট অ্যাপ্লিকেশন অংশে Open PDF Studio বেছে নিন।",
-    "linuxDone": "Open PDF Studio এখন PDF ফাইলের ডিফল্ট অ্যাপ।",
-    "linuxFailed": "Open PDF Studio-কে ডিফল্ট PDF অ্যাপ হিসেবে সেট করা যায়নি।\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup একটি {{package}} প্যাকেজ হিসেবে চলছে এবং নিজে ডিফল্ট PDF অ্যাপ পরিবর্তন করতে পারে না।\n\nসিস্টেম সেটিংসে ডিফল্ট অ্যাপ্লিকেশন অংশে Skiaform Markup বেছে নিন, অথবা কোনো PDF ফাইলে ডান-ক্লিক করে এর সাথে খুলুন ব্যবহার করুন।",
+    "xdgMimeMissing": "xdg-mime (প্যাকেজ xdg-utils) ইনস্টল করা নেই, তাই এখান থেকে ডিফল্ট PDF অ্যাপ সেট করা যাবে না।\n\nxdg-utils ইনস্টল করুন, অথবা সিস্টেম সেটিংসে ডিফল্ট অ্যাপ্লিকেশন অংশে Skiaform Markup বেছে নিন।",
+    "linuxDone": "Skiaform Markup এখন PDF ফাইলের ডিফল্ট অ্যাপ।",
+    "linuxFailed": "Skiaform Markup-কে ডিফল্ট PDF অ্যাপ হিসেবে সেট করা যায়নি।\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "ফাইল এক্সপ্লোরার",
@@ -251,7 +251,7 @@
     "otherHandler": "PDF থাম্বনেইল বর্তমানে {{name}} সরবরাহ করছে।",
     "defaultApp": "আপনার ডিফল্ট PDF অ্যাপ নিজস্ব থাম্বনেইল দেখায় ({{name}})। সেই অ্যাপ যতক্ষণ আপনার ডিফল্ট PDF অ্যাপ থাকে, Windows ততক্ষণ সেগুলোই ব্যবহার করে।",
     "replaceTitle": "PDF থাম্বনেইল",
-    "replaceConfirm": "{{name}} ইতিমধ্যে ফাইল এক্সপ্লোরারে PDF থাম্বনেইল সরবরাহ করে।\n\nআপনার Windows অ্যাকাউন্টের জন্য তার বদলে Open PDF Studio-এর থাম্বনেইল দেখাবেন? এই বিকল্পটি বন্ধ করলে আগের থাম্বনেইল ফিরে আসে।",
+    "replaceConfirm": "{{name}} ইতিমধ্যে ফাইল এক্সপ্লোরারে PDF থাম্বনেইল সরবরাহ করে।\n\nআপনার Windows অ্যাকাউন্টের জন্য তার বদলে Skiaform Markup-এর থাম্বনেইল দেখাবেন? এই বিকল্পটি বন্ধ করলে আগের থাম্বনেইল ফিরে আসে।",
     "failed": "ফাইল এক্সপ্লোরারের থাম্বনেইল সেটিং বদলানো যায়নি।"
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "প্রিন্টারের স্থিতি পড়া যায়নি।",
     "howTitle": "এটি কীভাবে কাজ করে",
     "how1": "যেকোনো প্রোগ্রামে মুদ্রণ বেছে নিন এবং {{printer}} নির্বাচন করুন।",
-    "how2": "মুদ্রণটি Open PDF Studio-র প্রিন্টার উইন্ডোতে দেখা যায়।",
+    "how2": "মুদ্রণটি Skiaform Markup-র প্রিন্টার উইন্ডোতে দেখা যায়।",
     "how3": "কাজগুলো প্রিভিউ, পুনর্বিন্যাস ও একত্রিত করে একটি PDF হিসেবে সংরক্ষণ করুন, অথবা Studio-তে খুলুন।",
     "openWindow": "প্রিন্টার উইন্ডো খুলুন",
     "openWindowTip": "সংগৃহীত মুদ্রণ কাজগুলো দেখান"

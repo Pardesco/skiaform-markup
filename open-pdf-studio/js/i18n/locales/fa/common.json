@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "خواندن فایل از فضای ذخیره‌سازی ممکن نشد. دوباره تلاش کنید.",
   "hostInvalidPdf": "{{name}} یک فایل PDF معتبر نیست و باز نشد.",
-  "hostNoContact": "صفحه‌ای که Open PDF Studio در آن قرار دارد پاسخ نمی‌دهد، بنابراین فایل‌ها باز یا ذخیره نمی‌شوند. صفحه را دوباره بارگیری کنید و دوباره تلاش کنید.",
+  "hostNoContact": "صفحه‌ای که Skiaform Markup در آن قرار دارد پاسخ نمی‌دهد، بنابراین فایل‌ها باز یا ذخیره نمی‌شوند. صفحه را دوباره بارگیری کنید و دوباره تلاش کنید.",
   "hostSaveConflict": "شخص دیگری در این فاصله این فایل را ذخیره کرده است. تغییرات شما به‌صورت یک نسخهٔ جداگانه ذخیره شد: {{name}}. ذخیره‌های بعدی در همان نسخه انجام می‌شود.",
   "hostSaveNotLocked": "این فایل برای شما رزرو نشده است، بنابراین دیگران می‌توانند هم‌زمان آن را تغییر دهند. تغییرات شما به‌صورت نسخه‌های جدید ذخیره می‌شود؛ چیزی بازنویسی نمی‌شود.",
   "hostReadOnlySave": "این فایل فقط‌خواندنی باز شده است، بنابراین نمی‌توان تغییرات را در آن ذخیره کرد. برای دانلود یک نسخه از «ذخیره با نام» استفاده کنید.",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "محدوده صفحات نامعتبر است. لطفاً شماره صفحات معتبر وارد کنید.",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "هیچ PDF انتخاب نشده",
   "noDocumentsHint": "برای مرور و حاشیه‌نویسی یک PDF روی \"باز کردن PDF\" کلیک کنید",
   "solid": "توپر",
@@ -357,7 +357,7 @@
     "fileAssoc": "این نسخه قابل‌حمل در Windows ثبت نشده است. برای باز کردن فایل‌های PDF با آن، روی یک PDF کلیک راست کنید، Open with > Choose another app را انتخاب کنید و open-pdf-studio.exe را در همین پوشه برگزینید.",
     "explorerThumbnails": "تصاویر بندانگشتی PDF در File Explorer فقط در نسخه نصب‌شده در دسترس است.",
     "virtualPrinter": "چاپگر مجازی فقط در نسخه نصب‌شده در دسترس است: با دسترسی مدیر به Windows افزوده می‌شود.",
-    "notWritable": "Open PDF Studio نمی‌تواند در پوشه {{dir}} بنویسد، بنابراین این بار تنظیمات شما در نمایه کاربری‌تان ذخیره می‌شود. پوشه قابل‌حمل را به مکانی قابل نوشتن، مانند یک حافظه USB یا پوشه Documents، منتقل کنید."
+    "notWritable": "Skiaform Markup نمی‌تواند در پوشه {{dir}} بنویسد، بنابراین این بار تنظیمات شما در نمایه کاربری‌تان ذخیره می‌شود. پوشه قابل‌حمل را به مکانی قابل نوشتن، مانند یک حافظه USB یا پوشه Documents، منتقل کنید."
   },
   "protectedPdfNoPrint": "مجوزهای این سند اجازهٔ چاپ نمی‌دهند.",
   "share": {

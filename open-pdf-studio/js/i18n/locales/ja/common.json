@@ -111,7 +111,7 @@
     "readOnly": {
       "title": "Opened read-only",
       "kenmerk": "{{name}} is read-only: it has the read-only attribute, or you only have read permission on this location.",
-      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Open PDF Studio cannot reserve it.",
+      "in-gebruik": "{{name}} is open in another application or is being synchronized, so Skiaform Markup cannot reserve it.",
       "geweigerd": "{{name}} cannot be reserved: Windows denied it.",
       "mislukt": "{{name}} could not be reserved.",
       "saveAs": "It has been opened read-only. You can make changes; use Save As to save them to another file."
@@ -119,7 +119,7 @@
   },
   "hostOpenFailed": "ストレージからファイルを読み込めませんでした。もう一度お試しください。",
   "hostInvalidPdf": "{{name}} は有効な PDF ファイルではないため、開けませんでした。",
-  "hostNoContact": "Open PDF Studio を含むページが応答しないため、ファイルを開いたり保存したりできません。ページを再読み込みして、もう一度お試しください。",
+  "hostNoContact": "Skiaform Markup を含むページが応答しないため、ファイルを開いたり保存したりできません。ページを再読み込みして、もう一度お試しください。",
   "hostSaveConflict": "その間に別のユーザーがこのファイルを保存しました。変更内容は別のコピーとして保存されました: {{name}}。以降の保存はそのコピーに行われます。",
   "hostSaveNotLocked": "このファイルはあなた専用に確保されていないため、他のユーザーも同時に変更できます。変更内容は新しいバージョンとして保存され、上書きされることはありません。",
   "hostReadOnlySave": "このファイルは読み取り専用で開かれているため、変更を保存できません。コピーをダウンロードするには「名前を付けて保存」を使用してください。",
@@ -167,7 +167,7 @@
   "mergeDocumentProtected": "This document is protected and its content is still encrypted, so no pages can be merged into it. Save it without protection first, or open it in the desktop app.",
   "protectedPdfNotAdded": "{{file}} is protected and could not be unlocked, so its pages were not added.",
   "invalidPageRange": "無効なページ範囲です。有効なページ番号を入力してください。",
-  "appName": "Open PDF Studio",
+  "appName": "Skiaform Markup",
   "noDocuments": "PDF が選択されていません",
   "noDocumentsHint": "「PDF を開く」をクリックして PDF を閲覧・注釈できます",
   "solid": "実線",
@@ -357,7 +357,7 @@
     "fileAssoc": "このポータブル版は Windows に登録されていません。PDF ファイルをこのアプリで開くには、PDF を右クリックして [プログラムから開く] > [別のアプリを選択] を選び、このフォルダーの open-pdf-studio.exe を選択してください。",
     "explorerThumbnails": "エクスプローラーでの PDF のサムネイルは、インストール版でのみ利用できます。",
     "virtualPrinter": "仮想プリンターはインストール版でのみ利用できます。管理者権限で Windows に追加されるためです。",
-    "notWritable": "Open PDF Studio はフォルダー {{dir}} に書き込めないため、今回は設定がユーザー プロファイルに保存されます。ポータブル版のフォルダーを、USB ドライブやドキュメント フォルダーなどの書き込み可能な場所に移動してください。"
+    "notWritable": "Skiaform Markup はフォルダー {{dir}} に書き込めないため、今回は設定がユーザー プロファイルに保存されます。ポータブル版のフォルダーを、USB ドライブやドキュメント フォルダーなどの書き込み可能な場所に移動してください。"
   },
   "protectedPdfNoPrint": "この文書の権限では印刷が許可されていません。",
   "share": {

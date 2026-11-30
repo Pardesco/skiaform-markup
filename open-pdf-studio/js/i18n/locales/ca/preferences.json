@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "Aplicació PDF per defecte",
     "currentDefault": "Aplicació per defecte actual:",
-    "setDefault": "Estableix Open PDF Studio com a visualitzador PDF per defecte",
-    "setDefaultHelp": "Això obrirà la configuració del sistema on podeu seleccionar Open PDF Studio com a aplicació per defecte per obrir fitxers PDF.",
-    "windowsInstructions": "S'ha obert la configuració de Windows.\n\nPer establir Open PDF Studio com a aplicació per defecte:\n1. Desplaceu-vos fins a \"Trieu aplicacions per defecte per tipus de fitxer\"\n2. Cerqueu .pdf\n3. Feu clic i seleccioneu Open PDF Studio",
+    "setDefault": "Estableix Skiaform Markup com a visualitzador PDF per defecte",
+    "setDefaultHelp": "Això obrirà la configuració del sistema on podeu seleccionar Skiaform Markup com a aplicació per defecte per obrir fitxers PDF.",
+    "windowsInstructions": "S'ha obert la configuració de Windows.\n\nPer establir Skiaform Markup com a aplicació per defecte:\n1. Desplaceu-vos fins a \"Trieu aplicacions per defecte per tipus de fitxer\"\n2. Cerqueu .pdf\n3. Feu clic i seleccioneu Skiaform Markup",
     "windowsFailed": "No s'ha pogut obrir la configuració de Windows.\n\nObriu manualment Configuració > Aplicacions > Aplicacions per defecte.",
-    "macInstructions": "Per establir Open PDF Studio com a visualitzador PDF per defecte al macOS:\n\n1. Feu clic dret sobre qualsevol fitxer PDF al Finder\n2. Seleccioneu \"Obtenir informació\"\n3. A \"Obrir amb\", seleccioneu Open PDF Studio\n4. Feu clic a \"Canvia-ho tot...\"",
-    "linuxInstructions": "Per establir Open PDF Studio com a visualitzador PDF per defecte al Linux:\n\nExecuteu al terminal:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "Per establir Skiaform Markup com a visualitzador PDF per defecte al macOS:\n\n1. Feu clic dret sobre qualsevol fitxer PDF al Finder\n2. Seleccioneu \"Obtenir informació\"\n3. A \"Obrir amb\", seleccioneu Skiaform Markup\n4. Feu clic a \"Canvia-ho tot...\"",
+    "linuxInstructions": "Per establir Skiaform Markup com a visualitzador PDF per defecte al Linux:\n\nExecuteu al terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "Comproveu Finder > Obtenir informació",
     "notSet": "No establert",
     "chosenInSystemSettings": "Triat a la configuració del sistema",
-    "sandboxInstructions": "Open PDF Studio s'executa com a paquet {{package}} i no pot canviar per si mateix l'aplicació PDF predeterminada.\n\nTrieu Open PDF Studio a la configuració del sistema, a Aplicacions predeterminades, o feu clic dret en un fitxer PDF i useu Obre amb.",
-    "xdgMimeMissing": "xdg-mime (paquet xdg-utils) no està instal·lat, per tant l'aplicació PDF predeterminada no es pot establir des d'aquí.\n\nInstal·leu xdg-utils o trieu Open PDF Studio a la configuració del sistema, a Aplicacions predeterminades.",
-    "linuxDone": "Open PDF Studio és ara l'aplicació predeterminada per als fitxers PDF.",
-    "linuxFailed": "No s'ha pogut establir Open PDF Studio com a aplicació PDF predeterminada.\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup s'executa com a paquet {{package}} i no pot canviar per si mateix l'aplicació PDF predeterminada.\n\nTrieu Skiaform Markup a la configuració del sistema, a Aplicacions predeterminades, o feu clic dret en un fitxer PDF i useu Obre amb.",
+    "xdgMimeMissing": "xdg-mime (paquet xdg-utils) no està instal·lat, per tant l'aplicació PDF predeterminada no es pot establir des d'aquí.\n\nInstal·leu xdg-utils o trieu Skiaform Markup a la configuració del sistema, a Aplicacions predeterminades.",
+    "linuxDone": "Skiaform Markup és ara l'aplicació predeterminada per als fitxers PDF.",
+    "linuxFailed": "No s'ha pogut establir Skiaform Markup com a aplicació PDF predeterminada.\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "Explorador de fitxers",
@@ -251,7 +251,7 @@
     "otherHandler": "Actualment, les miniatures dels PDF les proporciona {{name}}.",
     "defaultApp": "La vostra aplicació PDF predeterminada mostra les seves pròpies miniatures ({{name}}). Windows les fa servir mentre aquesta aplicació sigui l'aplicació PDF predeterminada.",
     "replaceTitle": "Miniatures dels PDF",
-    "replaceConfirm": "{{name}} ja proporciona miniatures dels PDF a l'Explorador de fitxers.\n\nVoleu mostrar-hi en canvi les miniatures d'Open PDF Studio per al vostre compte de Windows? Si desactiveu aquesta opció, es restauren les miniatures anteriors.",
+    "replaceConfirm": "{{name}} ja proporciona miniatures dels PDF a l'Explorador de fitxers.\n\nVoleu mostrar-hi en canvi les miniatures d'Skiaform Markup per al vostre compte de Windows? Si desactiveu aquesta opció, es restauren les miniatures anteriors.",
     "failed": "No s'ha pogut canviar la configuració de miniatures de l'Explorador de fitxers."
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "No s'ha pogut llegir l'estat de la impressora.",
     "howTitle": "Com funciona",
     "how1": "En qualsevol programa, trieu Imprimeix i seleccioneu {{printer}}.",
-    "how2": "La impressió apareix a la finestra d'impressora d'Open PDF Studio.",
+    "how2": "La impressió apareix a la finestra d'impressora d'Skiaform Markup.",
     "how3": "Previsualitzeu, reordeneu, combineu i deseu les tasques com a un sol PDF, o obriu-les a Studio.",
     "openWindow": "Obre la finestra d'impressora",
     "openWindowTip": "Mostra les tasques d'impressió capturades"

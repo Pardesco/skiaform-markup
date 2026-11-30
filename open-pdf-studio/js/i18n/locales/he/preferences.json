@@ -229,19 +229,19 @@
   "fileAssoc": {
     "defaultPdfApplication": "יישום PDF ברירת מחדל",
     "currentDefault": "ברירת מחדל נוכחית:",
-    "setDefault": "הגדרת Open PDF Studio כמציג PDF ברירת מחדל",
-    "setDefaultHelp": "פעולה זו תפתח את הגדרות המערכת שלך, שם תוכל לבחור את Open PDF Studio כיישום ברירת המחדל לפתיחת קבצי PDF.",
-    "windowsInstructions": "הגדרות Windows נפתחו.\n\nכדי להגדיר את Open PDF Studio כברירת מחדל:\n1. גלול למטה אל \"בחר יישומי ברירת מחדל לפי סוג קובץ\"\n2. מצא .pdf\n3. לחץ ובחר Open PDF Studio",
+    "setDefault": "הגדרת Skiaform Markup כמציג PDF ברירת מחדל",
+    "setDefaultHelp": "פעולה זו תפתח את הגדרות המערכת שלך, שם תוכל לבחור את Skiaform Markup כיישום ברירת המחדל לפתיחת קבצי PDF.",
+    "windowsInstructions": "הגדרות Windows נפתחו.\n\nכדי להגדיר את Skiaform Markup כברירת מחדל:\n1. גלול למטה אל \"בחר יישומי ברירת מחדל לפי סוג קובץ\"\n2. מצא .pdf\n3. לחץ ובחר Skiaform Markup",
     "windowsFailed": "לא ניתן לפתוח את הגדרות Windows.\n\nאנא פתח ידנית הגדרות > יישומים > יישומי ברירת מחדל.",
-    "macInstructions": "כדי להגדיר את Open PDF Studio כמציג PDF ברירת מחדל ב-macOS:\n\n1. לחץ לחיצה ימנית על קובץ PDF כלשהו ב-Finder\n2. בחר \"קבל מידע\"\n3. תחת \"פתח עם\", בחר Open PDF Studio\n4. לחץ על \"שנה הכל...\"",
-    "linuxInstructions": "כדי להגדיר את Open PDF Studio כמציג PDF ברירת מחדל ב-Linux:\n\nהפעל בטרמינל:\nxdg-mime default openpdfstudio.desktop application/pdf",
+    "macInstructions": "כדי להגדיר את Skiaform Markup כמציג PDF ברירת מחדל ב-macOS:\n\n1. לחץ לחיצה ימנית על קובץ PDF כלשהו ב-Finder\n2. בחר \"קבל מידע\"\n3. תחת \"פתח עם\", בחר Skiaform Markup\n4. לחץ על \"שנה הכל...\"",
+    "linuxInstructions": "כדי להגדיר את Skiaform Markup כמציג PDF ברירת מחדל ב-Linux:\n\nהפעל בטרמינל:\nxdg-mime default skiaform-markup.desktop application/pdf",
     "checkFinder": "בדוק Finder > קבל מידע",
     "notSet": "לא הוגדר",
     "chosenInSystemSettings": "נבחר בהגדרות המערכת",
-    "sandboxInstructions": "Open PDF Studio פועל כחבילת {{package}} ואינו יכול לשנות בעצמו את יישום ה-PDF המוגדר כברירת מחדל.\n\nבחרו ב-Open PDF Studio בהגדרות המערכת תחת יישומי ברירת מחדל, או לחצו לחיצה ימנית על קובץ PDF והשתמשו ב'פתח באמצעות'.",
-    "xdgMimeMissing": "xdg-mime (החבילה xdg-utils) אינו מותקן, ולכן לא ניתן להגדיר כאן את יישום ה-PDF המוגדר כברירת מחדל.\n\nהתקינו את xdg-utils, או בחרו ב-Open PDF Studio בהגדרות המערכת תחת יישומי ברירת מחדל.",
-    "linuxDone": "Open PDF Studio הוא כעת יישום ברירת המחדל לקובצי PDF.",
-    "linuxFailed": "לא ניתן להגדיר את Open PDF Studio כיישום ה-PDF המוגדר כברירת מחדל.\n\n{{error}}"
+    "sandboxInstructions": "Skiaform Markup פועל כחבילת {{package}} ואינו יכול לשנות בעצמו את יישום ה-PDF המוגדר כברירת מחדל.\n\nבחרו ב-Skiaform Markup בהגדרות המערכת תחת יישומי ברירת מחדל, או לחצו לחיצה ימנית על קובץ PDF והשתמשו ב'פתח באמצעות'.",
+    "xdgMimeMissing": "xdg-mime (החבילה xdg-utils) אינו מותקן, ולכן לא ניתן להגדיר כאן את יישום ה-PDF המוגדר כברירת מחדל.\n\nהתקינו את xdg-utils, או בחרו ב-Skiaform Markup בהגדרות המערכת תחת יישומי ברירת מחדל.",
+    "linuxDone": "Skiaform Markup הוא כעת יישום ברירת המחדל לקובצי PDF.",
+    "linuxFailed": "לא ניתן להגדיר את Skiaform Markup כיישום ה-PDF המוגדר כברירת מחדל.\n\n{{error}}"
   },
   "explorerThumbnails": {
     "title": "סייר הקבצים",
@@ -251,7 +251,7 @@
     "otherHandler": "תמונות ממוזערות של PDF מסופקות כעת על ידי {{name}}.",
     "defaultApp": "אפליקציית ה-PDF המוגדרת כברירת מחדל מציגה תמונות ממוזערות משלה ({{name}}). Windows משתמש בהן כל עוד אפליקציה זו מוגדרת כברירת מחדל ל-PDF.",
     "replaceTitle": "תמונות ממוזערות של PDF",
-    "replaceConfirm": "{{name}} כבר מספק תמונות ממוזערות של PDF בסייר הקבצים.\n\nלהציג במקומן את התמונות הממוזערות של Open PDF Studio בחשבון Windows שלך? כיבוי האפשרות הזו מחזיר את התמונות הממוזערות הקודמות.",
+    "replaceConfirm": "{{name}} כבר מספק תמונות ממוזערות של PDF בסייר הקבצים.\n\nלהציג במקומן את התמונות הממוזערות של Skiaform Markup בחשבון Windows שלך? כיבוי האפשרות הזו מחזיר את התמונות הממוזערות הקודמות.",
     "failed": "לא ניתן היה לשנות את הגדרת התמונות הממוזערות בסייר הקבצים."
   },
   "virtualPrinter": {
@@ -276,7 +276,7 @@
     "stateUnknownDetail": "לא ניתן היה לקרוא את מצב המדפסת.",
     "howTitle": "איך זה עובד",
     "how1": "בכל תוכנה בחר הדפסה ובחר את {{printer}}.",
-    "how2": "ההדפסה מופיעה בחלון המדפסת של Open PDF Studio.",
+    "how2": "ההדפסה מופיעה בחלון המדפסת של Skiaform Markup.",
     "how3": "הצג בתצוגה מקדימה, שנה סדר, מזג ושמור את העבודות כקובץ PDF אחד, או פתח אותן ב-Studio.",
     "openWindow": "פתיחת חלון המדפסת",
     "openWindowTip": "הצגת עבודות ההדפסה שנלכדו"

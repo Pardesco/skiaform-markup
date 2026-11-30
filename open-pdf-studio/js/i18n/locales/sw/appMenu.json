@@ -15,18 +15,18 @@
   "closeAll": "Funga vyote",
   "aboutPanel": {
     "title": "Kuhusu",
-    "appName": "Open PDF Studio",
+    "appName": "Skiaform Markup",
     "tagline": "IT Bila Minyororo",
     "description": "Kihariri cha PDF cha kitaalamu kwa kutazama, kuandika maoni, na kuhariri hati za PDF. Kimejengwa kwa teknolojia za chanzo huria.",
-    "companyName": "OpenAEC Foundation",
-    "companyDescription": "Kutoka Kilatini \"kushiriki na kusambaza\" - tunakomboa biashara kutoka kufungwa na wachuuzi kupitia suluhisho za kitaalamu za chanzo huria. Bei wazi, msimbo wazi.",
+    "companyName": "Skiaform",
+    "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "featureFree": "Bure milele, hakuna usajili",
     "featureOpen": "Chanzo huria, msimbo wazi",
     "featureNoLock": "Hakuna kufungwa na mchuuzi, muundo wazi",
-    "license": "Imeidhinishwa chini ya MIT. Bure kwa matumizi ya kibinafsi na kibiashara.",
+    "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup",
     "website": "Tovuti",
     "contact": "Wasiliana",
-    "copyright": "© 2026 OpenAEC Foundation. Imeidhinishwa chini ya MIT.",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "version": "Toleo"
   },
   "whatsNew": {

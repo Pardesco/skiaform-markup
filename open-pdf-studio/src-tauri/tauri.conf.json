@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Open PDF Studio",
+  "productName": "Skiaform Markup",
   "version": "2026.48.30",
-  "identifier": "org.openaec.openpdfstudio",
+  "identifier": "com.skiaform.markup",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:3041",
@@ -13,7 +13,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Open PDF Studio",
+        "title": "Skiaform Markup",
         "width": 1200,
         "height": 800,
         "minWidth": 800,
@@ -100,11 +100,13 @@
           "pdf"
         ],
         "mimeType": "application/pdf",
-        "name": "OpenPDFStudio.pdf",
+        "name": "SkiaformMarkup.pdf",
         "description": "Portable Document Format",
         "role": "Editor"
       }
-    ]
+    ],
+    "publisher": "Skiaform",
+    "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation."
   },
   "plugins": {
     "fs": {
@@ -115,9 +117,9 @@
     },
     "updater": {
       "endpoints": [
-        "https://github.com/OpenAEC-Foundation/OpenPDFStudio/releases/latest/download/latest.json"
+        "https://github.com/Pardesco/skiaform-markup/releases/latest/download/latest.json"
       ],
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDU4N0ZBNjRBREVFNDE2M0EKUldRNkZ1VGVTcVovV0xkNk53STYvdXExbWtkTThIdDdzS0JFdG5VTXBqUlpFOUYrcm1rYTA0eTYK"
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY3NjIxMzg4MzQ5NkQ1RkMKUldUODFaWTBpQk5pWnl0WEJ2bkZrUkFOTFZwakcvbzJVSEFvMk4yWEVGaXgxY0VqNTQ5T3N3WU0K"
     },
     "deep-link": {
       "mobile": [
@@ -130,7 +132,7 @@
       ],
       "desktop": {
         "schemes": [
-          "openpdfstudio"
+          "skiaformmarkup"
         ]
       }
     }

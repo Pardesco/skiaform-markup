@@ -477,7 +477,7 @@
     "extensionsTitle": "拡張機能を管理",
     "extensions": "拡張機能",
     "information": "情報",
-    "aboutTitle": "Open PDF Studio について",
+    "aboutTitle": "Skiaform Markup について",
     "about": "バージョン情報",
     "whatsNewTitle": "このバージョンの新機能",
     "whatsNew": "新機能",
@@ -494,7 +494,7 @@
     "fileAssociation": "ファイルの関連付け",
     "setDefaultPdf": "既定の PDF アプリケーションに設定",
     "fileAssociations": "ファイルの関連付け",
-    "previousVersionTitle": "Open PDF Studio の以前のバージョンをインストール",
+    "previousVersionTitle": "Skiaform Markup の以前のバージョンをインストール",
     "previousVersion": "以前のバージョン",
     "virusWarningTitle": "Did your virus scanner give a warning? Read what to do and report it",
     "virusWarning": "Virus scanner"
