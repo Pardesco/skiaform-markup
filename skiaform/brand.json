@@ -15,5 +15,6 @@
     "companyDescription": "Skiaform Markup is based on Open PDF Studio by the OpenAEC Foundation (github.com/OpenAEC-Foundation/open-pdf-studio), used and modified under the GNU LGPL v3.",
     "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup"
-  }
+  },
+  "feedbackUrl": "https://skiaform.com/api/markup-feedback"
 }

@@ -7,8 +7,8 @@ import { state } from '../../../core/state.js';
 import { savePreferences } from '../../../core/preferences.js';
 import { externeDienstenAan, meldAlleenBureaublad } from '../../../core/webfuncties.js';
 
-const API_URL = 'https://open-feedback-studio.pages.dev/api/feedback';
-const APP_ID = 'open-pdf-studio';
+const API_URL = 'https://skiaform.com/api/markup-feedback';
+const APP_ID = 'skiaform-markup';
 const MAX_IMAGES = 3;
 const MAX_TOTAL_SIZE = 1024 * 1024; // 1MB
 const MAX_MESSAGE = 5000;

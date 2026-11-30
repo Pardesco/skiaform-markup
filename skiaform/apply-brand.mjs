@@ -102,6 +102,11 @@ edit('open-pdf-studio/js/solid/components/dialogs/AboutDialog.jsx', (s) => swapN
   .replace(`openExtern('https://github.com/${B.upstreamRepo}')`, `openExtern('${REPO_URL}')`)
   .replace("openExtern('mailto:maarten@open-aec.com')", `openExtern('mailto:${B.contactEmail}')`));
 
+// Feedback must reach Skiaform, never upstream's feedback service.
+edit('open-pdf-studio/js/solid/components/dialogs/FeedbackDialog.jsx', (s) => s
+  .replace(/const API_URL = '[^']*';/, `const API_URL = '${B.feedbackUrl}';`)
+  .replace("const APP_ID = 'open-pdf-studio';", "const APP_ID = 'skiaform-markup';"));
+
 edit('open-pdf-studio/js/core/draagbaar.js', (s) =>
   s.replace(`https://github.com/${B.upstreamRepo}/releases/latest`, `${REPO_URL}/releases/latest`));
 edit('open-pdf-studio/js/help/previous-version.js', (s) =>
