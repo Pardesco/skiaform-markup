@@ -25,16 +25,26 @@ Commit the merge and the re-branding together.
 
 | Area | Change |
 | --- | --- |
-| `tauri.conf.json` | product name, identifier `com.skiaform.markup` (separate AppData from upstream), window title, file association ProgID, publisher/copyright, deep-link scheme, **updater endpoint + our own public key** |
+| `tauri.conf.json` | product name, `mainBinaryName` (shipped exe `skiaform-markup.exe`), identifier `com.skiaform.markup` (separate AppData from upstream), window title, file association ProgID, publisher/copyright, deep-link scheme, **updater endpoint + our own public key** |
 | translations (all locales) | "Open PDF Studio" -> "Skiaform Markup"; About panel brand fields (credit to Open PDF Studio kept) |
 | About dialog | website, GitHub link and contact go to Skiaform |
 | window title, updater messages | product name |
 | exported files | Creator/Producer metadata in PDFs, Office files, BCF, IFCX, tool sets |
 | Windows installer | ProgID `SkiaformMarkup.*`, licence URL, installer artwork |
 | icons | regenerated from `icon/app-icon-1024.png` (Penrose v2 knockout on ink) |
+| default theme | `styles/themes.css` default block: ink greys + violet accent + cream text via the colour map in `brand.json` `theme`; a generated `[data-theme="default"]:root` block adds text-on-accent, mint success colours and ink text on accent buttons; theme picker swatch; installer colours and sidebar art. Other named themes untouched |
+| app identity (Rust, installer, scripts) | AppData folders `SkiaformMarkup\{plugins,catalogs,tessdata,logs,...}`; virtual printer "Skiaform PDF Printer" (spool `%LOCALAPPDATA%\SkiaformPrinter`, forms key `HKLM\SOFTWARE\SkiaformPrinter\Forms`); default-app detection by our ProgID / .desktop ids; keyring service; MCP server name; log file name; CLI name; user agents; portable zip folder, exe and name (`Skiaform.Markup_<v>_x64_portable.zip`, LGPL README) |
+| `PRIVACY.md` | feedback goes to skiaform.com; update feed is the fork's releases |
+| `tauri.user.conf.json` | generated config overlay for the per-user (no admin) installer |
+| tests | upstream tests that pin the renamed values are patched to ours |
+
+Comment lines are never rewritten (fewer merge conflicts). Icon and art stamps are content hashes, so a clean
+checkout plus `apply-brand.mjs` is a no-op.
 
 Not changed on purpose: `LICENSE.md`, `GPL-3.0.txt`, `LICENSING.md`, copyright headers, code comments,
-crate/package names, executable name (`open-pdf-studio.exe`, internal), docs.
+crate/package names (cargo still builds `open-pdf-studio.exe`; `tauri build` renames it), interchange format ids
+(`open-pdf-studio/tool-set` etc., so files stay compatible), docs (but the tool-set format example), Android/Snap/Flatpak/winget manifests, the
+separate `mcp-stdio` / `mcpb` packages, the File Explorer thumbnail handler CLSID (shared with upstream).
 
 ## LGPL duties (do not drop)
 
@@ -81,6 +91,10 @@ cargo build --release -p pdfium-worker -p open-pdf-thumbnails   # from repo root
 # copy target/release/pdfium-worker.exe -> src-tauri/binaries/pdfium-worker-x86_64-pc-windows-msvc.exe
 # copy target/release/open_pdf_thumbnails.dll -> src-tauri/binaries/open-pdf-thumbnails.dll
 TAURI_SIGNING_PRIVATE_KEY=... TAURI_SIGNING_PRIVATE_KEY_PASSWORD=... npx tauri build --bundles nsis
+# per-user installer (no admin), from open-pdf-studio/ after the build above:
+cp "../target/release/bundle/nsis/Skiaform Markup_<v>_x64-setup.exe" <somewhere safe>   # same output name
+TAURI_SIGNING_PRIVATE_KEY=... TAURI_SIGNING_PRIVATE_KEY_PASSWORD=... npx tauri build --bundles nsis --config ../skiaform/tauri.user.conf.json
+# then rename the new one to "Skiaform Markup_<v>_x64_user-setup.exe"
 ```
 
 Unsigned (no code-signing certificate yet): Windows SmartScreen will warn on first run.

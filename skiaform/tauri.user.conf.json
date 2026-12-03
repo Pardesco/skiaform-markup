@@ -1,0 +1,16 @@
+{
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/Pardesco/skiaform-markup/releases/latest/download/latest-user.json"
+      ]
+    }
+  }
+}

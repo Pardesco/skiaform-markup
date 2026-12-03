@@ -4,6 +4,12 @@
   "identifier": "com.skiaform.markup",
   "progId": "SkiaformMarkup.pdf",
   "deepLinkScheme": "skiaformmarkup",
+  "binaryName": "skiaform-markup",
+  "dataDir": "SkiaformMarkup",
+  "printer": {
+    "name": "Skiaform PDF Printer",
+    "dir": "SkiaformPrinter"
+  },
   "company": "Skiaform",
   "website": "https://skiaform.com/",
   "contactEmail": "hello@skiaform.com",
@@ -16,5 +22,46 @@
     "copyright": "© 2026 Skiaform. Portions © 2026 OpenAEC Foundation.",
     "license": "Licensed under the GNU LGPL v3 or later. Full source: github.com/Pardesco/skiaform-markup"
   },
-  "feedbackUrl": "https://skiaform.com/api/markup-feedback"
+  "feedbackUrl": "https://skiaform.com/api/markup-feedback",
+  "theme": {
+    "note": "Default theme overlay. map: upstream colour -> ours, applied inside the default block of styles/themes.css only (rgb keys r,g,b map rgba() at any alpha). vars: exact values for single vars after the map (secondary labels lifted to >= 4.5:1). extra: vars the default block lacks, scoped to [data-theme=default]. rules: per-selector fixes for upstream CSS that writes the amber out.",
+    "label": "Skiaform: ink greys with violet accent",
+    "map": {
+      "#27272A": "#050607",
+      "#2E2E36": "#08090b",
+      "#36363E": "#121419",
+      "#3E3E46": "#181b21",
+      "#44444C": "#1e2128",
+      "#FAFAF9": "#e7e3d8",
+      "#D97706": "#a78bfa",
+      "#EA580C": "#c4b5fd",
+      "250,250,249": "231,227,216",
+      "217,119,6": "167,139,250"
+    },
+    "vars": {
+      "--theme-ribbon-input-label": "rgba(231, 227, 216, 0.56)",
+      "--theme-app-menu-shortcut": "rgba(231, 227, 216, 0.56)",
+      "--theme-placeholder-text": "rgba(231, 227, 216, 0.56)",
+      "--theme-status-text-label": "rgba(161, 161, 170, 0.8)"
+    },
+    "extra": {
+      "--theme-accent-text": "#08090b",
+      "--theme-accent-soft": "rgba(167, 139, 250, 0.18)",
+      "--theme-success-text": "#9de3c2",
+      "--theme-success-bg": "rgba(157, 227, 194, 0.10)",
+      "--theme-success-border": "rgba(157, 227, 194, 0.40)"
+    },
+    "rules": {
+      ".threed-activate": {
+        "background": "var(--theme-accent)",
+        "color": "var(--theme-accent-text)",
+        "border-color": "#8b5cf6"
+      }
+    },
+    "installer": {
+      "dark": "08090B",
+      "accent": "A78BFA",
+      "link": "6D28D9"
+    }
+  }
 }
