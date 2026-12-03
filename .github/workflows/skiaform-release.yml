@@ -1,0 +1,701 @@
+# Skiaform Markup release: Windows (per-machine + per-user installers and a
+# portable zip), macOS universal .dmg (ad-hoc signed, NOT notarized) and Linux
+# x64 (.deb + .AppImage), with Tauri updater signatures and latest.json.
+#
+# Fork-only file: upstream's release.yml is left untouched (and disabled on the
+# fork) so upstream merges never conflict here. Build steps follow
+# release.yml; see the comments there for the history behind each one.
+#
+# Cut a release (see skiaform/README.md, "Releasing"):
+#   node open-pdf-studio/scripts/bump-version.js 2026.49.100
+#   git commit -am "Skiaform Markup 2026.49.100" && git tag v2026.49.100
+#   git push origin skiaform v2026.49.100
+#
+# Secrets: TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+# (updater key; its public half is updaterPubkey in skiaform/brand.json).
+# Optional: WINDOWS_SIGN_COMMAND (see "OPTIONAL: Windows code signing").
+
+name: Skiaform Markup release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version tag vYYYY.W.N; must match the version fields (bump-version.js)'
+        required: true
+
+concurrency:
+  group: skiaform-release-${{ inputs.version || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  create-release:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    outputs:
+      release_id: ${{ steps.create-release.outputs.result }}
+      version: ${{ steps.get-version.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Get version
+        id: get-version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            version="$INPUT_VERSION"
+          else
+            version="$GITHUB_REF_NAME"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # Same branding steps as the build job, run here first so a broken
+      # branding stops the run before a draft release exists.
+      - name: Keep committed icons (no icon regeneration in CI)
+        run: &icon-stamp |
+          node - <<'EOF'
+          // apply-brand.mjs regenerates icons / installer art (npx tauri icon,
+          // python + Pillow) when a stamp starting "<size>:<mtimeMs>" of
+          // skiaform/icon/app-icon-1024.png differs. A fresh checkout has a
+          // new mtime, so refresh that prefix when the size still matches:
+          // the generated files are committed. No-op for content-hash stamps.
+          const fs = require('fs');
+          const icon = 'skiaform/icon/app-icon-1024.png';
+          if (!fs.existsSync(icon)) {
+            console.log(`::error::${icon} is not in the repository (*.png is in .gitignore). Commit it with: git add -f ${icon}`);
+            process.exit(1);
+          }
+          const st = fs.statSync(icon);
+          for (const stamp of ['open-pdf-studio/src-tauri/icons/.skiaform-icon', 'open-pdf-studio/src-tauri/nsis/art/.skiaform-art']) {
+            if (!fs.existsSync(stamp)) continue;
+            const m = /^(\d+):\d+(?:\.\d+)?(:.*)?$/.exec(fs.readFileSync(stamp, 'utf8').trim());
+            if (m && Number(m[1]) === st.size) fs.writeFileSync(stamp, st.size + ':' + st.mtimeMs + (m[2] || ''));
+          }
+          EOF
+
+      - name: Apply Skiaform branding
+        run: node skiaform/apply-brand.mjs
+
+      - name: Check Skiaform branding
+        run: node skiaform/apply-brand.mjs --check
+
+      - name: Verify version fields match the tag
+        env:
+          VERSION: ${{ steps.get-version.outputs.version }}
+        run: node open-pdf-studio/scripts/bump-version.js --check "$VERSION"
+
+      - name: Check the updater signing key is configured
+        env:
+          HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD != '' }}
+        run: |
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "::error::Set the TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD repository secrets (see skiaform/README.md)."
+            exit 1
+          fi
+
+      - name: Create or reuse the draft release
+        id: create-release
+        uses: actions/github-script@v8
+        env:
+          RELEASE_VERSION: ${{ steps.get-version.outputs.version }}
+        with:
+          result-encoding: string
+          script: |
+            const fs = require('fs');
+            const version = process.env.RELEASE_VERSION;
+            const conf = JSON.parse(fs.readFileSync('open-pdf-studio/src-tauri/tauri.conf.json', 'utf8'));
+            const brand = JSON.parse(fs.readFileSync('skiaform/brand.json', 'utf8'));
+            const product = conf.productName;
+            const prefix = product.replace(/ /g, '.');
+            const v = conf.version;
+            const repoUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}`;
+
+            // The fork carries upstream's tags (same vYYYY.W.N scheme). A
+            // release on an existing tag that points elsewhere would publish
+            // our binaries under upstream's commit.
+            try {
+              const { data: ref } = await github.rest.git.getRef({ ...context.repo, ref: `tags/${version}` });
+              let sha = ref.object.sha;
+              if (ref.object.type === 'tag') {
+                sha = (await github.rest.git.getTag({ ...context.repo, tag_sha: sha })).data.object.sha;
+              }
+              if (sha !== context.sha) {
+                core.setFailed(`Tag ${version} already exists on ${sha}, not on this commit (${context.sha}). Pick an unused version (upstream tags live on this fork too).`);
+                return '';
+              }
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            const body = [
+              `Skiaform Markup ${version}: PDF markup for architects. Free and open source.`,
+              '',
+              '### Downloads',
+              '',
+              `**Windows (recommended):** \`${prefix}_${v}_x64_user-setup.exe\`. Installs for your Windows account only, needs no admin rights, and updates itself.`,
+              '',
+              `**Windows, all users:** \`${prefix}_${v}_x64-setup.exe\`. Installs for everyone on the PC and asks for admin rights.`,
+              '',
+              `**Windows, portable:** \`${prefix}_${v}_x64_portable.zip\`. Extract it and run the program inside. Nothing is installed and your settings stay in a \`data\` folder next to it. It does not update itself.`,
+              '',
+              'The Windows downloads are not code-signed yet, so SmartScreen may say "Windows protected your PC". Click "More info", then "Run anyway".',
+              '',
+              `**macOS** (Apple Silicon and Intel): \`${prefix}_${v}_universal.dmg\`. The app is not signed with an Apple Developer ID or notarized, so macOS blocks the first launch. Drag it to Applications, then Control-click it and choose Open. On macOS 15 and later, try to open it once, then go to System Settings > Privacy & Security and click "Open Anyway". If macOS says the app is damaged, run this in Terminal and open it again:`,
+              '',
+              '```',
+              `xattr -dr com.apple.quarantine "/Applications/${product}.app"`,
+              '```',
+              '',
+              `**Linux** (x64): \`${prefix}_${v}_amd64.deb\` for Debian and Ubuntu (\`sudo apt install ./${prefix}_${v}_amd64.deb\`), or \`${prefix}_${v}_amd64.AppImage\` for other distributions (make it executable, then run it).`,
+              '',
+              'The `.sig`, `.tar.gz`, `.nsis.zip` and `latest*.json` files are for the built-in updater. You do not need to download them.',
+              '',
+              '### Credits and source',
+              '',
+              `${product} is based on [Open PDF Studio](https://github.com/${brand.upstreamRepo}) by the OpenAEC Foundation, used and modified under the GNU LGPL v3 or later. The complete source code of this release is at ${repoUrl}/tree/${version}.`,
+            ].join('\n');
+
+            const releases = await github.paginate(github.rest.repos.listReleases, { ...context.repo, per_page: 100 });
+            const existing = releases.find((r) => r.tag_name === version);
+            if (existing && !existing.draft) {
+              core.setFailed(`Release ${version} is already published; bump the version instead of rebuilding it.`);
+              return '';
+            }
+            if (existing) {
+              // Keep tag_name on every PATCH of a draft: without it the draft
+              // loses its tag and `gh release upload <tag>` cannot find it.
+              await github.rest.repos.updateRelease({
+                ...context.repo, release_id: existing.id,
+                tag_name: version, target_commitish: context.sha,
+                name: `${product} ${version}`, body,
+              });
+              core.info(`Reusing draft release ${existing.id} for ${version}.`);
+              return String(existing.id);
+            }
+            const { data } = await github.rest.repos.createRelease({
+              ...context.repo,
+              tag_name: version,
+              target_commitish: context.sha,
+              name: `${product} ${version}`,
+              body,
+              draft: true,
+              prerelease: false,
+            });
+            return String(data.id);
+
+  build:
+    needs: create-release
+    if: needs.create-release.outputs.release_id != ''
+    permissions:
+      contents: write
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: 'ubuntu-22.04'
+            target: 'linux'
+          - platform: 'macos-26'
+            target: 'macos'
+          - platform: 'windows-latest'
+            target: 'windows-system'
+          - platform: 'windows-latest'
+            target: 'windows-user'
+
+    runs-on: ${{ matrix.platform }}
+    env:
+      VERSION: ${{ needs.create-release.outputs.version }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      # true once the optional WINDOWS_SIGN_COMMAND secret exists.
+      HAS_WINDOWS_SIGNING: ${{ secrets.WINDOWS_SIGN_COMMAND != '' }}
+      # Do not bundle the display stack into the AppImage (upstream #362);
+      # the host provides these libraries. Keep in sync with
+      # scripts/linux-appimage-smoke.sh.
+      LINUXDEPLOY_EXCLUDED_LIBRARIES: 'libwayland-client.so*;libwayland-cursor.so*;libwayland-egl.so*;libwayland-server.so*;libxkbcommon.so*;libxcb-randr.so*;libxcb-render.so*;libxcb-shm.so*;libXau.so*;libXdmcp.so*'
+    defaults:
+      run:
+        working-directory: open-pdf-studio
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.99.1' # 1.100 breaks tauri-build 2.6.2 (build-dir layout)
+
+      - name: Install Rust targets (macOS universal)
+        if: matrix.target == 'macos'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Install dependencies (Ubuntu only)
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf pkg-config
+
+      # tesseract-rs builds Leptonica/Tesseract from source and links them
+      # statically (upstream #620); the key follows the pin in Cargo.toml.
+      - name: Cache Tesseract static build (Linux)
+        if: matrix.target == 'linux'
+        uses: actions/cache@v5
+        with:
+          path: ~/.tesseract-rs
+          key: tesseract-rs-ubuntu-22.04-${{ hashFiles('Cargo.toml') }}
+
+      # Branding before anything is built. --check must report 0 files and
+      # 0 leftovers, or the job stops here.
+      - name: Keep committed icons (no icon regeneration in CI)
+        shell: bash
+        working-directory: .
+        run: *icon-stamp
+
+      - name: Apply Skiaform branding
+        shell: bash
+        working-directory: .
+        run: node skiaform/apply-brand.mjs
+
+      - name: Check Skiaform branding
+        shell: bash
+        working-directory: .
+        run: node skiaform/apply-brand.mjs --check
+
+      # Names come from the branded config, never hardcoded: APP_BIN is the
+      # executable (mainBinaryName, else the cargo package name).
+      - name: Resolve app names
+        shell: bash
+        run: |
+          node - <<'EOF' >> "$GITHUB_ENV"
+          const fs = require('fs');
+          const read = (f) => (f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {});
+          const base = read('src-tauri/tauri.conf.json');
+          const plat = read({ linux: 'src-tauri/tauri.linux.conf.json', darwin: 'src-tauri/tauri.macos.conf.json',
+            win32: 'src-tauri/tauri.windows.conf.json' }[process.platform]);
+          const toml = fs.readFileSync('src-tauri/Cargo.toml', 'utf8');
+          const crate = /^\[package\][\s\S]*?^name\s*=\s*"([^"]+)"/m.exec(toml)[1];
+          console.log(`APP_BIN=${plat.mainBinaryName || base.mainBinaryName || crate}`);
+          console.log(`CARGO_BIN=${crate}`);
+          console.log(`PRODUCT_NAME=${plat.productName || base.productName}`);
+          EOF
+          cat "$GITHUB_ENV"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      # The PDFium worker is a Tauri sidecar (bundle.externalBin) and must
+      # exist per target triple at build time. Also builds the Explorer
+      # thumbnail handler DLL (a bundle resource).
+      - name: Build pdfium-worker sidecar and thumbnail handler (Windows)
+        if: contains(matrix.target, 'windows')
+        shell: pwsh
+        working-directory: .
+        run: |
+          cargo build --release -p pdfium-worker -p open-pdf-thumbnails
+          New-Item -ItemType Directory -Force open-pdf-studio/src-tauri/binaries | Out-Null
+          Copy-Item target/release/pdfium-worker.exe open-pdf-studio/src-tauri/binaries/pdfium-worker-x86_64-pc-windows-msvc.exe -Force
+          Copy-Item target/release/open_pdf_thumbnails.dll open-pdf-studio/src-tauri/binaries/open-pdf-thumbnails.dll -Force
+
+      # ------------------------------------------------------------------
+      # OPTIONAL: Windows code signing. Skipped until the repository secret
+      # WINDOWS_SIGN_COMMAND exists. Its value is a Tauri signCommand with
+      # %1 for the file, for example (Azure Artifact Signing):
+      #   trusted-signing-cli -e https://eus.codesigning.azure.net -a <account> -c <profile> -d "Skiaform Markup" %1
+      # Install the signing tool in this step and pass its credentials (for
+      # Azure: AZURE_CLIENT_ID / AZURE_CLIENT_SECRET / AZURE_TENANT_ID) via
+      # env here and on the tauri-action steps. Upstream's full Azure setup:
+      # release.yml, "Install Azure signing tools" + "Configure Tauri sign
+      # command". Tauri then signs the exe, sidecar, uninstaller and
+      # installer; the thumbnail DLL is a resource, so it is signed here.
+      # ------------------------------------------------------------------
+      - name: 'OPTIONAL: Windows code signing'
+        if: contains(matrix.target, 'windows') && env.HAS_WINDOWS_SIGNING == 'true'
+        shell: pwsh
+        env:
+          WINDOWS_SIGN_COMMAND: ${{ secrets.WINDOWS_SIGN_COMMAND }}
+        run: |
+          @{ bundle = @{ windows = @{ signCommand = $env:WINDOWS_SIGN_COMMAND } } } |
+            ConvertTo-Json -Depth 10 | Set-Content -Path src-tauri/tauri.signing.conf.json -Encoding utf8
+          $dll = (Resolve-Path src-tauri/binaries/open-pdf-thumbnails.dll).Path
+          cmd /c ($env:WINDOWS_SIGN_COMMAND -replace '%1', "`"$dll`"")
+          if ($LASTEXITCODE -ne 0) { Write-Error 'Signing the thumbnail handler failed'; exit 1 }
+
+      - name: Build pdfium-worker sidecar (Linux)
+        if: matrix.target == 'linux'
+        working-directory: .
+        run: |
+          cargo build --release -p pdfium-worker
+          mkdir -p open-pdf-studio/src-tauri/binaries
+          cp target/release/pdfium-worker open-pdf-studio/src-tauri/binaries/pdfium-worker-x86_64-unknown-linux-gnu
+
+      # tauri.linux.conf.json bundles binaries/linux-x64/libpdfium.so.
+      - name: Fetch libpdfium.so (Linux)
+        if: matrix.target == 'linux'
+        run: |
+          mkdir -p src-tauri/binaries/linux-x64
+          curl -L "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F8076/pdfium-linux-x64.tgz" -o /tmp/pdfium-linux.tgz
+          # Checksum and revision: src-tauri/binaries/pdfium-runtime.json (#635).
+          echo "d9d67bc40af03aef4fe28a60b19b1086f28ace019c8c9caf19cb7fe3d14ceca3  /tmp/pdfium-linux.tgz" | sha256sum -c -
+          tar xzf /tmp/pdfium-linux.tgz -C /tmp lib/libpdfium.so
+          cp /tmp/lib/libpdfium.so src-tauri/binaries/linux-x64/libpdfium.so
+
+      - name: Build pdfium-worker sidecar (macOS universal)
+        if: matrix.target == 'macos'
+        working-directory: .
+        run: |
+          cargo build --release -p pdfium-worker --target aarch64-apple-darwin
+          cargo build --release -p pdfium-worker --target x86_64-apple-darwin
+          mkdir -p open-pdf-studio/src-tauri/binaries
+          # tauri-build validates the sidecar PER ARCH during the per-target
+          # cargo builds of a universal bundle, so all three names must exist.
+          cp target/aarch64-apple-darwin/release/pdfium-worker open-pdf-studio/src-tauri/binaries/pdfium-worker-aarch64-apple-darwin
+          cp target/x86_64-apple-darwin/release/pdfium-worker open-pdf-studio/src-tauri/binaries/pdfium-worker-x86_64-apple-darwin
+          lipo -create -output open-pdf-studio/src-tauri/binaries/pdfium-worker-universal-apple-darwin \
+            target/aarch64-apple-darwin/release/pdfium-worker \
+            target/x86_64-apple-darwin/release/pdfium-worker
+
+      # tauri.macos.conf.json bundles binaries/macos-universal/libpdfium.dylib
+      # (checksum-verified download).
+      - name: Prepare libpdfium.dylib (macOS)
+        if: matrix.target == 'macos'
+        run: npm run prepare:native-runtime
+
+      # No Apple Developer ID: ad-hoc signature ("-") on the dylib, which
+      # Tauri does not sign itself because it is a bundle resource.
+      - name: Ad-hoc sign libpdfium.dylib (macOS)
+        if: matrix.target == 'macos'
+        run: |
+          codesign --force --sign - src-tauri/binaries/macos-universal/libpdfium.dylib
+          codesign -dv --verbose=2 src-tauri/binaries/macos-universal/libpdfium.dylib
+
+      # Per-user NSIS installer with its own update feed (latest-user.json),
+      # so a user install never receives the elevated installer. Runs after
+      # branding: apply-brand.mjs resets the updater endpoint.
+      - name: Set user install mode
+        if: matrix.target == 'windows-user'
+        shell: pwsh
+        run: |
+          node scripts/windows-user-update.mjs configure src-tauri/tauri.conf.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify WebView2Loader.dll resource (Windows)
+        if: contains(matrix.target, 'windows')
+        shell: pwsh
+        run: |
+          if (Test-Path 'src-tauri/WebView2Loader.dll') {
+            Write-Output "OK: src-tauri/WebView2Loader.dll present (bundled as resource)"
+          } else {
+            Write-Error "src-tauri/WebView2Loader.dll missing - NSIS bundle would lack the loader"
+            exit 1
+          }
+
+      # Tauri's own linuxdeploy ignores LINUXDEPLOY_EXCLUDED_LIBRARIES
+      # (upstream #362); place a pinned, checksum-verified build in its cache.
+      - name: Provide pinned linuxdeploy (Linux)
+        if: matrix.target == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="${XDG_CACHE_HOME:-$HOME/.cache}/tauri"
+          mkdir -p "$tools"
+          curl -fsSL --retry 3 -o "$tools/linuxdeploy-x86_64.AppImage" \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-x86_64.AppImage
+          echo "c20cd71e3a4e3b80c3483cef793cda3f4e990aca14014d23c544ca3ce1270b4d  $tools/linuxdeploy-x86_64.AppImage" | sha256sum -c -
+          chmod +x "$tools/linuxdeploy-x86_64.AppImage"
+
+      # latest.json is NOT written here: the publish job builds it once from
+      # the uploaded .sig files, so parallel jobs cannot overwrite each other.
+      - name: Build Tauri app (with release upload)
+        if: matrix.target == 'linux' || matrix.target == 'windows-system'
+        uses: tauri-apps/tauri-action@action-v0.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: open-pdf-studio
+          args: ${{ matrix.target == 'windows-system' && env.HAS_WINDOWS_SIGNING == 'true' && '--config src-tauri/tauri.signing.conf.json' || '' }}
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+          includeUpdaterJson: false
+
+      # The binary must not need a distro-specific libtesseract/liblept
+      # soname (upstream #620).
+      - name: Verify no system OCR library dependency (Linux)
+        if: matrix.target == 'linux'
+        shell: bash
+        run: |
+          bin="../target/release/$APP_BIN"
+          [ -f "$bin" ] || bin="../target/release/$CARGO_BIN"
+          bash scripts/linux-ocr-linkage-check.sh "$bin"
+
+      # Compile once; bundling is the separate step below.
+      - name: Build macOS app without bundles
+        if: matrix.target == 'macos'
+        run: npm run tauri -- build --target universal-apple-darwin --no-bundle
+
+      # The runner has Homebrew; a dylib linked from there crashes the app on
+      # every Mac without that package (upstream #750, #361).
+      - name: Verify macOS binaries load no Homebrew libraries
+        if: matrix.target == 'macos'
+        run: |
+          bin="../target/universal-apple-darwin/release/$APP_BIN"
+          [ -f "$bin" ] || bin="../target/universal-apple-darwin/release/$CARGO_BIN"
+          bash scripts/macos-dylib-check.sh \
+            "$bin" \
+            src-tauri/binaries/pdfium-worker-universal-apple-darwin \
+            src-tauri/binaries/macos-universal/libpdfium.dylib
+
+      # Bundles (tauri bundle, via upstream's wrapper script; its retry only
+      # reacts to notarization errors, which cannot happen here) and uploads
+      # the .dmg plus the signed .app.tar.gz updater archive. Ad-hoc code
+      # signature only: APPLE_SIGNING_IDENTITY "-", no certificate, no
+      # notarization (same as upstream ci.yml's macOS build).
+      - name: Bundle and upload macOS release assets
+        if: matrix.target == 'macos'
+        uses: tauri-apps/tauri-action@action-v0.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLE_SIGNING_IDENTITY: '-'
+        with:
+          projectPath: open-pdf-studio
+          tauriScript: node scripts/macos-notarization-retry.mjs
+          args: --target universal-apple-darwin
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+          includeUpdaterJson: false
+
+      # Check what users get: mount the dmg, copy the app out, verify the
+      # ad-hoc signature, the load commands, and that it opens a window.
+      - name: Verify macOS app from the dmg
+        if: matrix.target == 'macos'
+        run: |
+          set -euo pipefail
+          DMG_PATH="$(find ../target/universal-apple-darwin/release/bundle/dmg -name '*.dmg' -print -quit)"
+          test -n "$DMG_PATH"
+          MOUNT_DIR="$(mktemp -d)"
+          hdiutil attach -nobrowse -readonly -mountpoint "$MOUNT_DIR" "$DMG_PATH"
+          APP_SRC="$(find "$MOUNT_DIR" -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$APP_SRC"
+          mkdir -p "$RUNNER_TEMP/verify-app"
+          APP_PATH="$RUNNER_TEMP/verify-app/$(basename "$APP_SRC")"
+          cp -R "$APP_SRC" "$APP_PATH"
+          hdiutil detach "$MOUNT_DIR"
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+          codesign -dv "$APP_PATH" 2>&1 | grep -E 'Signature=adhoc|Identifier='
+          bash scripts/macos-dylib-check.sh "$APP_PATH"
+          bash scripts/macos-startup-smoke.sh "$APP_PATH"
+
+      - name: Build Tauri app (user installer)
+        if: matrix.target == 'windows-user'
+        uses: tauri-apps/tauri-action@action-v0.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: open-pdf-studio
+          args: ${{ env.HAS_WINDOWS_SIGNING == 'true' && '--config src-tauri/tauri.signing.conf.json' || '' }}
+
+      - name: 'OPTIONAL: sign portable binaries (Windows)'
+        if: matrix.target == 'windows-system' && env.HAS_WINDOWS_SIGNING == 'true'
+        shell: pwsh
+        env:
+          WINDOWS_SIGN_COMMAND: ${{ secrets.WINDOWS_SIGN_COMMAND }}
+        run: |
+          $release = "$env:GITHUB_WORKSPACE/target/release"
+          foreach ($bin in "$release/$env:APP_BIN.exe", "$release/pdfium-worker.exe", 'src-tauri/binaries/open-pdf-thumbnails.dll') {
+            if (-not (Test-Path $bin)) { continue }
+            if ((Get-AuthenticodeSignature $bin).Status -ne 'Valid') {
+              $full = (Resolve-Path $bin).Path
+              cmd /c ($env:WINDOWS_SIGN_COMMAND -replace '%1', "`"$full`"")
+              if ($LASTEXITCODE -ne 0) { Write-Error "Signing $bin failed"; exit 1 }
+            }
+          }
+
+      # Portable zip (upstream #881): upstream's scripts/draagbare-zip.mjs
+      # collects the files the installer puts next to the exe (same resource
+      # list as NSIS) plus portable.ini, which turns on portable mode, and a
+      # README. apply-brand.mjs brands its folder, file name and texts; the
+      # name check below fails the job if that branding is missing.
+      # --version exits before any window opens, after portable mode has
+      # created data\ next to the exe.
+      - name: Build, smoke-test and upload portable zip (Windows)
+        if: matrix.target == 'windows-system'
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'portable'
+          node scripts/draagbare-zip.mjs --target "$env:GITHUB_WORKSPACE/target/release" --version $env:VERSION --out "$out"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $expected = '{0}_{1}_x64_portable.zip' -f ($env:PRODUCT_NAME -replace ' ', '.'), ($env:VERSION -replace '^v', '')
+          $zip = Join-Path $out $expected
+          if (-not (Test-Path $zip)) {
+            Write-Error "Expected $expected, found: $((Get-ChildItem $out).Name -join ', ') (is draagbare-zip.mjs branded?)"
+            exit 1
+          }
+          $probe = Join-Path $env:RUNNER_TEMP 'portable-smoke'
+          Expand-Archive -Path $zip -DestinationPath $probe -Force
+          $dir = Join-Path $probe $env:PRODUCT_NAME
+          $exe = Join-Path $dir "$env:APP_BIN.exe"
+          if (-not (Test-Path $exe)) { Write-Error "$env:PRODUCT_NAME/$env:APP_BIN.exe is not in the zip"; exit 1 }
+          $proc = Start-Process -FilePath $exe -ArgumentList '--version' -PassThru
+          if (-not $proc.WaitForExit(60000)) { $proc.Kill(); Write-Error 'Portable smoke start timed out'; exit 1 }
+          if (-not (Test-Path (Join-Path $dir 'data'))) { Write-Error 'Portable mode did not create data\ next to the exe'; exit 1 }
+          Write-Output "portable smoke start: exit $($proc.ExitCode), data folder created"
+          gh release upload $env:VERSION "$zip" "$zip.sha256" --clobber --repo "$env:GITHUB_REPOSITORY"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload user installer to release
+        if: matrix.target == 'windows-user'
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Workspace target dir lives at the repo root (src-tauri is a member)
+          $NSIS_DIR = "$env:GITHUB_WORKSPACE/target/release/bundle/nsis"
+          $EXE = Get-ChildItem "$NSIS_DIR/*_x64-setup.exe" | Select-Object -First 1
+          if (-not $EXE) { Write-Error 'No NSIS installer found'; exit 1 }
+          # "<Product>_<v>_x64-setup.exe" -> "<Product>_<v>_x64_user-setup.exe"
+          $NEW_NAME = $EXE.Name -replace '_x64-setup\.exe$', '_x64_user-setup.exe'
+          $NEW_PATH = Join-Path $EXE.DirectoryName $NEW_NAME
+          Rename-Item $EXE.FullName $NEW_PATH
+          # Separate signed feed for user installs; files are copied, not
+          # repacked, so the updater signatures stay valid.
+          node scripts/windows-user-update.mjs manifest "$NSIS_DIR" "$env:GITHUB_REPOSITORY" "$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $USER_FILES = @(Get-ChildItem "$NSIS_DIR/*_user-setup.exe.sig", "$NSIS_DIR/*_user-setup.nsis.zip", "$NSIS_DIR/*_user-setup.nsis.zip.sig", "$NSIS_DIR/latest-user.json" | ForEach-Object { $_.FullName })
+          if ($USER_FILES.Count -ne 4) { Write-Error "Expected 4 user update files, found $($USER_FILES.Count)"; exit 1 }
+          gh release upload $env:VERSION "$NEW_PATH" @USER_FILES --clobber --repo "$env:GITHUB_REPOSITORY"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Host "Uploaded user installer and signed user update: $NEW_NAME"
+
+  # Runs only when every build leg succeeded (fail-fast is off, so a failed
+  # leg leaves the draft in place for inspection). Writes latest.json from
+  # the uploaded signatures, checks every signature against the updater
+  # public key the app ships with, then publishes the draft as "latest".
+  publish-release:
+    needs: [create-release, build]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.create-release.outputs.version }}
+      RELEASE_ID: ${{ needs.create-release.outputs.release_id }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Download updater signatures
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "$VERSION" --pattern '*.sig' --pattern 'latest-user.json' --dir "$RUNNER_TEMP/release"
+          gh api "repos/$GH_REPO/releases/$RELEASE_ID/assets" --paginate --jq '.[].name' > "$RUNNER_TEMP/assets.txt"
+          cat "$RUNNER_TEMP/assets.txt"
+
+      - name: Write and check latest.json
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = path.join(process.env.RUNNER_TEMP, 'release');
+          const assets = fs.readFileSync(path.join(process.env.RUNNER_TEMP, 'assets.txt'), 'utf8').split('\n').filter(Boolean);
+          const tag = process.env.VERSION;
+          const repo = process.env.GH_REPO;
+          const brand = JSON.parse(fs.readFileSync('skiaform/brand.json', 'utf8'));
+          const conf = JSON.parse(fs.readFileSync('open-pdf-studio/src-tauri/tauri.conf.json', 'utf8'));
+          const fail = (msg) => { console.log(`::error::${msg}`); process.exit(1); };
+          if (tag !== `v${conf.version}`) fail(`Tag ${tag} does not match version ${conf.version}`);
+
+          // Every user-facing download must be on the release, exactly once.
+          for (const re of [/_x64-setup\.exe$/, /_x64_user-setup\.exe$/, /_x64_portable\.zip$/, /_universal\.dmg$/,
+            /_amd64\.deb$/, /_amd64\.AppImage$/, /^latest-user\.json$/]) {
+            const hits = assets.filter((n) => re.test(n));
+            if (hits.length !== 1) fail(`Expected one asset matching ${re}, found ${hits.length}: ${hits.join(', ')}`);
+          }
+
+          // minisign key id: bytes 2..10 of the second line of the decoded
+          // public key / signature.
+          const keyId = (b64) => {
+            const lines = Buffer.from(b64.trim(), 'base64').toString('utf8').split(/\r?\n/);
+            return Buffer.from(lines[1], 'base64').subarray(2, 10).toString('hex');
+          };
+          const want = keyId(brand.updaterPubkey);
+          const sigs = fs.readdirSync(dir).filter((n) => n.endsWith('.sig'));
+          for (const s of sigs) {
+            const got = keyId(fs.readFileSync(path.join(dir, s), 'utf8'));
+            if (got !== want) fail(`${s} is signed with key ${got}, but the app trusts ${want}: TAURI_SIGNING_PRIVATE_KEY is not the Skiaform updater key`);
+          }
+
+          const url = (name) => `https://github.com/${repo}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(name)}`;
+          const entry = (re) => {
+            const hits = sigs.filter((n) => re.test(n));
+            if (hits.length !== 1) fail(`Expected one signature matching ${re}, found ${hits.length}: ${hits.join(', ')}`);
+            const file = hits[0].replace(/\.sig$/, '');
+            if (!assets.includes(file)) fail(`${file} is missing next to its signature`);
+            return { signature: fs.readFileSync(path.join(dir, hits[0]), 'utf8').trim(), url: url(file) };
+          };
+          const mac = entry(/_universal\.app\.tar\.gz\.sig$/);
+          const platforms = {
+            'linux-x86_64': entry(/_amd64\.AppImage\.tar\.gz\.sig$/),
+            'linux-x86_64-appimage': entry(/_amd64\.AppImage\.sig$/),
+            'linux-x86_64-deb': entry(/_amd64\.deb\.sig$/),
+            'windows-x86_64': entry(/_x64-setup\.nsis\.zip\.sig$/),
+            'windows-x86_64-nsis': entry(/_x64-setup\.exe\.sig$/),
+            'darwin-aarch64': mac,
+            'darwin-x86_64': mac,
+            'darwin-aarch64-app': mac,
+            'darwin-x86_64-app': mac,
+          };
+          const latest = { version: conf.version, notes: '', pub_date: new Date().toISOString(), platforms };
+          fs.writeFileSync('latest.json', JSON.stringify(latest, null, 2) + '\n');
+
+          // The per-user feed comes from windows-user-update.mjs; check it.
+          const user = JSON.parse(fs.readFileSync(path.join(dir, 'latest-user.json'), 'utf8'));
+          if (user.version !== conf.version) fail(`latest-user.json has version ${user.version}`);
+          for (const [k, p] of Object.entries(user.platforms)) {
+            const name = decodeURIComponent(p.url.split('/').pop());
+            if (!p.url.startsWith(`https://github.com/${repo}/releases/download/`) || !assets.includes(name)) fail(`latest-user.json ${k} points at ${p.url}`);
+            if (keyId(p.signature) !== want) fail(`latest-user.json ${k} is signed with the wrong key`);
+          }
+          console.log(fs.readFileSync('latest.json', 'utf8'));
+          EOF
+
+      - name: Upload latest.json
+        run: gh release upload "$VERSION" latest.json --clobber
+
+      - name: Publish the release
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const release_id = Number(process.env.RELEASE_ID);
+            const { data } = await github.rest.repos.getRelease({ ...context.repo, release_id });
+            await github.rest.repos.updateRelease({
+              ...context.repo, release_id,
+              tag_name: data.tag_name, target_commitish: data.target_commitish,
+              draft: false, prerelease: false, make_latest: 'true',
+            });
+            core.summary.addRaw(`Published ${data.name}: ${data.html_url}\n`);
+            await core.summary.write();

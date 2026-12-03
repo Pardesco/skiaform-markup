@@ -50,6 +50,28 @@ Private key + password live OUTSIDE the repo: `C:\Users\Randall\.skiaform-keys\m
 `markup-updater.password`. Back them up; losing them means existing installs can't auto-update. In CI they go
 into the `TAURI_SIGNING_PRIVATE_KEY` / `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` secrets.
 
+## Releasing
+
+CI is `.github/workflows/skiaform-release.yml` (fork-only file). Upstream's workflows stay in the tree but are
+disabled on the fork (`gh workflow disable`), so they never run here.
+
+1. Pick an unused version. The fork carries upstream's tags (same `vYYYY.W.N` scheme), so use the current ISO
+   week with N from 100 up: `2026.49.100`, `2026.49.101`, then `2026.50.100` the next week. Upstream never gets
+   near 100 in one week. After an upstream merge the version fields are upstream's again; bump before releasing.
+2. From a clean tree: `node open-pdf-studio/scripts/bump-version.js 2026.49.100` (it also touches upstream's
+   `release.yml` default; on a later merge conflict there, take upstream's line).
+3. `git commit -am "Skiaform Markup 2026.49.100"`, `git tag v2026.49.100`,
+   `git push origin skiaform v2026.49.100`. Push only that tag, never `--tags`.
+
+The tag builds Windows (per-machine and per-user installers, portable zip; not code-signed), macOS universal .dmg
+(ad-hoc signed, not notarized) and Linux .deb + .AppImage into a draft, writes `latest.json`, checks every updater
+signature against `updaterPubkey`, and publishes the release only when every build passed. To retry, run the
+workflow by hand (Actions > Skiaform Markup release > Run workflow) with the same version: it reuses the draft.
+A published release is never rebuilt.
+
+Repository secrets: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (from the key files below).
+Optional, once a certificate exists: `WINDOWS_SIGN_COMMAND`, see the "OPTIONAL: Windows code signing" step.
+
 ## Local Windows build
 
 ```bash
