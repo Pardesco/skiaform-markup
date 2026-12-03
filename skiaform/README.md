@@ -36,6 +36,32 @@ Commit the merge and the re-branding together.
 Not changed on purpose: `LICENSE.md`, `GPL-3.0.txt`, `LICENSING.md`, copyright headers, code comments,
 crate/package names, executable name (`open-pdf-studio.exe`, internal), docs.
 
+## Skiaform additions (not upstream)
+
+### .pat hatch import
+
+Users can import AutoCAD / Revit `.pat` files (Skiaform Poché or their own) from the hatch-pattern picker
+(Properties > Hatch Pattern > "Imported (.pat)" > **Import .pat…**). Imported patterns are listed there with
+a swatch, can be switched between paper size and real size, removed, and re-imported (same name replaces).
+They persist in the app data (Tauri: catalog file `pat-hatches`; browser: local storage).
+
+Unit rule: PAT numbers become PDF points (metric 1 mm = 72/25.4 pt, imperial 1 in = 72 pt; units from
+`;%UNITS`, else the file name, else mm). Paper-size patterns (`;%TYPE=DRAFTING` or untyped) are drawn at
+their stated paper size at hatch scale 100 %. Real-size patterns (`;%TYPE=MODEL`, or switched to "Real") are
+divided by the drawing scale at the shape when the pattern is picked (scale region, scale bar or page scale;
+1:100 when none is set); that scale is stored in the pattern id (`pat:NAME@20`). Hatch scale multiplies both.
+Saved PDFs carry the vectors in the appearance stream (same writer as the built-ins) and the definition in
+`/OPS_HatchDef`, so the hatch reopens and stays editable on a machine without the import.
+
+Code: `js/annotations/rendering/pat-parser.js` (parser), `pat-hatches.js` (registry, units, geometry),
+`js/annotations/pat-hatch-library.js` (file dialog, storage, drawing scale),
+`js/solid/components/properties-panel/ImportedHatchPatterns.jsx` (picker block); small hooks marked
+"Skiaform" in `hatch-patterns.js`, `hatch-catalog.js`, `appearance-vectors.js`, `hatch-meta.js`,
+`color-extraction.js`, `rendering.js`, `filled-area-tool.js`, `HatchPatternSection.jsx`, `main.js`.
+Tests: `pat-parser.test.mjs`, `pat-hatches.test.mjs`, `pat-poche.test.mjs` (needs `../poche/dist/...` or
+`POCHE_DIST`, else skipped), `js/pdf/saver/pat-hatch-roundtrip.test.mjs`. Headless render check:
+`cd open-pdf-studio && node ../skiaform/pat-shots.mjs` writes `skiaform/shots/`.
+
 ## LGPL duties (do not drop)
 
 1. Keep `LICENSE.md`, `GPL-3.0.txt` and every copyright notice.

@@ -10,6 +10,11 @@ import {
   listHatchPatternsByCategory,
   getHatchSwatchDataUrl,
 } from '../../../annotations/rendering/hatch-patterns.js';
+// Skiaform: patterns imported from .pat files.
+import ImportedHatchPatterns from './ImportedHatchPatterns.jsx';
+import { isImportedHatchId, importedHatchLabel, importedSwatchScale, onImportedHatchesChanged } from '../../../annotations/rendering/pat-hatches.js';
+import { patHatchIdForAnnotation } from '../../../annotations/pat-hatch-library.js';
+import { getActiveDocument } from '../../../core/state.js';
 
 // Stable category ordering for the picker
 const CATEGORY_ORDER = ['basic', 'hatching', 'material', 'geometric', 'nen47'];
@@ -60,6 +65,9 @@ export default function HatchPatternSection() {
   const isLocked = () => annotProps.locked === true || annotProps.locked === 'mixed';
 
   const grouped = createMemo(() => listHatchPatternsByCategory());
+  // Bumped when imported .pat patterns change (labels and swatches).
+  const [patVersion, setPatVersion] = createSignal(0);
+  onCleanup(onImportedHatchesChanged(() => setPatVersion(patVersion() + 1)));
 
   const [pickerOpen, setPickerOpen] = createSignal(false);
   // Button ref + computed dropdown position (Portal needs absolute viewport
@@ -100,6 +108,7 @@ export default function HatchPatternSection() {
   });
 
   const patternLabel = (id) => {
+    if (isImportedHatchId(id)) return importedHatchLabel(id);
     const key = `appearance.hatchPatterns.${id}`;
     const translated = t(key);
     // i18next returns the key itself when missing — fall back to the id
@@ -110,10 +119,14 @@ export default function HatchPatternSection() {
     const p = annotProps.hatchPattern;
     if (!p || p === 'none' || p === 'mixed') return '';
     const { bg, line } = hatchSwatchColors(annotProps.hatchColor);
+    patVersion();
+    if (isImportedHatchId(p)) return getHatchSwatchDataUrl(p, line, 16, bg, { scale: importedSwatchScale(p, 8) });
     return getHatchSwatchDataUrl(p, line, 16, bg);
   };
 
   const selectPattern = (id) => {
+    // A real-size imported pattern takes the drawing scale at the shape.
+    if (isImportedHatchId(id)) id = patHatchIdForAnnotation(id, getActiveDocument()?.selectedAnnotations?.[0]);
     updateAnnotProp('hatchPattern', id);
     setPickerOpen(false);
   };
@@ -156,7 +169,7 @@ export default function HatchPatternSection() {
                   ? tCommon('mixed')
                   : (!annotProps.hatchPattern || annotProps.hatchPattern === 'none'
                       ? tCommon('none')
-                      : patternLabel(annotProps.hatchPattern))}
+                      : (patVersion(), patternLabel(annotProps.hatchPattern)))}
               </span>
               <span style={{ 'font-size': '10px' }}>{'▾'}</span>
             </button>
@@ -187,6 +200,11 @@ export default function HatchPatternSection() {
                   active={!annotProps.hatchPattern || annotProps.hatchPattern === 'none'}
                   onClick={() => selectPattern('none')}
                   label={tCommon('none')}
+                />
+                <ImportedHatchPatterns
+                  current={() => annotProps.hatchPattern}
+                  swatchColors={() => hatchSwatchColors(annotProps.hatchColor)}
+                  onSelect={selectPattern}
                 />
                 <For each={CATEGORY_ORDER}>
                   {(cat) => (

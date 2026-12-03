@@ -24,6 +24,7 @@ import { recordAdd } from '../../core/undo-manager.js';
 import i18next from '../../i18n/config.js';
 import { redrawAnnotations, redrawContinuous } from '../../annotations/rendering.js';
 import { getRegionScaleFactor } from '../../annotations/scale-region.js';
+import { patRegionFactor } from '../../annotations/rendering/pat-hatches.js';
 import { viewport } from '../../pdf/pdf-viewport.js';
 import { handlePointerMove } from '../tool-dispatcher.js';
 import { vlakOmhullende } from '../../annotations/vlak-ringen.js';
@@ -322,7 +323,7 @@ export const filledAreaTool = {
       ? {
           pattern: prefs.filledAreaHatchPattern,
           color: prefs.filledAreaHatchColor || strokeColor,
-          scale: (prefs.filledAreaHatchScale ?? 100) * _faRegionFactor,
+          scale: (prefs.filledAreaHatchScale ?? 100) * patRegionFactor(prefs.filledAreaHatchPattern, _faRegionFactor),
           angle: prefs.filledAreaHatchAngle ?? 0,
         }
       : null;

@@ -7,6 +7,7 @@
 
 import { PDFName } from 'pdf-lib';
 import { pdfTextString } from './pdf-text.js';
+import { importedHatchDefJson } from '../../annotations/rendering/pat-hatches.js';
 
 /** Zet OPS_HatchPattern/Color/Scale/Angle op de annotatie (niets bij 'none'). */
 export function schrijfHatchMeta(annotDict, ann, context) {
@@ -15,6 +16,10 @@ export function schrijfHatchMeta(annotDict, ann, context) {
   if (ann.hatchColor) annotDict.set(PDFName.of('OPS_HatchColor'), pdfTextString(ann.hatchColor));
   if (ann.hatchScale != null) annotDict.set(PDFName.of('OPS_HatchScale'), context.obj(ann.hatchScale));
   if (ann.hatchAngle != null) annotDict.set(PDFName.of('OPS_HatchAngle'), context.obj(ann.hatchAngle));
+  // Skiaform: an imported .pat pattern travels with the PDF, so reopening it
+  // (here or on a machine without that import) can still edit the hatch.
+  const patDef = importedHatchDefJson(ann.hatchPattern);
+  if (patDef) annotDict.set(PDFName.of('OPS_HatchDef'), pdfTextString(patDef));
   return true;
 }
 

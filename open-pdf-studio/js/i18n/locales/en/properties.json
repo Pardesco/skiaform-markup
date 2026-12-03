@@ -77,6 +77,20 @@
       "geometric": "Geometric",
       "nen47": "NEN 47"
     },
+    "patImport": {
+      "category": "Imported (.pat)",
+      "importButton": "Import .pat…",
+      "importTitle": "Import hatch patterns from AutoCAD / Revit .pat files",
+      "empty": "No imported patterns yet.",
+      "help": "Units come from ;%UNITS (MM or INCH; without it the file name decides, else mm). Paper-size patterns (Drafting, or no ;%TYPE) are drawn at their stated paper size at hatch scale 100%. Real-size patterns (;%TYPE=MODEL, or switched to Real size here) are divided by the drawing scale where the shape sits (scale region, scale bar or page scale; 1:100 when none is set), fixed when you pick the pattern. Hatch scale multiplies both.",
+      "paperSize": "Paper",
+      "realSize": "Real",
+      "kindTitle": "Paper size or real size (divided by the drawing scale). Click to switch.",
+      "remove": "Remove this pattern",
+      "result": "Imported {{added}} new and replaced {{replaced}} pattern(s).",
+      "warnings": "{{count}} line(s) skipped; see the console for details.",
+      "nothing": "No hatch patterns were imported."
+    },
     "hatchPatterns": {
       "horizontal": "Horizontal",
       "vertical": "Vertical",

@@ -103,6 +103,9 @@ js/pdf/weergave-draaien.test.mjs
 js/annotations/annotatie-omhullende.test.mjs
 js/annotations/rendering/hatch-geometrie.test.mjs
 js/annotations/rendering/hatch-picker.test.mjs
+js/annotations/rendering/pat-parser.test.mjs
+js/annotations/rendering/pat-hatches.test.mjs
+js/annotations/rendering/pat-poche.test.mjs
 js/annotations/rendering/textbox-layout.test.mjs
 js/annotations/editable-numbers.test.mjs
 js/core/preferences-mirror.test.mjs
@@ -168,6 +171,7 @@ js/tools/tools/eraser-hit.test.mjs
 ../python/scripts/generate-tools.test.mjs
 js/pdf/saver/geen-rand.test.mjs
 js/pdf/saver/hatch-meta.test.mjs
+js/pdf/saver/pat-hatch-roundtrip.test.mjs
 js/pdf/saver/arcering-stippen.test.mjs
 js/pdf/saver/pdf-text.test.mjs
 js/tools/tools/filled-area-undo.test.mjs
