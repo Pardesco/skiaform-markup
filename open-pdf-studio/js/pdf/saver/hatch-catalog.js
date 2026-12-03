@@ -11,6 +11,10 @@
 //   { angle, originX, originY, deltaX, deltaY, dashPattern?, strokeWidth? }
 // An empty lineFamilies array means "solid fill".
 
+// Skiaform: patterns imported from .pat files ("pat:NAME"), same registry as
+// the canvas renderer.
+import { getImportedHatchFamilies } from '../../annotations/rendering/pat-hatches.js';
+
 export const HATCH_LINE_FAMILIES = {
   // basic
   'horizontal': [{ angle: 0, originX: 0, originY: 0, deltaX: 0, deltaY: 10 }],
@@ -244,6 +248,6 @@ const FALLBACK_FAMILIES = [{ angle: 45, originX: 0, originY: 0, deltaX: 0, delta
 export function getHatchLineFamilies(id) {
   if (!id || id === 'none') return null;
   const fam = HATCH_LINE_FAMILIES[id];
-  if (fam === undefined) return FALLBACK_FAMILIES;
+  if (fam === undefined) return getImportedHatchFamilies(id) || FALLBACK_FAMILIES;
   return fam; // may be [] for solid fill
 }

@@ -14,6 +14,8 @@
 // area fill/stroke path in rendering/measurements.js.
 import { arcControlPoint } from '../arc-points.js';
 import { ringenRichten, vlakOmhullende } from '../vlak-ringen.js';
+// Skiaform: patterns imported from .pat files (category 'imported').
+import { getImportedHatchPattern, listImportedHatches, onImportedHatchesChanged, IMPORTED_HATCH_CATEGORY, patGestreeptBereik } from './pat-hatches.js';
 
 // Annotation hatches keep their own family width. PDF Thin Lines only
 // changes the page underneath, not these annotation strokes.
@@ -309,7 +311,7 @@ export const BUILTIN_HATCH_PATTERNS = [
 const PATTERN_BY_ID = new Map(BUILTIN_HATCH_PATTERNS.map(p => [p.id, p]));
 
 export function getHatchPattern(id) {
-  return PATTERN_BY_ID.get(id);
+  return PATTERN_BY_ID.get(id) || getImportedHatchPattern(id);
 }
 
 export function listHatchPatternsByCategory() {
@@ -319,6 +321,7 @@ export function listHatchPatternsByCategory() {
     if (!out[p.category]) out[p.category] = [];
     out[p.category].push(p);
   }
+  out[IMPORTED_HATCH_CATEGORY] = listImportedHatches();
   return out;
 }
 
@@ -394,7 +397,9 @@ function drawLineFamily(ctx, family, anker, gebied, scale, baseStrokeColor) {
   const originY = (family.originY || 0) * scale;
 
   const kleur = family.strokeColor || baseStrokeColor;
-  const isStippen = !!(family.dashPattern && family.dashPattern.includes(0));
+  // PAT families (pat-hatches.js) carry real dash lists in which 0 is a dot
+  // among dashes, not this dot-grid shorthand.
+  const isStippen = !family.pat && !!(family.dashPattern && family.dashPattern.includes(0));
   const stipAfstand = deltaX || spacing;
 
   // Verzadigd patroon: zelfde beeld, één primitief in plaats van duizenden.
@@ -463,11 +468,15 @@ function drawLineFamily(ctx, family, anker, gebied, scale, baseStrokeColor) {
   }
 
   const gestreept = !!(family.dashPattern && family.dashPattern.length > 0);
+  let period = 0;
   if (gestreept) {
     const dash = family.dashPattern.map(d => Math.abs(d) * scale);
-    const period = dash.reduce((sum, length) => sum + length, 0) * (dash.length % 2 ? 2 : 1);
+    period = dash.reduce((sum, length) => sum + length, 0) * (dash.length % 2 ? 2 : 1);
     ctx.setLineDash(dash);
-    ctx.lineDashOffset = period > 0 ? ((-halfDiag % period) + period) % period : 0;
+    // PAT phase: the dash list may start inside the pattern (pat-hatches.js).
+    const fase = -halfDiag + (family.dashOffset || 0) * scale;
+    ctx.lineDashOffset = period > 0 ? ((fase % period) + period) % period : 0;
+    if (family.patDots) ctx.lineCap = 'round';
   } else {
     ctx.setLineDash([]);
     ctx.lineDashOffset = 0;
@@ -483,7 +492,13 @@ function drawLineFamily(ctx, family, anker, gebied, scale, baseStrokeColor) {
     // Gestreepte lijnen beginnen bij -halfDiag; lineDashOffset compenseert
     // deze afstand zodat elke streep op de familie-oorsprong aansluit.
     let van, tot;
-    if (gestreept) {
+    if (gestreept && family.pat) {
+      // PAT families can stagger far along the line (large delta-x): cover
+      // the area itself, starting a whole number of periods from -halfDiag
+      // so lineDashOffset still lands on the line origin.
+      [van, tot] = patGestreeptBereik(tMin - stagger, tMax - stagger, halfDiag, period);
+      if (tot <= van) continue;
+    } else if (gestreept) {
       van = -halfDiag;
       tot = halfDiag;
     } else {
@@ -497,10 +512,11 @@ function drawLineFamily(ctx, family, anker, gebied, scale, baseStrokeColor) {
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.lineDashOffset = 0;
+  if (family.patDots) ctx.lineCap = 'butt';
 }
 
 function renderPattern(ctx, patternId, left, top, right, bottom, scale, color) {
-  const pattern = PATTERN_BY_ID.get(patternId);
+  const pattern = PATTERN_BY_ID.get(patternId) || getImportedHatchPattern(patternId);
   if (!pattern) return;
   if (!pattern.lineFamilies || pattern.lineFamilies.length === 0) {
     // Solid fill — paint the clipped region with the hatch color.
@@ -647,6 +663,8 @@ export function applyHatchFillPolygon(ctx, points, holes, hatchPattern, hatchCol
 export const SWATCH_PATTERN_SCALE = 0.35;
 
 const SWATCH_CACHE = new Map(); // key: id|color|size|bg|opts → dataURL
+// A re-imported .pat pattern keeps its id: drop the stale swatches.
+onImportedHatchesChanged(() => SWATCH_CACHE.clear());
 
 // opts (all optional):
 //   width/height  swatch size in px (default: size × size)

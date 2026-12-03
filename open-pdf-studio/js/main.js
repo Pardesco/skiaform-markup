@@ -43,6 +43,7 @@ import { initToolPalette } from './solid/components/ToolPalette.jsx';
 import { initSymbolPalette } from './solid/stores/symbolStore.js';
 import { initSteelCatalogs } from './symbols/steel-catalog-store.js';
 import { initLineworkCatalogs } from './symbols/linework-catalog-store.js';
+import { loadPatHatchLibrary } from './annotations/pat-hatch-library.js';
 import { initPaletteOrder } from './solid/stores/paletteOrder.js';
 import { initPlugins } from './plugins/plugin-manager.js';
 
@@ -331,6 +332,8 @@ async function init() {
   // palette entries (parametricId) resolve to templates after a restart.
   initSteelCatalogs();
   initLineworkCatalogs();
+  // Skiaform: hatch patterns imported from .pat files.
+  loadPatHatchLibrary();
 
   // Load installed plugins (extension palettes, custom annotation types, etc.)
   initPlugins();

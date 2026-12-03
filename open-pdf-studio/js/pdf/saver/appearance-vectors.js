@@ -18,6 +18,7 @@ import { geometricLinePaths, geometricPathsBounds } from '../../annotations/geom
 import { hexToRgb } from './utils.js';
 import { ringenRichten, vlakOmhullende } from '../../annotations/vlak-ringen.js';
 import { getHatchLineFamilies } from './hatch-catalog.js';
+import { patGestreeptBereik } from '../../annotations/rendering/pat-hatches.js';
 import { catmullRomToBezier, splineArrowEndTangent } from '../../annotations/spline-arrow-geometry.js';
 import { calloutLeiderKoppen } from '../../annotations/callout-koppen.js';
 import { toWinAnsiText, winAnsiLiteral } from './pdf-text.js';
@@ -107,8 +108,9 @@ function hatchFamilyOps(fam, bounds, scale, rot, center, colorRgb, clip) {
 
   const lw = fam.strokeWidth != null ? fam.strokeWidth : 0.4;
 
-  // Dot family (dashPattern contains 0) → grid of filled dots.
-  if (fam.dashPattern && fam.dashPattern.includes(0)) {
+  // Dot family (dashPattern contains 0) → grid of filled dots. Not for PAT
+  // families (pat-hatches.js): there a 0 is a dot inside a real dash list.
+  if (!fam.pat && fam.dashPattern && fam.dashPattern.includes(0)) {
     const dotR = Math.max(0.5, 1 * scale);
     const dotSpacing = deltaX || spacing;
     const dotsPerLine = Math.ceil((halfDiag * 2) / dotSpacing) + 2;
@@ -174,24 +176,65 @@ function hatchFamilyOps(fam, bounds, scale, rot, center, colorRgb, clip) {
     return s;
   }
 
+  // PAT families (imported .pat): the line range and each line's stretch come
+  // from the bounds themselves (origins and staggers can be far from the
+  // centre). Built-in families keep the symmetric range below.
+  let iVan = -numLines, iTot = numLines, tMin = -halfDiag, tMax = halfDiag;
+  if (fam.pat) {
+    const ax = cx + originX, ay = cy + originY;
+    let pMin = Infinity, pMax = -Infinity;
+    tMin = Infinity; tMax = -Infinity;
+    for (const X of [left - ax, right - ax]) {
+      for (const Y of [top - ay, bottom - ay]) {
+        const p = X * (-sinA) + Y * cosA, t = X * cosA + Y * sinA;
+        if (p < pMin) pMin = p;
+        if (p > pMax) pMax = p;
+        if (t < tMin) tMin = t;
+        if (t > tMax) tMax = t;
+      }
+    }
+    iVan = Math.floor(pMin / spacing) - 1;
+    iTot = Math.ceil(pMax / spacing) + 1;
+  }
+  // An imported pattern can be far finer than the built-ins. Lines closer
+  // than their own width are a solid tone, and a hostile file must not write
+  // hundreds of megabytes: fill the area instead (the canvas does the same
+  // below 0.35 px spacing). The padded bounds contain the whole clip path, so
+  // no rotation is needed.
+  if (fam.pat && (spacing <= lw || iTot - iVan > 40000)) {
+    return `${f(colorRgb[0])} ${f(colorRgb[1])} ${f(colorRgb[2])} rg\n`
+      + `${f(gX(left))} ${f(gY(top))} m ${f(gX(right))} ${f(gY(top))} l ${f(gX(right))} ${f(gY(bottom))} l ${f(gX(left))} ${f(gY(bottom))} l h f\n`;
+  }
+
   const lengths = (fam.dashPattern || []).map(d => Math.abs(d) * scale);
   const period = lengths.reduce((sum, length) => sum + length, 0) * (lengths.length % 2 ? 2 : 1);
   // The first endpoint is -halfDiag from the family origin. Compensate for
   // that distance, just like Canvas lineDashOffset, so joints meet courses
   // regardless of the different canvas/PDF bounding-box padding.
-  const phase = period > 0 ? ((-halfDiag % period) + period) % period : 0;
+  // PAT families may start inside their dash list (dashOffset, pat-hatches.js).
+  const fase = -halfDiag + (fam.dashOffset || 0) * scale;
+  const phase = period > 0 ? ((fase % period) + period) % period : 0;
   const dash = `[${lengths.map(f).join(' ')}] ${f(phase)} d\n`;
 
-  let s = `${f(colorRgb[0])} ${f(colorRgb[1])} ${f(colorRgb[2])} RG\n${f(lw)} w\n${dash}`;
-  for (let i = -numLines; i <= numLines; i++) {
+  // PAT dots are zero-length dashes: round caps draw them (q…Q of the caller
+  // restores the cap style).
+  let s = `${f(colorRgb[0])} ${f(colorRgb[1])} ${f(colorRgb[2])} RG\n${f(lw)} w\n${dash}${fam.patDots ? '1 J\n' : ''}`;
+  for (let i = iVan; i <= iTot; i++) {
     const perp = i * spacing;
     const stagger = deltaX !== 0 ? i * deltaX : 0;
     const baseX = cx + perp * (-sinA);
     const baseY = cy + perp * cosA;
     const ox = baseX + originX + stagger * cosA;
     const oy = baseY + originY + stagger * sinA;
-    let x1 = ox - halfDiag * cosA, y1 = oy - halfDiag * sinA;
-    let x2 = ox + halfDiag * cosA, y2 = oy + halfDiag * sinA;
+    let van = -halfDiag, tot = halfDiag;
+    if (fam.pat) {
+      // Same stretch as the canvas (rendering/hatch-patterns.js).
+      [van, tot] = period > 0 ? patGestreeptBereik(tMin - stagger, tMax - stagger, halfDiag, period)
+        : [tMin - stagger, tMax - stagger];
+      if (tot <= van) continue;
+    }
+    let x1 = ox + van * cosA, y1 = oy + van * sinA;
+    let x2 = ox + tot * cosA, y2 = oy + tot * sinA;
     [x1, y1] = rotate(x1, y1);
     [x2, y2] = rotate(x2, y2);
     s += `${f(gX(x1))} ${f(gY(y1))} m ${f(gX(x2))} ${f(gY(y2))} l S\n`;

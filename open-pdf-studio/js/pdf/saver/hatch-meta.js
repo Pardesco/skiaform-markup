@@ -15,6 +15,10 @@ export function schrijfHatchMeta(annotDict, ann, context) {
   if (ann.hatchColor) annotDict.set(PDFName.of('OPS_HatchColor'), pdfTextString(ann.hatchColor));
   if (ann.hatchScale != null) annotDict.set(PDFName.of('OPS_HatchScale'), context.obj(ann.hatchScale));
   if (ann.hatchAngle != null) annotDict.set(PDFName.of('OPS_HatchAngle'), context.obj(ann.hatchAngle));
+  // Skiaform: the definition of an imported .pat pattern is deliberately NOT
+  // written into the PDF (paid pattern libraries must not leak through shared
+  // drawings). The appearance keeps the hatch lines, and a re-save without the
+  // import keeps that appearance; editing needs the pattern imported.
   return true;
 }
 

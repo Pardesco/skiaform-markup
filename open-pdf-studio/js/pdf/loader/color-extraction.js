@@ -8,6 +8,7 @@ import { leesKnipselBronnen, leesKnipselVelden } from './vector-snippet-load.js'
 import { bewaar as bewaarKnipsel } from '../../annotations/vector-snippet-store.js';
 import { decodePdfTextObject } from '../saver/pdf-text.js';
 import { readPluginPdfAnnotation } from '../../plugins/plugin-pdf.js';
+import { isImportedHatchId, registerEmbeddedHatchDef } from '../../annotations/rendering/pat-hatches.js';
 import { laagVanOc } from '../saver/annotatie-lagen.js';
 import { leesRuweSleutels } from '../saver/ruwe-sleutels.js';
 import { dictVingerafdruk } from '../saver/bron-vingerafdruk.js';
@@ -943,6 +944,13 @@ export async function extractAnnotationColors(pageNum, pdfDoc) {
         const hp = context.lookup(hpRaw) || hpRaw;
         if (typeof hp.decodeText === 'function') colors.opsHatchPattern = hp.decodeText();
         else if (typeof hp.value === 'string') colors.opsHatchPattern = hp.value;
+        // Skiaform: the definition of an imported .pat pattern (hatch-meta.js).
+        const hdRaw = annotDict.get(PDFName.of('OPS_HatchDef'));
+        if (hdRaw && isImportedHatchId(colors.opsHatchPattern)) {
+          const hd = context.lookup(hdRaw) || hdRaw;
+          const tekst = typeof hd.decodeText === 'function' ? hd.decodeText() : (typeof hd.value === 'string' ? hd.value : null);
+          if (tekst) registerEmbeddedHatchDef(colors.opsHatchPattern, tekst);
+        }
       }
       const hcRaw = annotDict.get(PDFName.of('OPS_HatchColor'));
       if (hcRaw) {

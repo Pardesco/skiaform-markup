@@ -62,6 +62,8 @@ import { blendCanvasWaarde, effectiveBlendMode, isGemengd } from './blend-modes.
 import { tekenGemengdTegenPagina } from './rendering/mengen-tegen-pagina.js';
 import { bitmapVoor, tekenSchermPreview, bijNieuweTegel, KNIPSEL_UITVOER_FOUT, gekleurdeTegel } from './vector-snippet-preview.js';
 import { invalidateScaleRegionCache, pixelsPerUnitFor, userUnitVanPagina, getRegionScaleFactor } from './scale-region.js';
+// Skiaform: imported .pat hatches carry their own drawing scale (pat-hatches.js).
+import { patRegionFactor } from './rendering/pat-hatches.js';
 import { metSchaalBronnen } from './schaal-bronnen.js';
 import { drawSnapIndicator } from '../tools/snap-engine.js';
 import { drawMoveInferenceOverlay } from '../tools/inference-overlay.js';
@@ -2191,7 +2193,7 @@ export function drawAnnotation(ctx, annotation, snippetBitmaps = null) {
       const maHatch = annotation.hatchPattern === 'none'
         ? null  // User explicitly disabled hatch
         : annotation.hatchPattern
-          ? { pattern: annotation.hatchPattern, color: annotation.hatchColor || '#ff0000', scale: (annotation.hatchScale ?? 100) * maRegionFactor, angle: annotation.hatchAngle }
+          ? { pattern: annotation.hatchPattern, color: annotation.hatchColor || '#ff0000', scale: (annotation.hatchScale ?? 100) * patRegionFactor(annotation.hatchPattern, maRegionFactor), angle: annotation.hatchAngle }
           : { pattern: 'diagonal-left', color: annotation.hatchColor || '#ff0000', scale: 100, angle: 0 };  // Default: red 45° hatch
       // annFill, niet de kale fillColor: daarin zit een eigen vul-alfa
       // (fillOpacity, bv. /ca 0.3 van een extern meetvlak) al verrekend, net als
@@ -2227,7 +2229,7 @@ export function drawAnnotation(ctx, annotation, snippetBitmaps = null) {
         ? {
             pattern: annotation.hatchPattern,
             color: annotation.hatchColor || strokeColor,
-            scale: (annotation.hatchScale ?? 100) * faRegionFactor,
+            scale: (annotation.hatchScale ?? 100) * patRegionFactor(annotation.hatchPattern, faRegionFactor),
             angle: annotation.hatchAngle ?? 0,
           }
         : null;
