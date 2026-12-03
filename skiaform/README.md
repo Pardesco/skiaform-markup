@@ -50,8 +50,10 @@ Unit rule: PAT numbers become PDF points (metric 1 mm = 72/25.4 pt, imperial 1 i
 their stated paper size at hatch scale 100 %. Real-size patterns (`;%TYPE=MODEL`, or switched to "Real") are
 divided by the drawing scale at the shape when the pattern is picked (scale region, scale bar or page scale;
 1:100 when none is set); that scale is stored in the pattern id (`pat:NAME@20`). Hatch scale multiplies both.
-Saved PDFs carry the vectors in the appearance stream (same writer as the built-ins) and the definition in
-`/OPS_HatchDef`, so the hatch reopens and stays editable on a machine without the import.
+Saved PDFs carry the vectors in the appearance stream (same writer as the built-ins) and the pattern id, but
+NOT the pattern definition: paid libraries such as Skiaform Poché must not leak through shared drawings. A
+machine without the import still shows the hatch, and re-saving keeps its lines; editing it needs the import.
+(The loader still reads an `/OPS_HatchDef` if a file has one.)
 
 Code: `js/annotations/rendering/pat-parser.js` (parser), `pat-hatches.js` (registry, units, geometry),
 `js/annotations/pat-hatch-library.js` (file dialog, storage, drawing scale),

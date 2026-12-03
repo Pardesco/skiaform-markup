@@ -1,7 +1,8 @@
 // An imported .pat hatch (Skiaform addition) goes through the real save and
 // load path like a built-in one: the appearance holds its lines, the
-// pattern id round-trips, and the pattern definition travels with the PDF so
-// a reader without the import can still show and edit it.
+// pattern id round-trips, and the pattern definition is NOT stored in the PDF
+// (paid libraries must not leak); a reader without the import still shows it
+// and a re-save keeps the hatch lines.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as mupdf from 'mupdf';
@@ -41,7 +42,8 @@ for (const id of ['pat:TST_BRICK@20', 'pat:TST_STIPPLE']) {
     const lib = await PDFDocument.load(first);
     const annot = lib.getPage(0).node.Annots().asArray().map((r) => lib.context.lookup(r))
       .find((d) => d.get(PDFName.of('OPS_HatchPattern')));
-    assert.ok(annot?.get(PDFName.of('OPS_HatchDef')), 'definition stored with the annotation');
+    assert.ok(annot, 'hatch keys stored with the annotation');
+    assert.equal(annot.get(PDFName.of('OPS_HatchDef')), undefined, 'pattern definition not embedded');
 
     const before = pixels(first);
     assert.ok(before.filter((c) => c < 200).length > 2000, 'appearance contains hatch ink');
@@ -51,8 +53,8 @@ for (const id of ['pat:TST_BRICK@20', 'pat:TST_STIPPLE']) {
     const loaded = (await laad(first)).filter((a) => a.type === 'filledArea');
     assert.equal(loaded.length, 1);
     for (const key of ['hatchPattern', 'hatchScale', 'hatchAngle']) assert.equal(loaded[0][key], ann[key]);
-    assert.ok(getImportedHatchPattern(id), 'pattern registered from the PDF');
-    assert.equal(listImportedHatches().length, 1);
+    assert.equal(getImportedHatchPattern(id), undefined, 'nothing registered from the PDF');
+    assert.equal(listImportedHatches().length, 0);
 
     const second = await opslaan(first, loaded);
     assert.deepEqual(pixels(second), before, 'second save preserves the rendered appearance');
