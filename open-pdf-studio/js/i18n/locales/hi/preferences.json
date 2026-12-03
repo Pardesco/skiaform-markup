@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows सेटिंग्स खोली गईं।\n\nSkiaform Markup को डिफ़ॉल्ट के रूप में सेट करने के लिए:\n1. \"फ़ाइल प्रकार के अनुसार डिफ़ॉल्ट ऐप्स चुनें\" तक स्क्रॉल करें\n2. .pdf खोजें\n3. क्लिक करें और Skiaform Markup चुनें",
     "windowsFailed": "Windows सेटिंग्स नहीं खोल सके।\n\nकृपया मैन्युअल रूप से सेटिंग्स > ऐप्स > डिफ़ॉल्ट ऐप्स खोलें।",
     "macInstructions": "macOS पर Skiaform Markup को डिफ़ॉल्ट PDF व्यूअर के रूप में सेट करने के लिए:\n\n1. Finder में किसी भी PDF फ़ाइल पर राइट-क्लिक करें\n2. \"जानकारी प्राप्त करें\" चुनें\n3. \"इसके साथ खोलें\" के अंतर्गत Skiaform Markup चुनें\n4. \"सभी बदलें...\" पर क्लिक करें",
-    "linuxInstructions": "Linux पर Skiaform Markup को डिफ़ॉल्ट PDF व्यूअर के रूप में सेट करने के लिए:\n\nटर्मिनल में चलाएं:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Linux पर Skiaform Markup को डिफ़ॉल्ट PDF व्यूअर के रूप में सेट करने के लिए:\n\nटर्मिनल में चलाएं:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Finder > जानकारी प्राप्त करें जांचें",
     "notSet": "सेट नहीं है",
     "chosenInSystemSettings": "सिस्टम सेटिंग्स में चुना गया",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "वर्चुअल प्रिंटर",
-    "description": "\"Open PDF Printer\" एक Windows प्रिंटर है जो किसी भी प्रोग्राम के प्रिंट को PDF में बदलता है और उसे इस ऐप की प्रिंटर विंडो में एकत्र करता है।",
+    "description": "\"Skiaform PDF Printer\" एक Windows प्रिंटर है जो किसी भी प्रोग्राम के प्रिंट को PDF में बदलता है और उसे इस ऐप की प्रिंटर विंडो में एकत्र करता है।",
     "status": "स्थिति:",
     "installButton": "वर्चुअल प्रिंटर स्थापित करें",
     "removeButton": "वर्चुअल प्रिंटर हटाएं",

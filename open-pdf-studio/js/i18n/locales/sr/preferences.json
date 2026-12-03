@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows подешавања су отворена.\n\nДа бисте поставили Skiaform Markup као подразумевани:\n1. Скролујте до \"Изаберите подразумеване апликације по типу фајла\"\n2. Пронађите .pdf\n3. Кликните и изаберите Skiaform Markup",
     "windowsFailed": "Не могу да отворим Windows подешавања.\n\nМолимо вас да ручно отворите Подешавања > Апликације > Подразумеване апликације.",
     "macInstructions": "Да бисте поставили Skiaform Markup као подразумевани PDF прегледач на macOS:\n\n1. Десни клик на било који PDF фајл у Finder-у\n2. Изаберите \"Get Info\"\n3. Под \"Open with\", изаберите Skiaform Markup\n4. Кликните \"Change All...\"",
-    "linuxInstructions": "Да бисте поставили Skiaform Markup као подразумевани PDF прегледач на Linux-у:\n\nПокрените у терминалу:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Да бисте поставили Skiaform Markup као подразумевани PDF прегледач на Linux-у:\n\nПокрените у терминалу:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Проверите Finder > Get Info",
     "notSet": "Није постављено",
     "chosenInSystemSettings": "Изабрано у подешавањима система",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Виртуелни штампач",
-    "description": "„Open PDF Printer“ је Windows штампач који претвара штампање из било ког програма у PDF и прикупља га у прозору штампача ове апликације.",
+    "description": "„Skiaform PDF Printer“ је Windows штампач који претвара штампање из било ког програма у PDF и прикупља га у прозору штампача ове апликације.",
     "status": "Статус:",
     "installButton": "Инсталирај виртуелни штампач",
     "removeButton": "Уклони виртуелни штампач",

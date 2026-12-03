@@ -30,7 +30,7 @@ export const RELEASES_URL = 'https://github.com/Pardesco/skiaform-markup/release
 /** Bestandsnaam van de draagbare zip, zoals de releaseworkflow hem uploadt. */
 export function zipNaam(versie) {
   const v = String(versie || '').trim().replace(/^v/, '');
-  return `Open.PDF.Studio_${v}_x64_portable.zip`;
+  return `Skiaform.Markup_${v}_x64_portable.zip`;
 }
 
 /** Wat in de draagbare modus niet kan of anders gaat. */

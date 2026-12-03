@@ -234,7 +234,7 @@
     "windowsInstructions": "ونڈوز سیٹنگز کھل گئیں۔\n\nSkiaform Markup کو ڈیفالٹ بنانے کے لیے:\n1. \"فائل ٹائپ کے مطابق ڈیفالٹ ایپس منتخب کریں\" تک سکرول کریں\n2. .pdf تلاش کریں\n3. کلک کریں اور Skiaform Markup منتخب کریں",
     "windowsFailed": "ونڈوز سیٹنگز نہیں کھل سکیں۔\n\nبراہ کرم دستی طور پر سیٹنگز > ایپس > ڈیفالٹ ایپس کھولیں۔",
     "macInstructions": "macOS پر Skiaform Markup کو پہلے سے طے شدہ PDF ویور بنانے کے لیے:\n\n1. فائنڈر میں کسی بھی PDF فائل پر دائیں کلک کریں\n2. \"معلومات حاصل کریں\" منتخب کریں\n3. \"اس سے کھولیں\" کے تحت Skiaform Markup منتخب کریں\n4. \"سب تبدیل کریں...\" پر کلک کریں",
-    "linuxInstructions": "لینکس پر Skiaform Markup کو پہلے سے طے شدہ PDF ویور بنانے کے لیے:\n\nٹرمینل میں چلائیں:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "لینکس پر Skiaform Markup کو پہلے سے طے شدہ PDF ویور بنانے کے لیے:\n\nٹرمینل میں چلائیں:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "فائنڈر > معلومات حاصل کریں چیک کریں",
     "notSet": "مقرر نہیں",
     "chosenInSystemSettings": "سسٹم کی ترتیبات میں منتخب کیا گیا",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "ورچوئل پرنٹر",
-    "description": "\"Open PDF Printer\" ایک ونڈوز پرنٹر ہے جو کسی بھی پروگرام کے پرنٹ کو PDF میں بدل کر اس ایپ کی پرنٹر ونڈو میں جمع کرتا ہے۔",
+    "description": "\"Skiaform PDF Printer\" ایک ونڈوز پرنٹر ہے جو کسی بھی پروگرام کے پرنٹ کو PDF میں بدل کر اس ایپ کی پرنٹر ونڈو میں جمع کرتا ہے۔",
     "status": "حیثیت:",
     "installButton": "ورچوئل پرنٹر نصب کریں",
     "removeButton": "ورچوئل پرنٹر ہٹائیں",

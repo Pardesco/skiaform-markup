@@ -47,5 +47,5 @@ test('invulplekken staan waar het Engels ze heeft', () => {
 });
 
 test('de uitleg over "Openen met" noemt het programma letterlijk', () => {
-  for (const taal of talen) assert.match(lees(taal).portable.fileAssoc, /open-pdf-studio\.exe/, taal);
+  for (const taal of talen) assert.match(lees(taal).portable.fileAssoc, /skiaform-markup\.exe/, taal);
 });

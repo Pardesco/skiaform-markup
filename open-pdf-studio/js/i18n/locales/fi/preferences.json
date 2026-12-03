@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows-asetukset avattu.\n\nAseta Skiaform Markup oletukseksi:\n1. Vieritä alas kohtaan \"Valitse oletussovellukset tiedostotyypin mukaan\"\n2. Etsi .pdf\n3. Napsauta ja valitse Skiaform Markup",
     "windowsFailed": "Windows-asetusten avaaminen epäonnistui.\n\nAvaa manuaalisesti Asetukset > Sovellukset > Oletussovellukset.",
     "macInstructions": "Aseta Skiaform Markup oletus-PDF-katseluohjelmaksi macOS:ssä:\n\n1. Napsauta mitä tahansa PDF-tiedostoa hiiren kakkospainikkeella Finderissa\n2. Valitse \"Hae tietoja\"\n3. Kohdasta \"Avaa sovelluksella\" valitse Skiaform Markup\n4. Napsauta \"Vaihda kaikki...\"",
-    "linuxInstructions": "Aseta Skiaform Markup oletus-PDF-katseluohjelmaksi Linuxissa:\n\nSuorita terminaalissa:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Aseta Skiaform Markup oletus-PDF-katseluohjelmaksi Linuxissa:\n\nSuorita terminaalissa:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Tarkista Finder > Hae tietoja",
     "notSet": "Ei asetettu",
     "chosenInSystemSettings": "Valittu järjestelmän asetuksissa",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Virtuaalitulostin",
-    "description": "\"Open PDF Printer\" on Windows-tulostin, joka muuttaa minkä tahansa ohjelman tulosteen PDF-tiedostoksi ja kerää sen tämän sovelluksen tulostinikkunaan.",
+    "description": "\"Skiaform PDF Printer\" on Windows-tulostin, joka muuttaa minkä tahansa ohjelman tulosteen PDF-tiedostoksi ja kerää sen tämän sovelluksen tulostinikkunaan.",
     "status": "Tila:",
     "installButton": "Asenna virtuaalitulostin",
     "removeButton": "Poista virtuaalitulostin",

@@ -6,7 +6,7 @@
 import { PAPIERFORMATEN, paginaFormaat, paginaOrientatie } from '../../pdf/print-pagina-instelling.js';
 
 /** The name of the virtual printer as Windows shows it (a proper name). */
-export const PRINTER_NAME = 'Open PDF Printer';
+export const PRINTER_NAME = 'Skiaform PDF Printer';
 
 // ── names ────────────────────────────────────────────────────────────────
 

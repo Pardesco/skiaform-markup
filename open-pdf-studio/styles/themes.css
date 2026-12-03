@@ -2,157 +2,198 @@
    THEME SYSTEM - CSS Custom Properties
    ============================================================ */
 
-/* Default theme - Warm Dark Brown with Construction Amber accent */
+/* Default theme - Skiaform: ink greys with violet accent (skiaform/brand.json) */
 :root,
 [data-theme="default"] {
-  --theme-bg: #36363E;
-  --theme-surface: #44444C;
-  --theme-border: rgba(217, 119, 6, 0.25);
-  --theme-text: #FAFAF9;
-  --theme-text-secondary: rgba(250, 250, 249, 0.6);
-  --theme-accent: #D97706;
-  --theme-accent-hover: #EA580C;
-  --theme-hover: rgba(217, 119, 6, 0.1);
-  --theme-active: #D97706;
+  --theme-bg: #121419;
+  --theme-surface: #1e2128;
+  --theme-border: rgba(167, 139, 250, 0.25);
+  --theme-text: #e7e3d8;
+  --theme-text-secondary: rgba(231, 227, 216, 0.6);
+  --theme-accent: #a78bfa;
+  --theme-accent-hover: #c4b5fd;
+  --theme-hover: rgba(167, 139, 250, 0.1);
+  --theme-active: #a78bfa;
 
-  --theme-titlebar-bg-start: #44444C;
-  --theme-titlebar-bg-end: #36363E;
-  --theme-titlebar-border: rgba(217, 119, 6, 0.25);
-  --theme-titlebar-text: #FAFAF9;
-  --theme-titlebar-text-secondary: rgba(250, 250, 249, 0.6);
-  --theme-titlebar-btn-color: #FAFAF9;
-  --theme-titlebar-btn-hover: rgba(217, 119, 6, 0.15);
-  --theme-titlebar-btn-active: rgba(217, 119, 6, 0.25);
-  --theme-titlebar-btn-disabled: rgba(250, 250, 249, 0.4);
-  --theme-window-btn-color: #FAFAF9;
-  --theme-window-btn-hover: rgba(217, 119, 6, 0.15);
+  --theme-titlebar-bg-start: #1e2128;
+  --theme-titlebar-bg-end: #121419;
+  --theme-titlebar-border: rgba(167, 139, 250, 0.25);
+  --theme-titlebar-text: #e7e3d8;
+  --theme-titlebar-text-secondary: rgba(231, 227, 216, 0.6);
+  --theme-titlebar-btn-color: #e7e3d8;
+  --theme-titlebar-btn-hover: rgba(167, 139, 250, 0.15);
+  --theme-titlebar-btn-active: rgba(167, 139, 250, 0.25);
+  --theme-titlebar-btn-disabled: rgba(231, 227, 216, 0.4);
+  --theme-window-btn-color: #e7e3d8;
+  --theme-window-btn-hover: rgba(167, 139, 250, 0.15);
 
-  --theme-file-tab-bg: #D97706;
-  --theme-file-tab-hover: #EA580C;
-  --theme-file-tab-text: #36363E;
+  --theme-file-tab-bg: #a78bfa;
+  --theme-file-tab-hover: #c4b5fd;
+  --theme-file-tab-text: #121419;
 
-  --theme-ribbon-bg-start: #44444C;
-  --theme-ribbon-bg-end: #36363E;
-  --theme-ribbon-border: rgba(217, 119, 6, 0.25);
-  --theme-ribbon-tabs-bg-start: #44444C;
-  --theme-ribbon-tabs-bg-end: #3E3E46;
-  --theme-ribbon-content-bg: #36363E;
-  --theme-ribbon-text: rgba(250, 250, 249, 0.6);
-  --theme-ribbon-text-hover: #FAFAF9;
-  --theme-ribbon-tab-hover: rgba(217, 119, 6, 0.1);
-  --theme-ribbon-tab-active-bg: #36363E;
-  --theme-ribbon-tab-active-border: rgba(217, 119, 6, 0.25);
-  --theme-ribbon-btn-hover: rgba(217, 119, 6, 0.15);
-  --theme-ribbon-btn-hover-border: rgba(217, 119, 6, 0.30);
-  --theme-ribbon-btn-active-bg: rgba(217, 119, 6, 0.20);
-  --theme-ribbon-btn-active-border: rgba(217, 119, 6, 0.40);
-  --theme-ribbon-btn-active-text: #D97706;
-  --theme-ribbon-icon-stroke: rgba(250, 250, 249, 0.6);
-  --theme-ribbon-group-label: rgba(217, 119, 6, 0.8);
-  --theme-ribbon-group-border: rgba(250, 250, 249, 0.15);
-  --theme-ribbon-input-bg: rgba(217, 119, 6, 0.05);
-  --theme-ribbon-input-border: rgba(217, 119, 6, 0.2);
-  --theme-ribbon-input-text: #FAFAF9;
-  --theme-ribbon-input-focus-border: #D97706;
-  --theme-ribbon-input-focus-bg: rgba(217, 119, 6, 0.08);
-  --theme-ribbon-input-label: rgba(250, 250, 249, 0.5);
-  --theme-ribbon-dropdown-arrow: rgba(250, 250, 249, 0.5);
+  --theme-ribbon-bg-start: #1e2128;
+  --theme-ribbon-bg-end: #121419;
+  --theme-ribbon-border: rgba(167, 139, 250, 0.25);
+  --theme-ribbon-tabs-bg-start: #1e2128;
+  --theme-ribbon-tabs-bg-end: #181b21;
+  --theme-ribbon-content-bg: #121419;
+  --theme-ribbon-text: rgba(231, 227, 216, 0.6);
+  --theme-ribbon-text-hover: #e7e3d8;
+  --theme-ribbon-tab-hover: rgba(167, 139, 250, 0.1);
+  --theme-ribbon-tab-active-bg: #121419;
+  --theme-ribbon-tab-active-border: rgba(167, 139, 250, 0.25);
+  --theme-ribbon-btn-hover: rgba(167, 139, 250, 0.15);
+  --theme-ribbon-btn-hover-border: rgba(167, 139, 250, 0.30);
+  --theme-ribbon-btn-active-bg: rgba(167, 139, 250, 0.20);
+  --theme-ribbon-btn-active-border: rgba(167, 139, 250, 0.40);
+  --theme-ribbon-btn-active-text: #a78bfa;
+  --theme-ribbon-icon-stroke: rgba(231, 227, 216, 0.6);
+  --theme-ribbon-group-label: rgba(167, 139, 250, 0.8);
+  --theme-ribbon-group-border: rgba(231, 227, 216, 0.15);
+  --theme-ribbon-input-bg: rgba(167, 139, 250, 0.05);
+  --theme-ribbon-input-border: rgba(167, 139, 250, 0.2);
+  --theme-ribbon-input-text: #e7e3d8;
+  --theme-ribbon-input-focus-border: #a78bfa;
+  --theme-ribbon-input-focus-bg: rgba(167, 139, 250, 0.08);
+  --theme-ribbon-input-label: rgba(231, 227, 216, 0.56);
+  --theme-ribbon-dropdown-arrow: rgba(231, 227, 216, 0.5);
 
-  --theme-ctx-tab-border: #D97706;
-  --theme-ctx-tab-text: #D97706;
-  --theme-ctx-tab-hover-bg: rgba(217, 119, 6, 0.15);
-  --theme-ctx-tab-active-text: #D97706;
+  --theme-ctx-tab-border: #a78bfa;
+  --theme-ctx-tab-text: #a78bfa;
+  --theme-ctx-tab-hover-bg: rgba(167, 139, 250, 0.15);
+  --theme-ctx-tab-active-text: #a78bfa;
 
-  --theme-app-menu-bg: #44444C;
-  --theme-app-menu-sidebar: #36363E;
-  --theme-app-menu-sidebar-border: rgba(217, 119, 6, 0.2);
-  --theme-app-menu-text: #FAFAF9;
-  --theme-app-menu-item-hover: rgba(217, 119, 6, 0.1);
-  --theme-app-menu-item-hover-text: #FAFAF9;
-  --theme-app-menu-icon: rgba(250, 250, 249, 0.6);
-  --theme-app-menu-shortcut: rgba(250, 250, 249, 0.5);
-  --theme-app-menu-shortcut-hover: rgba(217, 119, 6, 0.7);
-  --theme-app-menu-divider: rgba(217, 119, 6, 0.15);
+  --theme-app-menu-bg: #1e2128;
+  --theme-app-menu-sidebar: #121419;
+  --theme-app-menu-sidebar-border: rgba(167, 139, 250, 0.2);
+  --theme-app-menu-text: #e7e3d8;
+  --theme-app-menu-item-hover: rgba(167, 139, 250, 0.1);
+  --theme-app-menu-item-hover-text: #e7e3d8;
+  --theme-app-menu-icon: rgba(231, 227, 216, 0.6);
+  --theme-app-menu-shortcut: rgba(231, 227, 216, 0.56);
+  --theme-app-menu-shortcut-hover: rgba(167, 139, 250, 0.7);
+  --theme-app-menu-divider: rgba(167, 139, 250, 0.15);
 
-  --theme-tab-bg: #2E2E36;
-  --theme-tab-border: rgba(217, 119, 6, 0.2);
-  --theme-tab-hover: rgba(217, 119, 6, 0.1);
-  --theme-tab-active-bg: #36363E;
-  --theme-tab-active-accent: #D97706;
-  --theme-tab-text: rgba(250, 250, 249, 0.6);
-  --theme-tab-active-text: #FAFAF9;
-  --theme-tab-close-color: rgba(250, 250, 249, 0.5);
-  --theme-tab-modified: #D97706;
-  --theme-tab-empty-text: rgba(250, 250, 249, 0.4);
-  --theme-tab-add-color: rgba(250, 250, 249, 0.5);
-  --theme-tab-add-border: rgba(217, 119, 6, 0.2);
-  --theme-tab-add-hover: rgba(217, 119, 6, 0.1);
+  --theme-tab-bg: #08090b;
+  --theme-tab-border: rgba(167, 139, 250, 0.2);
+  --theme-tab-hover: rgba(167, 139, 250, 0.1);
+  --theme-tab-active-bg: #121419;
+  --theme-tab-active-accent: #a78bfa;
+  --theme-tab-text: rgba(231, 227, 216, 0.6);
+  --theme-tab-active-text: #e7e3d8;
+  --theme-tab-close-color: rgba(231, 227, 216, 0.5);
+  --theme-tab-modified: #a78bfa;
+  --theme-tab-empty-text: rgba(231, 227, 216, 0.4);
+  --theme-tab-add-color: rgba(231, 227, 216, 0.5);
+  --theme-tab-add-border: rgba(167, 139, 250, 0.2);
+  --theme-tab-add-hover: rgba(167, 139, 250, 0.1);
 
-  --theme-content-bg: #2E2E36;
+  --theme-content-bg: #08090b;
 
-  --theme-panel-bg: #44444C;
-  --theme-panel-border: rgba(217, 119, 6, 0.2);
-  --theme-panel-tab-bg: #36363E;
-  --theme-panel-tab-text: rgba(250, 250, 249, 0.6);
-  --theme-panel-tab-hover: rgba(217, 119, 6, 0.1);
-  --theme-panel-tab-hover-text: #FAFAF9;
-  --theme-panel-tab-active-bg: #44444C;
-  --theme-panel-tab-active-text: #FAFAF9;
-  --theme-panel-accent: #D97706;
-  --theme-panel-header-text: #FAFAF9;
-  --theme-panel-toggle-bg: rgba(217, 119, 6, 0.1);
-  --theme-panel-toggle-hover: rgba(217, 119, 6, 0.18);
-  --theme-panel-toggle-text: #FAFAF9;
-  --theme-panel-resize: rgba(217, 119, 6, 0.2);
-  --theme-panel-resize-hover: #D97706;
+  --theme-panel-bg: #1e2128;
+  --theme-panel-border: rgba(167, 139, 250, 0.2);
+  --theme-panel-tab-bg: #121419;
+  --theme-panel-tab-text: rgba(231, 227, 216, 0.6);
+  --theme-panel-tab-hover: rgba(167, 139, 250, 0.1);
+  --theme-panel-tab-hover-text: #e7e3d8;
+  --theme-panel-tab-active-bg: #1e2128;
+  --theme-panel-tab-active-text: #e7e3d8;
+  --theme-panel-accent: #a78bfa;
+  --theme-panel-header-text: #e7e3d8;
+  --theme-panel-toggle-bg: rgba(167, 139, 250, 0.1);
+  --theme-panel-toggle-hover: rgba(167, 139, 250, 0.18);
+  --theme-panel-toggle-text: #e7e3d8;
+  --theme-panel-resize: rgba(167, 139, 250, 0.2);
+  --theme-panel-resize-hover: #a78bfa;
 
-  --theme-thumbnail-bg: #36363E;
-  --theme-thumbnail-hover: rgba(217, 119, 6, 0.1);
-  --theme-thumbnail-active-bg: #44444C;
-  --theme-thumbnail-active-border: #D97706;
-  --theme-thumbnail-selected-bg: rgba(217, 119, 6, 0.12);
-  --theme-thumbnail-selected-border: #EA580C;
-  --theme-thumbnail-selected-label: #D97706;
-  --theme-thumbnail-label: rgba(250, 250, 249, 0.6);
-  --theme-thumbnail-active-label: #FAFAF9;
+  --theme-thumbnail-bg: #121419;
+  --theme-thumbnail-hover: rgba(167, 139, 250, 0.1);
+  --theme-thumbnail-active-bg: #1e2128;
+  --theme-thumbnail-active-border: #a78bfa;
+  --theme-thumbnail-selected-bg: rgba(167, 139, 250, 0.12);
+  --theme-thumbnail-selected-border: #c4b5fd;
+  --theme-thumbnail-selected-label: #a78bfa;
+  --theme-thumbnail-label: rgba(231, 227, 216, 0.6);
+  --theme-thumbnail-active-label: #e7e3d8;
 
-  --theme-status-bg: #36363E;
-  --theme-status-border: #27272A;
+  --theme-status-bg: #121419;
+  --theme-status-border: #050607;
   --theme-status-text: #A1A1AA;
-  --theme-status-text-label: rgba(161, 161, 170, 0.7);
-  --theme-status-text-value: #FAFAF9;
-  --theme-status-hover: rgba(250, 250, 249, 0.1);
-  --theme-status-separator: rgba(250, 250, 249, 0.15);
-  --theme-status-nav-text: #FAFAF9;
-  --theme-status-nav-hover: rgba(250, 250, 249, 0.1);
+  --theme-status-text-label: rgba(161, 161, 170, 0.8);
+  --theme-status-text-value: #e7e3d8;
+  --theme-status-hover: rgba(231, 227, 216, 0.1);
+  --theme-status-separator: rgba(231, 227, 216, 0.15);
+  --theme-status-nav-text: #e7e3d8;
+  --theme-status-nav-hover: rgba(231, 227, 216, 0.1);
 
-  --theme-placeholder-text: rgba(250, 250, 249, 0.5);
-  --theme-placeholder-heading: #FAFAF9;
+  --theme-placeholder-text: rgba(231, 227, 216, 0.56);
+  --theme-placeholder-heading: #e7e3d8;
 
-  --theme-bookmarks-empty: rgba(250, 250, 249, 0.5);
+  --theme-bookmarks-empty: rgba(231, 227, 216, 0.5);
 
-  --theme-notifbar-bg: rgba(217, 119, 6, 0.15);
-  --theme-notifbar-border: rgba(217, 119, 6, 0.3);
-  --theme-notifbar-text: #FAFAF9;
-  --theme-notifbar-icon: #D97706;
-  --theme-notifbar-btn-bg: #36363E;
-  --theme-notifbar-btn-border: rgba(217, 119, 6, 0.3);
-  --theme-notifbar-btn-text: #D97706;
-  --theme-notifbar-btn-hover-bg: rgba(217, 119, 6, 0.2);
-  --theme-notifbar-btn-hover-border: #D97706;
-  --theme-notifbar-close: rgba(250, 250, 249, 0.5);
+  --theme-notifbar-bg: rgba(167, 139, 250, 0.15);
+  --theme-notifbar-border: rgba(167, 139, 250, 0.3);
+  --theme-notifbar-text: #e7e3d8;
+  --theme-notifbar-icon: #a78bfa;
+  --theme-notifbar-btn-bg: #121419;
+  --theme-notifbar-btn-border: rgba(167, 139, 250, 0.3);
+  --theme-notifbar-btn-text: #a78bfa;
+  --theme-notifbar-btn-hover-bg: rgba(167, 139, 250, 0.2);
+  --theme-notifbar-btn-hover-border: #a78bfa;
+  --theme-notifbar-close: rgba(231, 227, 216, 0.5);
 
   --theme-pdfabar-bg: #3b1c1c;
   --theme-pdfabar-border: #5c2d2d;
   --theme-pdfabar-text: #f0a0a0;
   --theme-pdfabar-icon: #e06060;
-  --theme-pdfabar-btn-bg: #36363E;
+  --theme-pdfabar-btn-bg: #121419;
   --theme-pdfabar-btn-border: #5c2d2d;
   --theme-pdfabar-btn-text: #f0a0a0;
   --theme-pdfabar-btn-hover-bg: #5c2d2d;
   --theme-pdfabar-btn-hover-border: #e06060;
-  --theme-pdfabar-close: rgba(250, 250, 249, 0.5);
+  --theme-pdfabar-close: rgba(231, 227, 216, 0.5);
 }
+
+/* skiaform:default-theme-extra start (generated by skiaform/apply-brand.mjs; do not edit) */
+[data-theme="default"]:root {
+  --theme-accent-text: #08090b;
+  --theme-accent-soft: rgba(167, 139, 250, 0.18);
+  --theme-success-text: #9de3c2;
+  --theme-success-bg: rgba(157, 227, 194, 0.10);
+  --theme-success-border: rgba(157, 227, 194, 0.40);
+}
+[data-theme="default"]:root .session-save-btn,
+[data-theme="default"]:root .url-open-btn,
+[data-theme="default"]:root .places-add-btn,
+[data-theme="default"]:root .pref-combo-option:hover,
+[data-theme="default"]:root .pref-combo-option.selected,
+[data-theme="default"]:root .pref-combo-option.selected:hover,
+[data-theme="default"]:root .confirm-dialog-btn-yes,
+[data-theme="default"]:root .print-page-btn.active,
+[data-theme="default"]:root .print-subset-btn.active,
+[data-theme="default"]:root .watermark-suggest-item.active,
+[data-theme="default"]:root .feedback-category-btn.active,
+[data-theme="default"]:root .feedback-submit-btn,
+[data-theme="default"]:root .ks-row.selected,
+[data-theme="default"]:root .scale-btn-ok,
+[data-theme="default"]:root .stamp-templates-item.selected,
+[data-theme="default"]:root .document-tabs.drag-dock-target::after,
+[data-theme="default"]:root .find-toggle-btn.active,
+[data-theme="default"]:root .measurements-item.selected,
+[data-theme="default"]:root .prop-reply-add-btn,
+[data-theme="default"]:root .text-style-btn.active,
+[data-theme="default"]:root .ribbon-signin-btn,
+[data-theme="default"]:root .measure-apply-btn,
+[data-theme="default"]:root .q-listitem.sel,
+[data-theme="default"]:root .sp-settings-btn-add {
+  color: var(--theme-accent-text);
+}
+[data-theme="default"]:root .threed-activate {
+  background: var(--theme-accent);
+  color: var(--theme-accent-text);
+  border-color: #8b5cf6;
+}
+/* skiaform:default-theme-extra end */
 
 /* Light theme */
 [data-theme="light"] {

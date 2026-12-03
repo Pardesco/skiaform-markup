@@ -574,7 +574,7 @@ pub fn beslis(beleid: Beleid, bestaand: Option<&Bestaand>, nieuw_sha: &str, nieu
 /// De pluginmap van de app (maakt hem zo nodig aan).
 pub fn plugins_map() -> PathBuf {
     let basis = crate::datamap::lokale_datamap().unwrap_or_else(|| PathBuf::from("."));
-    let map = basis.join("OpenPDFStudio").join("plugins");
+    let map = basis.join("SkiaformMarkup").join("plugins");
     let _ = fs::create_dir_all(&map);
     map
 }

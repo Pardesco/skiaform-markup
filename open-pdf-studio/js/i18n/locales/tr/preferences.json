@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows Ayarları açıldı.\n\nSkiaform Markup'yu varsayılan olarak ayarlamak için:\n1. \"Dosya türüne göre varsayılan uygulamaları seçin\" bölümüne gidin\n2. .pdf dosyasını bulun\n3. Tıklayın ve Skiaform Markup'yu seçin",
     "windowsFailed": "Windows Ayarları açılamadı.\n\nLütfen Ayarlar > Uygulamalar > Varsayılan Uygulamalar bölümünü manuel olarak açın.",
     "macInstructions": "macOS'te Skiaform Markup'yu varsayılan PDF görüntüleyici olarak ayarlamak için:\n\n1. Finder'da herhangi bir PDF dosyasına sağ tıklayın\n2. \"Bilgi Al\" seçeneğini seçin\n3. \"Birlikte Aç\" altında Skiaform Markup'yu seçin\n4. \"Tümünü Değiştir...\" düğmesine tıklayın",
-    "linuxInstructions": "Linux'ta Skiaform Markup'yu varsayılan PDF görüntüleyici olarak ayarlamak için:\n\nTerminalde çalıştırın:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Linux'ta Skiaform Markup'yu varsayılan PDF görüntüleyici olarak ayarlamak için:\n\nTerminalde çalıştırın:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Finder > Bilgi Al seçeneğini kontrol edin",
     "notSet": "Ayarlanmadı",
     "chosenInSystemSettings": "Sistem ayarlarında seçildi",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Sanal Yazıcı",
-    "description": "\"Open PDF Printer\", herhangi bir programdan yapılan yazdırmayı PDF'ye dönüştüren ve bu uygulamanın yazıcı penceresinde toplayan bir Windows yazıcısıdır.",
+    "description": "\"Skiaform PDF Printer\", herhangi bir programdan yapılan yazdırmayı PDF'ye dönüştüren ve bu uygulamanın yazıcı penceresinde toplayan bir Windows yazıcısıdır.",
     "status": "Durum:",
     "installButton": "Sanal Yazıcıyı Yükle",
     "removeButton": "Sanal Yazıcıyı Kaldır",

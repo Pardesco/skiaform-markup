@@ -12,7 +12,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const nsis = path.join(here, '..', 'src-tauri', 'nsis');
 const read = (name) => readFileSync(path.join(nsis, name), 'utf8');
 
-test('installer installs the printer as "Open PDF Printer" through the generated scripts', () => {
+test('installer installs the printer as "Skiaform PDF Printer" through the generated scripts', () => {
   const hooks = read('hooks.nsh');
   // No printer is added or removed from inside the NSIS script any more.
   assert.doesNotMatch(hooks, /Add-Printer/);
@@ -26,7 +26,7 @@ test('installer installs the printer as "Open PDF Printer" through the generated
   const hints = strings.split('\n').filter((line) => line.includes('LangString opdsPrinterHint '));
   assert.ok(hints.length >= 2, 'the printer hint exists in English and Dutch');
   for (const hint of hints) {
-    assert.match(hint, /'Open PDF Printer'/);
+    assert.match(hint, /'Skiaform PDF Printer'/);
     for (const size of ['A1', 'A0', 'A3L', 'A2L', 'A1L']) {
       assert.match(hint, new RegExp(`\\b${size}\\b`), `${size} is not mentioned on the page`);
     }

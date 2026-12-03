@@ -234,7 +234,7 @@
     "windowsInstructions": "Setarile Windows au fost deschise.\n\nPentru a seta Skiaform Markup ca implicit:\n1. Derulati in jos la \"Alegeti aplicatiile implicite dupa tipul de fisier\"\n2. Gasiti .pdf\n3. Faceti clic si selectati Skiaform Markup",
     "windowsFailed": "Nu s-au putut deschide Setarile Windows.\n\nDeschideti manual Setari > Aplicatii > Aplicatii implicite.",
     "macInstructions": "Pentru a seta Skiaform Markup ca vizualizator PDF implicit pe macOS:\n\n1. Faceti clic dreapta pe orice fisier PDF in Finder\n2. Selectati \"Informatii\"\n3. La \"Deschide cu\", selectati Skiaform Markup\n4. Faceti clic pe \"Schimba tot...\"",
-    "linuxInstructions": "Pentru a seta Skiaform Markup ca vizualizator PDF implicit pe Linux:\n\nRulati in terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Pentru a seta Skiaform Markup ca vizualizator PDF implicit pe Linux:\n\nRulati in terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Verificati Finder > Informatii",
     "notSet": "Nesetat",
     "chosenInSystemSettings": "Ales în setările sistemului",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Imprimanta virtuala",
-    "description": "„Open PDF Printer” este o imprimantă Windows care transformă o tipărire din orice program într-un PDF și o adună în fereastra de imprimantă a acestei aplicații.",
+    "description": "„Skiaform PDF Printer” este o imprimantă Windows care transformă o tipărire din orice program într-un PDF și o adună în fereastra de imprimantă a acestei aplicații.",
     "status": "Stare:",
     "installButton": "Instalare imprimanta virtuala",
     "removeButton": "Eliminare imprimanta virtuala",

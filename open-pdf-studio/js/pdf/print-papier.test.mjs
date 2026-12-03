@@ -599,8 +599,8 @@ test('alle locales noemen de virtuele printer bij zijn naam', async () => {
   const map = join(dirname(fileURLToPath(import.meta.url)), '../i18n/locales');
   for (const taal of readdirSync(map)) {
     const tekst = JSON.parse(readFileSync(join(map, taal, 'preferences.json'), 'utf8')).virtualPrinter.description;
-    assert.ok(tekst.includes('Open PDF Printer'), `${taal}: naam van de printer ontbreekt`);
-    assert.ok(!tekst.includes('Open PDF Studio'), `${taal}: oude printernaam staat er nog`);
+    assert.ok(tekst.includes('Skiaform PDF Printer'), `${taal}: naam van de printer ontbreekt`);
+    assert.ok(!tekst.includes('Skiaform Markup'), `${taal}: oude printernaam staat er nog`);
   }
 });
 

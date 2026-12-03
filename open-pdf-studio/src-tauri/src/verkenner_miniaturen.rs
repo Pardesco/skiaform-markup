@@ -139,7 +139,7 @@ mod tests {
     #[cfg(target_os = "windows")]
     #[test]
     fn dll_pad_zonder_verbatim_voorvoegsel() {
-        let p = dll_pad(std::path::Path::new(r"\\?\C:\Program Files\Open PDF Studio"));
-        assert_eq!(p, r"C:\Program Files\Open PDF Studio\open-pdf-thumbnails.dll");
+        let p = dll_pad(std::path::Path::new(r"\\?\C:\Program Files\Skiaform Markup"));
+        assert_eq!(p, r"C:\Program Files\Skiaform Markup\open-pdf-thumbnails.dll");
     }
 }

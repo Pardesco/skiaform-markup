@@ -51,7 +51,7 @@ test('de beslisregel is gelijk aan die van de oude reg.exe-versie', () => {
   const bron = lees('src/standaard_app.rs');
   // ProgId met de appnaam, of een open-opdracht die de app of het eigen pad noemt.
   assert.match(bron, /fn is_onze_pdf_app\(/);
-  assert.match(bron, /openpdfstudio/);
+  assert.match(bron, /skiaformmarkup/);
 });
 
 test('windows-sys heeft de registerfeature', () => {

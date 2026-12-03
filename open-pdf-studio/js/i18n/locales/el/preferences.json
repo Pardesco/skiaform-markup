@@ -234,7 +234,7 @@
     "windowsInstructions": "Οι ρυθμίσεις των Windows άνοιξαν.\n\nΓια να ορίσετε το Skiaform Markup ως προεπιλογή:\n1. Κάντε κύλιση προς τα κάτω στο \"Επιλογή προεπιλεγμένων εφαρμογών ανά τύπο αρχείου\"\n2. Βρείτε το .pdf\n3. Κάντε κλικ και επιλέξτε Skiaform Markup",
     "windowsFailed": "Δεν ήταν δυνατό το άνοιγμα των ρυθμίσεων των Windows.\n\nΠαρακαλώ ανοίξτε χειροκίνητα τις Ρυθμίσεις > Εφαρμογές > Προεπιλεγμένες εφαρμογές.",
     "macInstructions": "Για να ορίσετε το Skiaform Markup ως προεπιλεγμένο πρόγραμμα προβολής PDF στο macOS:\n\n1. Κάντε δεξί κλικ σε οποιοδήποτε αρχείο PDF στο Finder\n2. Επιλέξτε \"Πληροφορίες\"\n3. Στο \"Άνοιγμα με\", επιλέξτε Skiaform Markup\n4. Κάντε κλικ στο \"Αλλαγή όλων...\"",
-    "linuxInstructions": "Για να ορίσετε το Skiaform Markup ως προεπιλεγμένο πρόγραμμα προβολής PDF στο Linux:\n\nΕκτελέστε στο τερματικό:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Για να ορίσετε το Skiaform Markup ως προεπιλεγμένο πρόγραμμα προβολής PDF στο Linux:\n\nΕκτελέστε στο τερματικό:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Ελέγξτε στο Finder > Πληροφορίες",
     "notSet": "Δεν έχει οριστεί",
     "chosenInSystemSettings": "Επιλέχθηκε στις ρυθμίσεις συστήματος",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Εικονικός εκτυπωτής",
-    "description": "Ο «Open PDF Printer» είναι ένας εκτυπωτής των Windows που μετατρέπει μια εκτύπωση από οποιοδήποτε πρόγραμμα σε PDF και τη συγκεντρώνει στο παράθυρο εκτυπωτή αυτής της εφαρμογής.",
+    "description": "Ο «Skiaform PDF Printer» είναι ένας εκτυπωτής των Windows που μετατρέπει μια εκτύπωση από οποιοδήποτε πρόγραμμα σε PDF και τη συγκεντρώνει στο παράθυρο εκτυπωτή αυτής της εφαρμογής.",
     "status": "Κατάσταση:",
     "installButton": "Εγκατάσταση εικονικού εκτυπωτή",
     "removeButton": "Αφαίρεση εικονικού εκτυπωτή",

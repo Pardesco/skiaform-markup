@@ -39,8 +39,8 @@ const lijst = [...macro('OPDS_SHELL_VERBS').matchAll(
 )].map(([, ext, key, label, flag]) => ({ ext, key, label, flag }));
 
 test('de lijst dekt alle bestandstypen van het voorstel', () => {
-  const combineren = lijst.filter((v) => v.key === 'OpenPDFStudio.Combine').map((v) => v.ext).sort();
-  const omzetten = lijst.filter((v) => v.key === 'OpenPDFStudio.ConvertToPdf').map((v) => v.ext).sort();
+  const combineren = lijst.filter((v) => v.key === 'SkiaformMarkup.Combine').map((v) => v.ext).sort();
+  const omzetten = lijst.filter((v) => v.key === 'SkiaformMarkup.ConvertToPdf').map((v) => v.ext).sort();
   assert.deepEqual(omzetten, ['.bmp', '.dwg', '.dxf', '.gif', '.jfif', '.jpe', '.jpeg', '.jpg', '.png', '.webp']);
   assert.deepEqual(combineren, ['.bmp', '.gif', '.jfif', '.jpe', '.jpeg', '.jpg', '.pdf', '.png', '.webp']);
   // De app herkent precies dezelfde typen.
@@ -54,11 +54,11 @@ test('de lijst dekt alle bestandstypen van het voorstel', () => {
 test('elke vlag in de installer kent de app (verkenner_acties.rs)', () => {
   for (const { flag, key } of lijst) {
     assert.ok(rust.includes(`"${flag}"`), flag);
-    if (key === 'OpenPDFStudio.CombineHere') {
+    if (key === 'SkiaformMarkup.CombineHere') {
       assert.equal(flag, '--combine-here');
       continue;
     }
-    const groep = key === 'OpenPDFStudio.Combine' ? 'COMBINEER_VLAGGEN' : 'OMZET_VLAGGEN';
+    const groep = key === 'SkiaformMarkup.Combine' ? 'COMBINEER_VLAGGEN' : 'OMZET_VLAGGEN';
     assert.match(rust, new RegExp(`${groep}[^\\n]*"${flag}"`), `${flag} in ${groep}`);
   }
 });

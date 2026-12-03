@@ -234,7 +234,7 @@
     "windowsInstructions": "تنظیمات Windows باز شد.\n\nبرای تنظیم Skiaform Markup به عنوان پیش‌فرض:\n1. به پایین بروید تا \"انتخاب برنامه‌های پیش‌فرض بر اساس نوع فایل\"\n2. .pdf را پیدا کنید\n3. کلیک کرده و Skiaform Markup را انتخاب کنید",
     "windowsFailed": "باز کردن تنظیمات Windows امکان‌پذیر نشد.\n\nلطفاً به صورت دستی تنظیمات > برنامه‌ها > برنامه‌های پیش‌فرض را باز کنید.",
     "macInstructions": "برای تنظیم Skiaform Markup به عنوان نمایشگر PDF پیش‌فرض در macOS:\n\n1. روی هر فایل PDF در Finder راست‌کلیک کنید\n2. \"دریافت اطلاعات\" را انتخاب کنید\n3. در بخش \"باز کردن با\"، Skiaform Markup را انتخاب کنید\n4. روی \"تغییر همه...\" کلیک کنید",
-    "linuxInstructions": "برای تنظیم Skiaform Markup به عنوان نمایشگر PDF پیش‌فرض در Linux:\n\nدر ترمینال اجرا کنید:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "برای تنظیم Skiaform Markup به عنوان نمایشگر PDF پیش‌فرض در Linux:\n\nدر ترمینال اجرا کنید:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "بررسی Finder > دریافت اطلاعات",
     "notSet": "تنظیم نشده",
     "chosenInSystemSettings": "در تنظیمات سیستم انتخاب شده است",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "چاپگر مجازی",
-    "description": "«Open PDF Printer» یک چاپگر Windows است که چاپ از هر برنامه‌ای را به PDF تبدیل می‌کند و در پنجره چاپگر این برنامه جمع می‌کند.",
+    "description": "«Skiaform PDF Printer» یک چاپگر Windows است که چاپ از هر برنامه‌ای را به PDF تبدیل می‌کند و در پنجره چاپگر این برنامه جمع می‌کند.",
     "status": "وضعیت:",
     "installButton": "نصب چاپگر مجازی",
     "removeButton": "حذف چاپگر مجازی",

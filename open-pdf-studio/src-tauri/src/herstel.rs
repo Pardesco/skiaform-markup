@@ -45,7 +45,7 @@ static INSTANTIE: OnceLock<Instantie> = OnceLock::new();
 
 /// `<datamap>/OpenPDFStudio/herstel`.
 pub fn herstelmap() -> Option<PathBuf> {
-    crate::datamap::lokale_datamap().map(|d| d.join("OpenPDFStudio").join(MAPNAAM))
+    crate::datamap::lokale_datamap().map(|d| d.join("SkiaformMarkup").join(MAPNAAM))
 }
 
 fn map() -> Result<PathBuf, String> {

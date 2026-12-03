@@ -40,13 +40,13 @@ const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 test('sRGB zonder omzetting: PDF/X-3 byte voor byte gelijk aan de export van vóór #422', async () => {
   const out = await buildPdfxBytes(await fixture(), { conformance: 'X-3', title: 'Vaste invoer' });
   assert.equal(out.length, 2710);
-  assert.equal(sha(out), 'd6c3004f0fdd21a4e359e3139afdd36b3764eec4250d1cbcfa7b4801b74513a4');
+  assert.equal(sha(out), 'a161dd864e6d4029b803c5f335804162b350d3c44a5c99fc3d39af8625061613');
 });
 
 test('sRGB zonder omzetting: PDF/X-4 byte voor byte gelijk aan de export van vóór #422', async () => {
   const out = await buildPdfxBytes(await fixture(), { conformance: 'X-4', title: 'Vaste invoer' });
   assert.equal(out.length, 2705);
-  assert.equal(sha(out), 'd27d4b0b19a27c4fabdb006213dc7184a199409befaa031e581fe7a1caa5de3f');
+  assert.equal(sha(out), '7a2056460db75dca20a022000d6c1d172e06e2b4de11cf2b4c1ef13be8f79117');
 });
 
 test('met een CMYK-profiel: output-intent met N 4, de profielnaam en het profiel zelf', async () => {

@@ -39,9 +39,9 @@
 #![cfg_attr(not(target_os = "windows"), allow(dead_code))]
 
 /// Naam van de virtuele printer.
-pub const PRINTERNAAM: &str = "Open PDF Printer";
+pub const PRINTERNAAM: &str = "Skiaform PDF Printer";
 /// Naam die oudere versies gebruikten; wordt bij installatie opgeruimd.
-pub const OUDE_PRINTERNAAM: &str = "Open PDF Studio";
+pub const OUDE_PRINTERNAAM: &str = "Skiaform Markup";
 /// De ingebouwde pdf-driver van Windows. Alleen printers met deze driver zijn
 /// van ons: een eigen printer van de gebruiker met toevallig dezelfde naam
 /// blijft altijd staan.
@@ -50,7 +50,7 @@ pub const DRIVERNAAM: &str = "Microsoft Print to PDF";
 pub const POORT_DIALOOG: &str = "PORTPROMPT:";
 /// Registersleutel (HKLM, 64-bits weergave) waarin staat welke formulieren
 /// wíj hebben toegevoegd. Alleen die halen we later weer weg.
-pub const REGISTERSLEUTEL: &str = "SOFTWARE\\OpenPDFPrinter\\Forms";
+pub const REGISTERSLEUTEL: &str = "SOFTWARE\\SkiaformPrinter\\Forms";
 
 /// Een papierformaat dat de app kent maar waarvoor Windows geen vaste
 /// `DMPAPER_*`-code heeft.
@@ -447,7 +447,7 @@ function Remove-OpdsForms([string]$Printer) {
     $failed = 0
     $key = Open-OpdsMarker 'write'
     if ($null -eq $key) {
-        Write-Host "No paper sizes were added by Open PDF Studio."
+        Write-Host "No paper sizes were added by Skiaform Markup."
         return 0
     }
     foreach ($form in $OpdsForms) {
@@ -542,7 +542,7 @@ function Install-OpdsPrinter([string]$PortName, [bool]$ReplaceExisting, [bool]$O
     # Silent updates: only act when one of our printers is already there, so
     # an update never installs a printer the user did not want.
     if ($OnlyUpgrade -and -not ((Test-OpdsOurs $current) -or (Test-OpdsOurs $legacy))) {
-        Write-Host "No virtual printer of Open PDF Studio is installed; nothing to update."
+        Write-Host "No virtual printer of Skiaform Markup is installed; nothing to update."
         return
     }
 
@@ -573,7 +573,7 @@ function Install-OpdsPrinter([string]$PortName, [bool]$ReplaceExisting, [bool]$O
         if (-not (Test-OpdsOurs $legacy)) {
             Write-Host "'$OpdsLegacyName' uses another driver ('$($legacy.DriverName)'); left unchanged."
         } elseif (-not (Test-OpdsOurs (Get-Printer -Name $OpdsPrinterName -ErrorAction SilentlyContinue))) {
-            Write-Host "'$OpdsLegacyName' kept: '$OpdsPrinterName' is not a printer of Open PDF Studio."
+            Write-Host "'$OpdsLegacyName' kept: '$OpdsPrinterName' is not a printer of Skiaform Markup."
         } else {
             try {
                 Remove-Printer -Name $OpdsLegacyName
@@ -590,7 +590,7 @@ function Install-OpdsPrinter([string]$PortName, [bool]$ReplaceExisting, [bool]$O
         Test-OpdsOurs (Get-Printer -Name $_ -ErrorAction SilentlyContinue)
     } | Select-Object -First 1
     if (-not $target) {
-        Write-Host "No printer of Open PDF Studio to add the paper sizes to."
+        Write-Host "No printer of Skiaform Markup to add the paper sizes to."
         return
     }
     try {
@@ -631,7 +631,7 @@ function Uninstall-OpdsPrinter {
 
     # Ports that only our printers used; a port that is still in use stays.
     Get-PrinterPort | Where-Object {
-        $_.Name -like '*OpenPDFStudio*print-capture*' -or $_.Name -like '*OpenPDFPrinter*print-capture*' -or $_.Name -like '*\OpenPDFPrinter\spool\latest.pdf'
+        $_.Name -like '*SkiaformMarkup*print-capture*' -or $_.Name -like '*SkiaformPrinter*print-capture*' -or $_.Name -like '*\SkiaformPrinter\spool\latest.pdf'
     } | ForEach-Object {
         try { Remove-PrinterPort -Name $_.Name -ErrorAction Stop } catch {}
     }
@@ -700,7 +700,7 @@ function Show-OpdsStatus([string]$Printer) {
         $fits = Test-OpdsFits $max $form
         Write-Host (Get-OpdsSizeText $form)
         Write-Host "    print server                    : $server"
-        Write-Host "    added by Open PDF Studio        : $ours"
+        Write-Host "    added by Skiaform Markup        : $ours"
         Write-Host "    '$($form.Name)' in DC_PAPERNAMES of the printer: $byName"
         Write-Host "    this size in the printer's list : $bySize"
         Write-Host "    fits the largest custom paper   : $fits"
@@ -862,8 +862,8 @@ mod tests {
     #[test]
     fn installatiescript_van_het_installatieprogramma_laat_een_bestaande_printer_staan() {
         let s = script_installeren(&Installatie { poort: POORT_DIALOOG.into(), bestaande_vervangen: false });
-        assert!(s.contains("$OpdsPrinterName = 'Open PDF Printer'"));
-        assert!(s.contains("$OpdsLegacyName = 'Open PDF Studio'"));
+        assert!(s.contains("$OpdsPrinterName = 'Skiaform PDF Printer'"));
+        assert!(s.contains("$OpdsLegacyName = 'Skiaform Markup'"));
         assert!(s.contains("$OpdsDriverName = 'Microsoft Print to PDF'"));
         assert!(s.contains("$portName = 'PORTPROMPT:'"));
         assert!(s.contains("$replaceExisting = $false"));
@@ -893,9 +893,9 @@ mod tests {
 
     #[test]
     fn app_installatie_op_de_opvangpoort_met_aanhalingsteken_in_het_pad() {
-        let pad = r"C:\Users\O'Neil\AppData\Local\OpenPDFPrinter\spool\latest.pdf";
+        let pad = r"C:\Users\O'Neil\AppData\Local\SkiaformPrinter\spool\latest.pdf";
         let s = script_installeren(&Installatie { poort: pad.into(), bestaande_vervangen: true });
-        assert!(s.contains(r"$portName = 'C:\Users\O''Neil\AppData\Local\OpenPDFPrinter\spool\latest.pdf'"));
+        assert!(s.contains(r"$portName = 'C:\Users\O''Neil\AppData\Local\SkiaformPrinter\spool\latest.pdf'"));
         assert!(s.contains("$replaceExisting = $true"));
         // Ook dan blijft een printer met een andere driver staan.
         assert!(s.contains("with another driver"));
@@ -921,7 +921,7 @@ mod tests {
         // Geen SetForm: een bestaand formulier wordt nooit aangepast.
         assert!(!CSHARP.contains("SetForm"));
         // Weghalen loopt via de registersleutel en controleert soort en maat.
-        assert!(s.contains("$OpdsMarkerKey = 'SOFTWARE\\OpenPDFPrinter\\Forms'"));
+        assert!(s.contains("$OpdsMarkerKey = 'SOFTWARE\\SkiaformPrinter\\Forms'"));
         assert!(s.contains("if ($null -eq $mark) { continue }"));
         assert!(s.contains("($found[0] -ne 0)"));
         // Toevoegen: bestaat de naam al, dan overslaan (ook met een andere

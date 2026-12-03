@@ -234,7 +234,7 @@
     "windowsInstructions": "উইন্ডোজ সেটিংস খোলা হয়েছে।\n\nSkiaform Markup ডিফল্ট হিসেবে সেট করতে:\n1. \"ফাইলের ধরন অনুযায়ী ডিফল্ট অ্যাপ নির্বাচন করুন\" এ স্ক্রল করুন\n2. .pdf খুঁজুন\n3. ক্লিক করুন এবং Skiaform Markup নির্বাচন করুন",
     "windowsFailed": "উইন্ডোজ সেটিংস খোলা যায়নি।\n\nঅনুগ্রহ করে ম্যানুয়ালি সেটিংস > অ্যাপস > ডিফল্ট অ্যাপস খুলুন।",
     "macInstructions": "macOS-এ Skiaform Markup কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করতে:\n\n1. ফাইন্ডারে যেকোনো PDF ফাইলে ডান-ক্লিক করুন\n2. \"তথ্য পান\" নির্বাচন করুন\n3. \"এর সাথে খুলুন\" এ Skiaform Markup নির্বাচন করুন\n4. \"সমস্ত পরিবর্তন করুন...\" ক্লিক করুন",
-    "linuxInstructions": "লিনাক্সে Skiaform Markup কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করতে:\n\nটার্মিনালে চালান:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "লিনাক্সে Skiaform Markup কে ডিফল্ট PDF ভিউয়ার হিসেবে সেট করতে:\n\nটার্মিনালে চালান:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "ফাইন্ডার > তথ্য পান দেখুন",
     "notSet": "সেট করা নেই",
     "chosenInSystemSettings": "সিস্টেম সেটিংসে নির্বাচিত",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "ভার্চুয়াল প্রিন্টার",
-    "description": "\"Open PDF Printer\" একটি উইন্ডোজ প্রিন্টার, যা যেকোনো প্রোগ্রাম থেকে করা মুদ্রণকে PDF-এ রূপান্তর করে এবং এই অ্যাপের প্রিন্টার উইন্ডোতে জমা করে।",
+    "description": "\"Skiaform PDF Printer\" একটি উইন্ডোজ প্রিন্টার, যা যেকোনো প্রোগ্রাম থেকে করা মুদ্রণকে PDF-এ রূপান্তর করে এবং এই অ্যাপের প্রিন্টার উইন্ডোতে জমা করে।",
     "status": "স্থিতি:",
     "installButton": "ভার্চুয়াল প্রিন্টার ইনস্টল করুন",
     "removeButton": "ভার্চুয়াল প্রিন্টার সরান",

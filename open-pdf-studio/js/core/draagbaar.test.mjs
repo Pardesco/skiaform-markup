@@ -62,18 +62,18 @@ test('leesDraagbaar: een fout (oudere backend, browser) telt als niet draagbaar'
 });
 
 test('zipnaam en releasepagina', () => {
-  assert.equal(zipNaam('v2026.45.1'), 'Open.PDF.Studio_2026.45.1_x64_portable.zip');
-  assert.match(RELEASES_URL, /^https:\/\/github\.com\/OpenAEC-Foundation\/open-pdf-studio\/releases\/latest$/);
+  assert.equal(zipNaam('v2026.45.1'), 'Skiaform.Markup_2026.45.1_x64_portable.zip');
+  assert.match(RELEASES_URL, /^https:\/\/github\.com\/Pardesco\/skiaform-markup\/releases\/latest$/);
 });
 
 test('vorige versie: draagbaar kiest de zip, nooit een installer', () => {
   const assets = pickAssets({
     html_url: 'pagina',
     assets: [
-      { name: 'Open.PDF.Studio_2026.44.4_x64-setup.exe', browser_download_url: 'sys' },
-      { name: 'Open.PDF.Studio_2026.44.4_x64_user-setup.exe', browser_download_url: 'usr' },
-      { name: 'Open.PDF.Studio_2026.44.4_x64_portable.zip', browser_download_url: 'zip' },
-      { name: 'Open.PDF.Studio_2026.44.4_x64_portable.zip.sha256', browser_download_url: 'hash' },
+      { name: 'Skiaform.Markup_2026.44.4_x64-setup.exe', browser_download_url: 'sys' },
+      { name: 'Skiaform.Markup_2026.44.4_x64_user-setup.exe', browser_download_url: 'usr' },
+      { name: 'Skiaform.Markup_2026.44.4_x64_portable.zip', browser_download_url: 'zip' },
+      { name: 'Skiaform.Markup_2026.44.4_x64_portable.zip.sha256', browser_download_url: 'hash' },
     ],
   });
   assert.equal(assets.winPortable, 'zip');

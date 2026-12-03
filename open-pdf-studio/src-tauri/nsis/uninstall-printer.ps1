@@ -2,10 +2,10 @@
 # The paper size table and all logic live there; a unit test keeps this file equal to its output.
 $ErrorActionPreference = 'Stop'
 
-$OpdsPrinterName = 'Open PDF Printer'
-$OpdsLegacyName = 'Open PDF Studio'
+$OpdsPrinterName = 'Skiaform PDF Printer'
+$OpdsLegacyName = 'Skiaform Markup'
 $OpdsDriverName = 'Microsoft Print to PDF'
-$OpdsMarkerKey = 'SOFTWARE\OpenPDFPrinter\Forms'
+$OpdsMarkerKey = 'SOFTWARE\SkiaformPrinter\Forms'
 
 # Paper sizes in thousandths of a millimetre (portrait: width x height).
 $OpdsForms = @(
@@ -324,7 +324,7 @@ function Remove-OpdsForms([string]$Printer) {
     $failed = 0
     $key = Open-OpdsMarker 'write'
     if ($null -eq $key) {
-        Write-Host "No paper sizes were added by Open PDF Studio."
+        Write-Host "No paper sizes were added by Skiaform Markup."
         return 0
     }
     foreach ($form in $OpdsForms) {
@@ -398,7 +398,7 @@ function Uninstall-OpdsPrinter {
 
     # Ports that only our printers used; a port that is still in use stays.
     Get-PrinterPort | Where-Object {
-        $_.Name -like '*OpenPDFStudio*print-capture*' -or $_.Name -like '*OpenPDFPrinter*print-capture*' -or $_.Name -like '*\OpenPDFPrinter\spool\latest.pdf'
+        $_.Name -like '*SkiaformMarkup*print-capture*' -or $_.Name -like '*SkiaformPrinter*print-capture*' -or $_.Name -like '*\SkiaformPrinter\spool\latest.pdf'
     } | ForEach-Object {
         try { Remove-PrinterPort -Name $_.Name -ErrorAction Stop } catch {}
     }

@@ -340,7 +340,7 @@
     "windowsInstructions": "Windows Settings opened.\n\nTo set Skiaform Markup as default:\n1. Scroll down to \"Choose default apps by file type\"\n2. Find .pdf\n3. Click and select Skiaform Markup",
     "windowsFailed": "Could not open Windows Settings.\n\nPlease manually open Settings > Apps > Default Apps.",
     "macInstructions": "To set Skiaform Markup as default PDF viewer on macOS:\n\n1. Right-click any PDF file in Finder\n2. Select \"Get Info\"\n3. Under \"Open with\", select Skiaform Markup\n4. Click \"Change All...\"",
-    "linuxInstructions": "To set Skiaform Markup as default PDF viewer on Linux:\n\nRun in terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "To set Skiaform Markup as default PDF viewer on Linux:\n\nRun in terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Check Finder > Get Info",
     "notSet": "Not set",
     "chosenInSystemSettings": "Chosen in the system settings",
@@ -362,7 +362,7 @@
   },
   "virtualPrinter": {
     "title": "Virtual Printer",
-    "description": "\"Open PDF Printer\" is a Windows printer that turns a print from any program into a PDF and collects it in the printer window of this app.",
+    "description": "\"Skiaform PDF Printer\" is a Windows printer that turns a print from any program into a PDF and collects it in the printer window of this app.",
     "status": "Status:",
     "installButton": "Install Virtual Printer",
     "removeButton": "Remove Virtual Printer",

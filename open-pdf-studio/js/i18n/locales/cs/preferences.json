@@ -234,7 +234,7 @@
     "windowsInstructions": "Nastavení systému Windows otevřeno.\n\nPro nastavení Skiaform Markup jako výchozí:\n1. Přejděte dolů na \"Zvolit výchozí aplikace podle typu souboru\"\n2. Najděte .pdf\n3. Klikněte a vyberte Skiaform Markup",
     "windowsFailed": "Nepodařilo se otevřít Nastavení systému Windows.\n\nOtevřete prosím ručně Nastavení > Aplikace > Výchozí aplikace.",
     "macInstructions": "Pro nastavení Skiaform Markup jako výchozího prohlížeče PDF v macOS:\n\n1. Klikněte pravým tlačítkem na libovolný soubor PDF ve Finderu\n2. Vyberte \"Získat informace\"\n3. V části \"Otevřít v\" vyberte Skiaform Markup\n4. Klikněte na \"Změnit vše...\"",
-    "linuxInstructions": "Pro nastavení Skiaform Markup jako výchozího prohlížeče PDF v Linuxu:\n\nSpusťte v terminálu:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Pro nastavení Skiaform Markup jako výchozího prohlížeče PDF v Linuxu:\n\nSpusťte v terminálu:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Zkontrolujte Finder > Získat informace",
     "notSet": "Nenastaveno",
     "chosenInSystemSettings": "Zvoleno v nastavení systému",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Virtuální tiskárna",
-    "description": "„Open PDF Printer“ je tiskárna ve Windows, která převede výtisk z libovolného programu na PDF a shromáždí jej v okně tiskárny této aplikace.",
+    "description": "„Skiaform PDF Printer“ je tiskárna ve Windows, která převede výtisk z libovolného programu na PDF a shromáždí jej v okně tiskárny této aplikace.",
     "status": "Stav:",
     "installButton": "Nainstalovat virtuální tiskárnu",
     "removeButton": "Odebrat virtuální tiskárnu",

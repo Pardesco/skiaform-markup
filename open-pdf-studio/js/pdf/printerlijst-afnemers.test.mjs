@@ -66,7 +66,7 @@ test('printerlijst van de app: neemt de lijst over en kiest de standaardprinter'
   const vragen = metTauri(() => voorbeeldJson());
   const lijst = await loadPrinters(true);
   assert.deepEqual(vragen, ['get_printers']);
-  assert.deepEqual(lijst.map((p) => p.Name), ['Kantoor "A3"', 'Open PDF Printer', '\\\\server\\Plotter', 'Opvang']);
+  assert.deepEqual(lijst.map((p) => p.Name), ['Kantoor "A3"', 'Skiaform PDF Printer', '\\\\server\\Plotter', 'Opvang']);
   assert.equal(printerList().length, 4);
   assert.equal(defaultPrinterName(), 'Kantoor "A3"');
   assert.equal(printerErrorMessage(), '');
@@ -93,7 +93,7 @@ test('printdialoog: begint bij de standaardprinter en herkent de bestandsprinter
     Object.fromEntries(lijst.map((p) => [p.Name, isBestandsPrinter(p)])),
     {
       'Kantoor "A3"': false,
-      'Open PDF Printer': true, // PORTPROMPT: en een PDF-stuurprogramma
+      'Skiaform PDF Printer': true, // PORTPROMPT: en een PDF-stuurprogramma
       '\\\\server\\Plotter': false,
       Opvang: true, // de poort is het spoolbestand
     },
@@ -108,7 +108,7 @@ test('app_list_printers: naam, stuurprogramma, poort, standaard en status komen 
   assert.equal(uitkomst.default_printer, 'Kantoor "A3"');
   assert.deepEqual(uitkomst.printers.map((p) => [p.name, p.default, p.status, p.writes_to_file]), [
     ['Kantoor "A3"', true, 3, false],
-    ['Open PDF Printer', false, 3, true],
+    ['Skiaform PDF Printer', false, 3, true],
     ['\\\\server\\Plotter', false, 1, false],
     ['Opvang', false, 4, true],
   ]);

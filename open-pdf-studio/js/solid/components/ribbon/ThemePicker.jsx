@@ -6,7 +6,7 @@ import { useTranslation } from '../../../i18n/useTranslation.js';
 import { volgPopup } from './ribbon-popup.js';
 
 const THEME_OPTIONS = [
-  { value: 'default', labelKey: 'theme.default', swatches: ['#36363E', '#44444C', '#D97706', '#FAFAF9'] },
+  { value: 'default', labelKey: 'theme.default', swatches: ['#121419', '#1e2128', '#a78bfa', '#e7e3d8'] },
   { value: 'light', labelKey: 'theme.light', swatches: ['#f5f5f5', '#ffffff', '#a82d6e', '#1f2937'] },
   { value: 'dark', labelKey: 'theme.dark', swatches: ['#1a1a2e', '#16213e', '#a82d6e', '#eaeaea'] },
   { value: 'blue', labelKey: 'theme.blue', swatches: ['#0d1b2a', '#1b263b', '#00b4d8', '#e0e1dd'] },

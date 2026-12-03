@@ -81,8 +81,8 @@ function leesZip(buf) {
 }
 
 test('zipnaam: zoals de installers, zonder v, gelijk aan die van de frontend', () => {
-  assert.equal(zipNaam('v2026.44.4'), 'Open.PDF.Studio_2026.44.4_x64_portable.zip');
-  assert.equal(zipNaam('2026.44.4'), 'Open.PDF.Studio_2026.44.4_x64_portable.zip');
+  assert.equal(zipNaam('v2026.44.4'), 'Skiaform.Markup_2026.44.4_x64_portable.zip');
+  assert.equal(zipNaam('2026.44.4'), 'Skiaform.Markup_2026.44.4_x64_portable.zip');
   assert.equal(zipNaamFrontend('v2026.44.4'), zipNaam('v2026.44.4'));
   assert.throws(() => zipNaam('nightly'), /Invalid version/);
 });
@@ -102,8 +102,8 @@ test('bundelconfig: Windows-resources over de gewone heen, sidecar uit externalB
 test('het programma heet zoals het cargo-pakket (de exe in de doelmap)', () => {
   const cargo = lees(echteSrcTauri, 'Cargo.toml');
   assert.match(cargo, /^name = "open-pdf-studio"$/m);
-  assert.equal(PROGRAMMA, 'open-pdf-studio.exe');
-  assert.equal(leesBundelConfig(echteSrcTauri).mainBinaryName, null);
+  assert.equal(PROGRAMMA, 'skiaform-markup.exe');
+  assert.equal(leesBundelConfig(echteSrcTauri).mainBinaryName, 'skiaform-markup');
 });
 
 test('indeling: exe, sidecar en elke resource op de plek die de app verwacht', () => {
@@ -112,7 +112,7 @@ test('indeling: exe, sidecar en elke resource op de plek die de app verwacht', (
     const items = draagbareIndeling({ targetDir: o.doel, versie: 'v2026.44.4', srcTauri: o.src });
     const doelen = items.map((i) => i.doel);
     for (const verplicht of [
-      'open-pdf-studio.exe',
+      'skiaform-markup.exe',
       'pdfium-worker.exe',
       'pdfium.dll',
       'WebView2Loader.dll',
@@ -169,7 +169,7 @@ test('indeling: een ontbrekend bestand stopt het script en wordt genoemd', () =>
     fs.rmSync(path.join(o.doel, PROGRAMMA));
     assert.throws(
       () => draagbareIndeling({ targetDir: o.doel, versie: '2026.44.4', srcTauri: o.src }),
-      /open-pdf-studio\.exe/,
+      /skiaform-markup\.exe/,
     );
   } finally {
     o.ruimOp();
@@ -195,17 +195,17 @@ test('zip: alles onder één map, inhoud en crc kloppen, en hij is reproduceerba
   try {
     const uit = path.join(o.basis, 'uit');
     const { zip, sha256, items } = maakDraagbareZip({ targetDir: o.doel, versie: 'v2026.44.4', uitMap: uit, srcTauri: o.src });
-    assert.equal(path.basename(zip), 'Open.PDF.Studio_2026.44.4_x64_portable.zip');
+    assert.equal(path.basename(zip), 'Skiaform.Markup_2026.44.4_x64_portable.zip');
     const inhoud = leesZip(fs.readFileSync(zip));
     assert.equal(inhoud.size, items.length);
     for (const naam of inhoud.keys()) assert.ok(naam.startsWith(`${TOPMAP}/`), naam);
-    assert.equal(inhoud.get(`${TOPMAP}/open-pdf-studio.exe`).toString(), 'MZ programma');
+    assert.equal(inhoud.get(`${TOPMAP}/skiaform-markup.exe`).toString(), 'MZ programma');
     assert.equal(inhoud.get(`${TOPMAP}/tessdata/sub/twee.bin`).toString(), 'twee.bin');
     assert.equal(inhoud.get(`${TOPMAP}/${MARKERING}`).toString(), markeringTekst());
-    assert.match(inhoud.get(`${TOPMAP}/${LEESMIJ}`).toString(), /Open PDF Studio 2026\.44\.4 - portable/);
+    assert.match(inhoud.get(`${TOPMAP}/${LEESMIJ}`).toString(), /Skiaform Markup 2026\.44\.4 - portable/);
 
     // .sha256 in het formaat van sha256sum -c.
-    assert.match(fs.readFileSync(sha256, 'utf8'), /^[0-9a-f]{64} {2}Open\.PDF\.Studio_2026\.44\.4_x64_portable\.zip\n$/);
+    assert.match(fs.readFileSync(sha256, 'utf8'), /^[0-9a-f]{64} {2}Skiaform\.Markup_2026\.44\.4_x64_portable\.zip\n$/);
     assert.equal(fs.readFileSync(sha256, 'utf8'), hashRegel(zip));
 
     const tweede = path.join(o.basis, 'tweede.zip');

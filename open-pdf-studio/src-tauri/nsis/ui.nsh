@@ -30,13 +30,13 @@
 !define OPDS_ART_DIR "${__FILEDIR__}\art"
 
 ; Brand colours, from styles/themes.css (default theme).
-!define OPDS_COLOR_DARK "36363E"
-!define OPDS_COLOR_ACCENT "D97706"
+!define OPDS_COLOR_DARK "08090B"
+!define OPDS_COLOR_ACCENT "A78BFA"
 ; Text on white: near-black, muted grey and a darker amber for links (the
 ; accent itself is too light for small text on white).
 !define OPDS_COLOR_TEXT "1F1F24"
 !define OPDS_COLOR_MUTED "5F5F69"
-!define OPDS_COLOR_LINK "B45309"
+!define OPDS_COLOR_LINK "6D28D9"
 !define OPDS_COLOR_PAGE "FFFFFF"
 
 !define OPDS_LICENSE_URL "https://github.com/Pardesco/skiaform-markup/blob/main/LICENSE.md"

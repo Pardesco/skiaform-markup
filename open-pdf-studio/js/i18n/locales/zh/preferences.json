@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows 设置已打开。\n\n要将 Skiaform Markup 设为默认：\n1. 向下滚动到“按文件类型选择默认应用”\n2. 找到 .pdf\n3. 点击并选择 Skiaform Markup",
     "windowsFailed": "无法打开 Windows 设置。\n\n请手动打开 设置 > 应用 > 默认应用。",
     "macInstructions": "在 macOS 上将 Skiaform Markup 设为默认 PDF 查看器：\n\n1. 在 Finder 中右键点击任意 PDF 文件\n2. 选择“显示简介”\n3. 在“打开方式”下选择 Skiaform Markup\n4. 点击“全部更改...”",
-    "linuxInstructions": "在 Linux 上将 Skiaform Markup 设为默认 PDF 查看器：\n\n在终端中运行：\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "在 Linux 上将 Skiaform Markup 设为默认 PDF 查看器：\n\n在终端中运行：\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "检查 Finder > 显示简介",
     "notSet": "未设置",
     "chosenInSystemSettings": "已在系统设置中选择",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "虚拟打印机",
-    "description": "“Open PDF Printer”是一台 Windows 打印机，可将任意程序的打印内容转换为 PDF，并收集到本应用的打印机窗口中。",
+    "description": "“Skiaform PDF Printer”是一台 Windows 打印机，可将任意程序的打印内容转换为 PDF，并收集到本应用的打印机窗口中。",
     "status": "状态：",
     "installButton": "安装虚拟打印机",
     "removeButton": "移除虚拟打印机",

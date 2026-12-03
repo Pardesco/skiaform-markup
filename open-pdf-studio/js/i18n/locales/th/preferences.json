@@ -234,7 +234,7 @@
     "windowsInstructions": "เปิดการตั้งค่า Windows แล้ว\n\nเพื่อตั้ง Skiaform Markup เป็นค่าเริ่มต้น:\n1. เลื่อนลงไปที่ \"เลือกแอปเริ่มต้นตามประเภทไฟล์\"\n2. ค้นหา .pdf\n3. คลิกและเลือก Skiaform Markup",
     "windowsFailed": "ไม่สามารถเปิดการตั้งค่า Windows ได้\n\nกรุณาเปิดการตั้งค่า > แอป > แอปเริ่มต้น ด้วยตนเอง",
     "macInstructions": "เพื่อตั้ง Skiaform Markup เป็นตัวอ่าน PDF เริ่มต้นบน macOS:\n\n1. คลิกขวาที่ไฟล์ PDF ใดก็ได้ใน Finder\n2. เลือก \"ดูข้อมูล\"\n3. ภายใต้ \"เปิดด้วย\" เลือก Skiaform Markup\n4. คลิก \"เปลี่ยนทั้งหมด...\"",
-    "linuxInstructions": "เพื่อตั้ง Skiaform Markup เป็นตัวอ่าน PDF เริ่มต้นบน Linux:\n\nรันในเทอร์มินัล:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "เพื่อตั้ง Skiaform Markup เป็นตัวอ่าน PDF เริ่มต้นบน Linux:\n\nรันในเทอร์มินัล:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "ตรวจสอบ Finder > ดูข้อมูล",
     "notSet": "ยังไม่ได้ตั้งค่า",
     "chosenInSystemSettings": "เลือกไว้ในการตั้งค่าระบบ",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "เครื่องพิมพ์เสมือน",
-    "description": "\"Open PDF Printer\" คือเครื่องพิมพ์ Windows ที่แปลงงานพิมพ์จากโปรแกรมใดก็ได้เป็น PDF และรวบรวมไว้ในหน้าต่างเครื่องพิมพ์ของแอปนี้",
+    "description": "\"Skiaform PDF Printer\" คือเครื่องพิมพ์ Windows ที่แปลงงานพิมพ์จากโปรแกรมใดก็ได้เป็น PDF และรวบรวมไว้ในหน้าต่างเครื่องพิมพ์ของแอปนี้",
     "status": "สถานะ:",
     "installButton": "ติดตั้งเครื่องพิมพ์เสมือน",
     "removeButton": "ลบเครื่องพิมพ์เสมือน",

@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows 설정이 열렸습니다.\n\nSkiaform Markup를 기본값으로 설정하려면:\n1. \"파일 형식별 기본 앱 선택\"까지 아래로 스크롤합니다\n2. .pdf를 찾습니다\n3. 클릭하여 Skiaform Markup를 선택합니다",
     "windowsFailed": "Windows 설정을 열 수 없습니다.\n\n설정 > 앱 > 기본 앱을 수동으로 여십시오.",
     "macInstructions": "macOS에서 Skiaform Markup를 기본 PDF 뷰어로 설정하려면:\n\n1. Finder에서 아무 PDF 파일을 우클릭합니다\n2. \"정보 가져오기\"를 선택합니다\n3. \"다음으로 열기\"에서 Skiaform Markup를 선택합니다\n4. \"모두 변경...\"을 클릭합니다",
-    "linuxInstructions": "Linux에서 Skiaform Markup를 기본 PDF 뷰어로 설정하려면:\n\n터미널에서 실행:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Linux에서 Skiaform Markup를 기본 PDF 뷰어로 설정하려면:\n\n터미널에서 실행:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Finder > 정보 가져오기 확인",
     "notSet": "설정되지 않음",
     "chosenInSystemSettings": "시스템 설정에서 선택됨",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "가상 프린터",
-    "description": "\"Open PDF Printer\"는 아무 프로그램의 인쇄물을 PDF로 변환하여 이 앱의 프린터 창에 모아 주는 Windows 프린터입니다.",
+    "description": "\"Skiaform PDF Printer\"는 아무 프로그램의 인쇄물을 PDF로 변환하여 이 앱의 프린터 창에 모아 주는 Windows 프린터입니다.",
     "status": "상태:",
     "installButton": "가상 프린터 설치",
     "removeButton": "가상 프린터 제거",

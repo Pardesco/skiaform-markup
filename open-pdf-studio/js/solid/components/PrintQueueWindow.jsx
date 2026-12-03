@@ -344,7 +344,7 @@ export default function PrintQueueWindow() {
     const j = queueJobs()[0];
     if (j?.path) { const m = /^(.*)[\\/][^\\/]+$/.exec(j.path); if (m) return m[1]; }
     const P = window.__TAURI__?.path;
-    return P.join(await P.localDataDir(), 'OpenPDFPrinter', 'spool');
+    return P.join(await P.localDataDir(), 'SkiaformPrinter', 'spool');
   }
   // Add/drop external PDFs into the queue, named after the real file
   // (job_<epoch>__<RealName>.pdf, see embeddedFileName).

@@ -42,8 +42,8 @@ const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC_TAURI = path.join(APP, 'src-tauri');
 
 /** De map in de zip. Zonder versie: een nieuwe zip pakt uit over de oude. */
-export const TOPMAP = 'Open PDF Studio';
-export const PROGRAMMA = 'open-pdf-studio.exe';
+export const TOPMAP = 'Skiaform Markup';
+export const PROGRAMMA = 'skiaform-markup.exe';
 export const MARKERING = 'portable.ini';
 export const LEESMIJ = 'README.txt';
 /** De gegevensmap die de app maakt; komt nooit in de zip. */
@@ -53,7 +53,7 @@ export const DATAMAP = 'data';
 export function zipNaam(versie) {
   const v = String(versie || '').trim().replace(/^v/, '');
   if (!/^\d+\.\d+\.\d+$/.test(v)) throw new Error(`Invalid version: ${versie}`);
-  return `Open.PDF.Studio_${v}_x64_portable.zip`;
+  return `Skiaform.Markup_${v}_x64_portable.zip`;
 }
 
 function leesJson(p) {
@@ -145,9 +145,9 @@ export function draagbareIndeling({ targetDir, versie, srcTauri = SRC_TAURI, con
 /** Inhoud van portable.ini. CRLF: het bestand is voor Windows-gebruikers. */
 export function markeringTekst() {
   return [
-    '; Open PDF Studio - portable mode',
+    '; Skiaform Markup - portable mode',
     ';',
-    '; While this file is next to open-pdf-studio.exe, the app stores all its',
+    '; While this file is next to skiaform-markup.exe, the app stores all its',
     '; settings and data in the "data" folder next to it, not in your user',
     '; profile. Delete this file to use the normal per-user folders instead.',
     '',
@@ -158,14 +158,14 @@ export function markeringTekst() {
 export function leesmijTekst(versie) {
   const v = String(versie || '').replace(/^v/, '');
   return [
-    `Open PDF Studio ${v} - portable version for Windows (x64)`,
+    `Skiaform Markup ${v} - portable version for Windows (x64)`,
     '',
-    'Run open-pdf-studio.exe. Nothing is installed.',
+    'Run skiaform-markup.exe. Nothing is installed.',
     '',
     'WHERE YOUR DATA GOES',
     'Because portable.ini is present, settings, the session, symbol catalogs,',
     'extensions, recovery snapshots, logs, caches and the browser profile of the',
-    'app are stored in the "data" folder next to open-pdf-studio.exe. Keep the',
+    'app are stored in the "data" folder next to skiaform-markup.exe. Keep the',
     'whole folder together. The folder must be writable (for example a USB drive',
     'or your Documents folder, not C:\\Program Files); if it is not, the app tells',
     'you and uses your user profile instead.',
@@ -176,20 +176,20 @@ export function leesmijTekst(versie) {
     'install the Evergreen Runtime from',
     'https://developer.microsoft.com/microsoft-edge/webview2/',
     'or extract a Fixed Version runtime into a folder named "WebView2Runtime"',
-    'next to open-pdf-studio.exe (msedgewebview2.exe must be directly inside it).',
+    'next to skiaform-markup.exe (msedgewebview2.exe must be directly inside it).',
     '',
     'UPDATING',
     'The portable version does not update itself. Help > Check for updates tells',
     'you when a new version is out. Download the new',
-    'Open.PDF.Studio_<version>_x64_portable.zip and extract it over this folder;',
+    'Skiaform.Markup_<version>_x64_portable.zip and extract it over this folder;',
     'the data folder is kept.',
     '',
     'ONLY IN THE INSTALLED VERSION',
     '- Registration as a PDF app with Windows. To open PDF files with the portable',
     '  version, right-click a PDF, choose Open with > Choose another app and',
-    '  select open-pdf-studio.exe in this folder.',
+    '  select skiaform-markup.exe in this folder.',
     '- PDF thumbnails in File Explorer.',
-    '- The virtual printer "Open PDF Printer".',
+    '- The virtual printer "Skiaform PDF Printer".',
     '- Start menu and desktop shortcuts.',
     '',
     'REMOVING',
@@ -200,7 +200,9 @@ export function leesmijTekst(versie) {
     'To use your own settings folder, set OPDS_DATA_DIR. To run this copy like an',
     'installed one (per-user folders), delete portable.ini or set OPDS_PORTABLE=0.',
     '',
-    'License: MIT. Source: https://github.com/OpenAEC-Foundation/open-pdf-studio',
+    'License: GNU LGPL v3 or later. Source: https://github.com/Pardesco/skiaform-markup',
+    'Based on Open PDF Studio by the OpenAEC Foundation (https://github.com/OpenAEC-Foundation/open-pdf-studio),',
+    'used and modified under the GNU LGPL v3.',
     '',
   ].join('\r\n');
 }

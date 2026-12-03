@@ -205,7 +205,7 @@ fn pdf_uit_argument(arg: &str) -> Option<String> {
 #[tauri::command]
 fn get_session_file_path() -> String {
     if let Some(data_dir) = datamap::lokale_datamap() {
-        let app_dir = data_dir.join("OpenPDFStudio");
+        let app_dir = data_dir.join("SkiaformMarkup");
         if !app_dir.exists() {
             let _ = fs::create_dir_all(&app_dir);
         }
@@ -230,7 +230,7 @@ fn load_session() -> Option<String> {
 
 pub(crate) fn get_preferences_file_path() -> String {
     if let Some(data_dir) = datamap::lokale_datamap() {
-        let app_dir = data_dir.join("OpenPDFStudio");
+        let app_dir = data_dir.join("SkiaformMarkup");
         if !app_dir.exists() {
             let _ = fs::create_dir_all(&app_dir);
         }
@@ -280,7 +280,7 @@ fn zet_vloeiend_scrollen(app: tauri::AppHandle, aan: bool) -> bool {
 // voorkeuren; alleen grote landen hier (beide opties bestaan naast elkaar).
 fn get_catalogs_dir() -> std::path::PathBuf {
     let basis = datamap::lokale_datamap().unwrap_or_else(|| std::path::PathBuf::from("."));
-    let dir = basis.join("OpenPDFStudio").join("catalogs");
+    let dir = basis.join("SkiaformMarkup").join("catalogs");
     if !dir.exists() {
         let _ = fs::create_dir_all(&dir);
     }
@@ -645,14 +645,14 @@ fn open_default_apps_settings() -> Result<bool, String> {
         // explains that; this error is the backstop.
         if let Some(sandbox) = linux_runtime::sandbox() {
             return Err(format!(
-                "Running as a {sandbox} package: choose Open PDF Studio as the default PDF app in your desktop's settings (Default Applications), or via \"Open with\" on a PDF file."
+                "Running as a {sandbox} package: choose Skiaform Markup as the default PDF app in your desktop's settings (Default Applications), or via \"Open with\" on a PDF file."
             ));
         }
         // xdg-mime is the desktop-environment agnostic way to set the default
         // handler. The .desktop filename must match what tauri-bundler wrote in
         // /usr/share/applications (the bundle uses the app's productName).
         let status = std::process::Command::new("xdg-mime")
-            .args(&["default", "Open PDF Studio.desktop", "application/pdf"])
+            .args(&["default", "Skiaform Markup.desktop", "application/pdf"])
             .status()
             .map_err(|e| {
                 if e.kind() == std::io::ErrorKind::NotFound {
@@ -663,7 +663,7 @@ fn open_default_apps_settings() -> Result<bool, String> {
             })?;
         if !status.success() {
             return Err(format!(
-                "xdg-mime exited with status {}. The .desktop file may not be registered — install Open PDF Studio via the bundled .deb/.AppImage so /usr/share/applications/Open PDF Studio.desktop exists.",
+                "xdg-mime exited with status {}. The .desktop file may not be registered — install Skiaform Markup via the bundled .deb/.AppImage so /usr/share/applications/Skiaform Markup.desktop exists.",
                 status
             ));
         }
@@ -1406,7 +1406,7 @@ fn install_virtual_printer(use_collection: Option<bool>) -> Result<bool, String>
             // NAME to be the file path itself; the script adds the port.
             let local = std::env::var("LOCALAPPDATA")
                 .map_err(|_| "LOCALAPPDATA not set".to_string())?;
-            let spool_dir = std::path::Path::new(&local).join("OpenPDFPrinter").join("spool");
+            let spool_dir = std::path::Path::new(&local).join("SkiaformPrinter").join("spool");
             std::fs::create_dir_all(&spool_dir)
                 .map_err(|e| format!("Failed to create spool dir: {}", e))?;
             spool_dir.join("latest.pdf").to_string_lossy().to_string()
@@ -1459,7 +1459,7 @@ fn vp_spool_dir() -> Result<std::path::PathBuf, String> {
     // Bewust niet via datamap::lokale_datamap(): de spoolmap is als
     // Windows-printerpoort vastgelegd en gedeeld met het print-subsysteem.
     let base = dirs::data_local_dir().ok_or("local data dir unknown")?;
-    Ok(base.join("OpenPDFPrinter").join("spool"))
+    Ok(base.join("SkiaformPrinter").join("spool"))
 }
 
 /// Sweep the spool: rename a finished `latest.pdf` into `job_<epoch>.pdf`.
@@ -1630,7 +1630,7 @@ fn virtual_printer_enable_catch() -> Result<bool, String> {
             r#"$ErrorActionPreference='Stop'
 $port = '{}'
 if (-not (Get-PrinterPort -Name $port -ErrorAction SilentlyContinue)) {{ Add-PrinterPort -Name $port }}
-Set-Printer -Name 'Open PDF Printer' -PortName $port"#,
+Set-Printer -Name 'Skiaform PDF Printer' -PortName $port"#,
             port.replace('\'', "''")
         );
         let out = no_window_command("powershell")
@@ -1687,7 +1687,7 @@ fn get_printer_spool_dir() -> Result<String, String> {
     {
         let local = std::env::var("LOCALAPPDATA")
             .map_err(|_| "LOCALAPPDATA not set".to_string())?;
-        let dir = std::path::Path::new(&local).join("OpenPDFPrinter").join("spool");
+        let dir = std::path::Path::new(&local).join("SkiaformPrinter").join("spool");
         std::fs::create_dir_all(&dir)
             .map_err(|e| format!("Failed to create spool dir: {}", e))?;
         Ok(dir.to_string_lossy().to_string())
@@ -1981,7 +1981,7 @@ fn play_alert_sound() {
 
 fn get_plugins_dir() -> std::path::PathBuf {
     let data_dir = datamap::lokale_datamap().unwrap_or_else(|| std::path::PathBuf::from("."));
-    let plugins_dir = data_dir.join("OpenPDFStudio").join("plugins");
+    let plugins_dir = data_dir.join("SkiaformMarkup").join("plugins");
     if !plugins_dir.exists() {
         let _ = fs::create_dir_all(&plugins_dir);
     }

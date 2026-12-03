@@ -234,7 +234,7 @@
     "windowsInstructions": "S'ha obert la configuració de Windows.\n\nPer establir Skiaform Markup com a aplicació per defecte:\n1. Desplaceu-vos fins a \"Trieu aplicacions per defecte per tipus de fitxer\"\n2. Cerqueu .pdf\n3. Feu clic i seleccioneu Skiaform Markup",
     "windowsFailed": "No s'ha pogut obrir la configuració de Windows.\n\nObriu manualment Configuració > Aplicacions > Aplicacions per defecte.",
     "macInstructions": "Per establir Skiaform Markup com a visualitzador PDF per defecte al macOS:\n\n1. Feu clic dret sobre qualsevol fitxer PDF al Finder\n2. Seleccioneu \"Obtenir informació\"\n3. A \"Obrir amb\", seleccioneu Skiaform Markup\n4. Feu clic a \"Canvia-ho tot...\"",
-    "linuxInstructions": "Per establir Skiaform Markup com a visualitzador PDF per defecte al Linux:\n\nExecuteu al terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Per establir Skiaform Markup com a visualitzador PDF per defecte al Linux:\n\nExecuteu al terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Comproveu Finder > Obtenir informació",
     "notSet": "No establert",
     "chosenInSystemSettings": "Triat a la configuració del sistema",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Impressora virtual",
-    "description": "«Open PDF Printer» és una impressora de Windows que converteix la impressió de qualsevol programa en un PDF i el recull a la finestra d'impressora d'aquesta aplicació.",
+    "description": "«Skiaform PDF Printer» és una impressora de Windows que converteix la impressió de qualsevol programa en un PDF i el recull a la finestra d'impressora d'aquesta aplicació.",
     "status": "Estat:",
     "installButton": "Instal·la la impressora virtual",
     "removeButton": "Suprimeix la impressora virtual",

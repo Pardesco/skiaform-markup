@@ -27,7 +27,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 /// Naam van de map (onder `OpenPDFStudio`) en van de meegeleverde resource.
 pub const MAP_NAAM: &str = "tessdata";
 /// Submap van de lokale datamap waarin de app haar bestanden bewaart.
-pub const APP_MAP: &str = "OpenPDFStudio";
+pub const APP_MAP: &str = "SkiaformMarkup";
 /// Extensie van een Tesseract-taalbestand.
 pub const EXTENSIE: &str = "traineddata";
 /// Het model voor oriëntatie- en schriftdetectie: geen herkenningstaal.
@@ -369,7 +369,7 @@ mod tests {
     #[test]
     fn gebruikersmap_onder_de_datamap() {
         let basis = PathBuf::from("data");
-        assert_eq!(gebruikersmap(&basis), basis.join("OpenPDFStudio").join("tessdata"));
+        assert_eq!(gebruikersmap(&basis), basis.join("SkiaformMarkup").join("tessdata"));
     }
 
     #[test]
@@ -389,7 +389,7 @@ mod tests {
     fn eerste_keer_kopieren_en_daarna_niets_meer() {
         let basis = tijdelijke_map("kopie");
         let bundel = basis.join("bundel");
-        let gebruiker = basis.join("data").join("OpenPDFStudio").join("tessdata");
+        let gebruiker = basis.join("data").join("SkiaformMarkup").join("tessdata");
         fs::create_dir_all(&bundel).unwrap();
         fs::write(bundel.join("eng.traineddata"), taalbestand(100, 1)).unwrap();
         fs::write(bundel.join("chi_tra.traineddata"), taalbestand(200, 2)).unwrap();

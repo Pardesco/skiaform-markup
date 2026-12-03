@@ -234,7 +234,7 @@
     "windowsInstructions": "Configurações do Windows abertas.\n\nPara definir o Skiaform Markup como padrão:\n1. Role para baixo até \"Escolher aplicativos padrão por tipo de arquivo\"\n2. Localize .pdf\n3. Clique e selecione Skiaform Markup",
     "windowsFailed": "Não foi possível abrir as Configurações do Windows.\n\nAbra manualmente Configurações > Aplicativos > Aplicativos padrão.",
     "macInstructions": "Para definir o Skiaform Markup como visualizador PDF padrão no macOS:\n\n1. Clique com o botão direito em qualquer arquivo PDF no Finder\n2. Selecione \"Obter Informações\"\n3. Em \"Abrir com\", selecione Skiaform Markup\n4. Clique em \"Alterar Tudo...\"",
-    "linuxInstructions": "Para definir o Skiaform Markup como visualizador PDF padrão no Linux:\n\nExecute no terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Para definir o Skiaform Markup como visualizador PDF padrão no Linux:\n\nExecute no terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Verificar Finder > Obter Informações",
     "notSet": "Não definido",
     "chosenInSystemSettings": "Escolhido nas definições do sistema",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Impressora virtual",
-    "description": "A “Open PDF Printer” é uma impressora do Windows que transforma uma impressão de qualquer aplicativo em PDF e a reúne na janela da impressora deste aplicativo.",
+    "description": "A “Skiaform PDF Printer” é uma impressora do Windows que transforma uma impressão de qualquer aplicativo em PDF e a reúne na janela da impressora deste aplicativo.",
     "status": "Status:",
     "installButton": "Instalar impressora virtual",
     "removeButton": "Remover impressora virtual",

@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows-Einstellungen geöffnet.\n\nUm Skiaform Markup als Standard festzulegen:\n1. Scrollen Sie nach unten zu „Standard-Apps nach Dateityp auswählen“\n2. Suchen Sie .pdf\n3. Klicken Sie und wählen Sie Skiaform Markup",
     "windowsFailed": "Windows-Einstellungen konnten nicht geöffnet werden.\n\nBitte öffnen Sie manuell Einstellungen > Apps > Standard-Apps.",
     "macInstructions": "Um Skiaform Markup als Standard-PDF-Betrachter auf macOS festzulegen:\n\n1. Klicken Sie mit der rechten Maustaste auf eine PDF-Datei im Finder\n2. Wählen Sie „Informationen“\n3. Unter „Öffnen mit“ wählen Sie Skiaform Markup\n4. Klicken Sie auf „Alle ändern...“",
-    "linuxInstructions": "Um Skiaform Markup als Standard-PDF-Betrachter auf Linux festzulegen:\n\nFühren Sie im Terminal aus:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Um Skiaform Markup als Standard-PDF-Betrachter auf Linux festzulegen:\n\nFühren Sie im Terminal aus:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Überprüfen Sie Finder > Informationen",
     "notSet": "Nicht festgelegt",
     "chosenInSystemSettings": "In den Systemeinstellungen festgelegt",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Virtueller Drucker",
-    "description": "„Open PDF Printer“ ist ein Windows-Drucker, der einen Ausdruck aus einem beliebigen Programm in eine PDF umwandelt und im Druckerfenster dieser App sammelt.",
+    "description": "„Skiaform PDF Printer“ ist ein Windows-Drucker, der einen Ausdruck aus einem beliebigen Programm in eine PDF umwandelt und im Druckerfenster dieser App sammelt.",
     "status": "Status:",
     "installButton": "Virtuellen Drucker installieren",
     "removeButton": "Virtuellen Drucker entfernen",

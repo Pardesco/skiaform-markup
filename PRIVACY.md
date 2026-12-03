@@ -1,6 +1,6 @@
 # Privacy
 
-Open PDF Studio is a desktop application that works on your files, on your
+Skiaform Markup (a fork of Open PDF Studio) is a desktop application that works on your files, on your
 computer. This page lists everything the app sends over the network, what it
 writes into your files, and how you can check both yourself.
 
@@ -40,16 +40,16 @@ address and the app's user agent; the app adds no identifier of its own.
 
 | When | Address | What is sent |
 | --- | --- | --- |
-| Help → Check for updates | `github.com` | a request for the release manifest and, when you install, the installer download |
+| Help → Check for updates | `github.com` | a request for the release manifest of Skiaform Markup (github.com/Pardesco/skiaform-markup) and, when you install, the installer download |
 | First start after an update: What's New | `api.github.com` | a request for the list of releases (cached for an hour) |
 | Help → Previous version | `api.github.com`, `github.com` | a request for the list of releases, then the download you choose |
 | Extensions panel: catalogue, install and update | `raw.githubusercontent.com`, `api.github.com`, `github.com`, and the catalogues and links you add | requests for the catalogue and the package you choose |
 | Symbol library: online collections | `raw.githubusercontent.com`, `api.github.com` | requests for the collection index and the collections you download |
-| Help → Feedback, when you press Send | `open-feedback-studio.pages.dev` | the text you typed and what you chose to attach |
+| Help → Feedback, when you press Send | `skiaform.com` (https://skiaform.com/api/markup-feedback, run by Skiaform) | the message, category and rating you entered, your email address (the form requires one) and your name if you fill it in, the app version, the user agent, and up to 3 screenshots you attach. It goes to Skiaform only, not to Open PDF Studio or the OpenAEC Foundation |
 | Sign in with OpenAEC | the OpenAEC Accounts server you sign in to; a development build defaults to `kubernetes.docker.internal` | the standard sign-in exchange (OAuth with PKCE) |
 | Signing with a timestamp | the timestamp server you configure | a hash of the signature, never the document |
 | File → Open from URL | the address you enter | a request for that file |
-| Links in About and in messages (`open-aec.com`, `github.com`, `developer.microsoft.com`) | opened in your web browser, only when you click them | nothing from the app |
+| Links in About and in messages (`skiaform.com`, `github.com`, `developer.microsoft.com`) | opened in your web browser, only when you click them | nothing from the app |
 
 Addresses that only appear as identifiers inside exported files, and are
 never contacted: `ifcx.dev` and `identifier.buildingsmart.org` (IFCX export).

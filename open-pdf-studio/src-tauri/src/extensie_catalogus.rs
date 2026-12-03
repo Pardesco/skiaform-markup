@@ -64,7 +64,7 @@ fn klant() -> Result<reqwest::Client, String> {
         }
     });
     reqwest::Client::builder()
-        .user_agent(concat!("OpenPDFStudio-extensions/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("SkiaformMarkup-extensions/", env!("CARGO_PKG_VERSION")))
         .redirect(beleid)
         .https_only(true)
         .connect_timeout(Duration::from_secs(20))

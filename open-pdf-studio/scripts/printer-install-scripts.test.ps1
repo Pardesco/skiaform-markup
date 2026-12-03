@@ -110,7 +110,7 @@ function Write-Host { # keeps the scripts quiet
 # ---- helpers ----------------------------------------------------------------
 
 $Ours = 'Microsoft Print To PDF'   # as Windows spells it; the scripts compare without case
-$Spool = 'C:\Users\someone\AppData\Local\OpenPDFPrinter\spool\latest.pdf'
+$Spool = 'C:\Users\someone\AppData\Local\SkiaformPrinter\spool\latest.pdf'
 function Printer($Name, $Port, $Driver = $Ours) { return @{ Name = $Name; DriverName = $Driver; PortName = $Port } }
 
 $script:Failures = 0
@@ -132,36 +132,36 @@ function Calls { $Server.Calls -join ' | ' }
 
 New-Server @()
 Install-OpdsPrinter 'PORTPROMPT:' $false $false
-Check 'install, no printer: printers' (Names) 'Open PDF Printer'
-Check 'install, no printer: port' (Ports 'Open PDF Printer') 'PORTPROMPT:'
-Check 'install, no printer: calls' (Calls) 'Add-Printer Open PDF Printer | Set-PrintConfiguration Open PDF Printer A4 | Add-OpdsForms Open PDF Printer'
+Check 'install, no printer: printers' (Names) 'Skiaform PDF Printer'
+Check 'install, no printer: port' (Ports 'Skiaform PDF Printer') 'PORTPROMPT:'
+Check 'install, no printer: calls' (Calls) 'Add-Printer Skiaform PDF Printer | Set-PrintConfiguration Skiaform PDF Printer A4 | Add-OpdsForms Skiaform PDF Printer'
 
-New-Server @((Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Install-OpdsPrinter 'PORTPROMPT:' $false $false
-Check 'install, legacy only: printers' (Names) 'Open PDF Printer'
-Check 'install, legacy only: calls' (Calls) 'Add-Printer Open PDF Printer | Set-PrintConfiguration Open PDF Printer A4 | Remove-Printer Open PDF Studio | Add-OpdsForms Open PDF Printer'
+Check 'install, legacy only: printers' (Names) 'Skiaform PDF Printer'
+Check 'install, legacy only: calls' (Calls) 'Add-Printer Skiaform PDF Printer | Set-PrintConfiguration Skiaform PDF Printer A4 | Remove-Printer Skiaform Markup | Add-OpdsForms Skiaform PDF Printer'
 
-New-Server @((Printer 'Open PDF Printer' $Spool))
+New-Server @((Printer 'Skiaform PDF Printer' $Spool))
 Install-OpdsPrinter 'PORTPROMPT:' $false $false
-Check 'install, new on the capture port: printers' (Names) 'Open PDF Printer'
-Check 'install, new on the capture port: port untouched' (Ports 'Open PDF Printer') $Spool
-Check 'install, new on the capture port: calls' (Calls) 'Add-OpdsForms Open PDF Printer'
+Check 'install, new on the capture port: printers' (Names) 'Skiaform PDF Printer'
+Check 'install, new on the capture port: port untouched' (Ports 'Skiaform PDF Printer') $Spool
+Check 'install, new on the capture port: calls' (Calls) 'Add-OpdsForms Skiaform PDF Printer'
 
-New-Server @((Printer 'Open PDF Printer' $Spool), (Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform PDF Printer' $Spool), (Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Install-OpdsPrinter 'PORTPROMPT:' $false $false
-Check 'install, both: printers' (Names) 'Open PDF Printer'
-Check 'install, both: port untouched' (Ports 'Open PDF Printer') $Spool
-Check 'install, both: calls' (Calls) 'Remove-Printer Open PDF Studio | Add-OpdsForms Open PDF Printer'
+Check 'install, both: printers' (Names) 'Skiaform PDF Printer'
+Check 'install, both: port untouched' (Ports 'Skiaform PDF Printer') $Spool
+Check 'install, both: calls' (Calls) 'Remove-Printer Skiaform Markup | Add-OpdsForms Skiaform PDF Printer'
 
-New-Server @((Printer 'Open PDF Studio' 'USB001' 'Some Laser Driver'))
+New-Server @((Printer 'Skiaform Markup' 'USB001' 'Some Laser Driver'))
 Install-OpdsPrinter 'PORTPROMPT:' $false $false
-Check 'install, a printer of the user named like the legacy one: printers' (Names) 'Open PDF Printer, Open PDF Studio'
-Check 'install, a printer of the user named like the legacy one: untouched' (Ports 'Open PDF Studio') 'USB001'
+Check 'install, a printer of the user named like the legacy one: printers' (Names) 'Skiaform PDF Printer, Skiaform Markup'
+Check 'install, a printer of the user named like the legacy one: untouched' (Ports 'Skiaform Markup') 'USB001'
 
-New-Server @((Printer 'Open PDF Printer' 'USB001' 'Some Laser Driver'), (Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform PDF Printer' 'USB001' 'Some Laser Driver'), (Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Install-OpdsPrinter 'PORTPROMPT:' $false $false
-Check 'install, a printer of the user named like the new one: printers' (Names) 'Open PDF Printer, Open PDF Studio'
-Check 'install, a printer of the user named like the new one: calls' (Calls) 'Add-OpdsForms Open PDF Studio'
+Check 'install, a printer of the user named like the new one: printers' (Names) 'Skiaform PDF Printer, Skiaform Markup'
+Check 'install, a printer of the user named like the new one: calls' (Calls) 'Add-OpdsForms Skiaform Markup'
 
 # ---- installer, silent update ('upgrade') ------------------------------------
 
@@ -170,22 +170,22 @@ Install-OpdsPrinter 'PORTPROMPT:' $false $true
 Check 'update, no printer: nothing installed' (Names) ''
 Check 'update, no printer: calls' (Calls) ''
 
-New-Server @((Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Install-OpdsPrinter 'PORTPROMPT:' $false $true
-Check 'update, legacy only: printers' (Names) 'Open PDF Printer'
-Check 'update, legacy only: port' (Ports 'Open PDF Printer') 'PORTPROMPT:'
+Check 'update, legacy only: printers' (Names) 'Skiaform PDF Printer'
+Check 'update, legacy only: port' (Ports 'Skiaform PDF Printer') 'PORTPROMPT:'
 
-New-Server @((Printer 'Open PDF Printer' $Spool))
+New-Server @((Printer 'Skiaform PDF Printer' $Spool))
 Install-OpdsPrinter 'PORTPROMPT:' $false $true
-Check 'update, new on the capture port: port untouched' (Ports 'Open PDF Printer') $Spool
-Check 'update, new on the capture port: calls' (Calls) 'Add-OpdsForms Open PDF Printer'
+Check 'update, new on the capture port: port untouched' (Ports 'Skiaform PDF Printer') $Spool
+Check 'update, new on the capture port: calls' (Calls) 'Add-OpdsForms Skiaform PDF Printer'
 
-New-Server @((Printer 'Open PDF Printer' $Spool), (Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform PDF Printer' $Spool), (Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Install-OpdsPrinter 'PORTPROMPT:' $false $true
-Check 'update, both: printers' (Names) 'Open PDF Printer'
-Check 'update, both: port untouched' (Ports 'Open PDF Printer') $Spool
+Check 'update, both: printers' (Names) 'Skiaform PDF Printer'
+Check 'update, both: port untouched' (Ports 'Skiaform PDF Printer') $Spool
 
-New-Server @((Printer 'Open PDF Studio' 'USB001' 'Some Laser Driver'))
+New-Server @((Printer 'Skiaform Markup' 'USB001' 'Some Laser Driver'))
 Install-OpdsPrinter 'PORTPROMPT:' $false $true
 Check 'update, only a printer of the user: calls' (Calls) ''
 
@@ -193,37 +193,37 @@ Check 'update, only a printer of the user: calls' (Calls) ''
 
 New-Server @()
 Install-OpdsPrinter $Spool $true $false
-Check 'app, no printer: port' (Ports 'Open PDF Printer') $Spool
-Check 'app, no printer: calls' (Calls) "Add-PrinterPort $Spool | Add-Printer Open PDF Printer | Set-PrintConfiguration Open PDF Printer A4 | Add-OpdsForms Open PDF Printer"
+Check 'app, no printer: port' (Ports 'Skiaform PDF Printer') $Spool
+Check 'app, no printer: calls' (Calls) "Add-PrinterPort $Spool | Add-Printer Skiaform PDF Printer | Set-PrintConfiguration Skiaform PDF Printer A4 | Add-OpdsForms Skiaform PDF Printer"
 
-New-Server @((Printer 'Open PDF Printer' 'PORTPROMPT:'), (Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform PDF Printer' 'PORTPROMPT:'), (Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Install-OpdsPrinter $Spool $true $false
-Check 'app, both on the dialog port: printers' (Names) 'Open PDF Printer'
-Check 'app, both on the dialog port: port' (Ports 'Open PDF Printer') $Spool
+Check 'app, both on the dialog port: printers' (Names) 'Skiaform PDF Printer'
+Check 'app, both on the dialog port: port' (Ports 'Skiaform PDF Printer') $Spool
 
-New-Server @((Printer 'Open PDF Printer' 'USB001' 'Some Laser Driver'))
+New-Server @((Printer 'Skiaform PDF Printer' 'USB001' 'Some Laser Driver'))
 $thrown = ''
 try { Install-OpdsPrinter $Spool $true $false } catch { $thrown = $_.Exception.Message }
 Check 'app, a printer of the user named like the new one: refused' ($thrown -like '*another driver*') $true
-Check 'app, a printer of the user named like the new one: untouched' (Ports 'Open PDF Printer') 'USB001'
+Check 'app, a printer of the user named like the new one: untouched' (Ports 'Skiaform PDF Printer') 'USB001'
 Check 'app, a printer of the user named like the new one: calls' (Calls) ''
 
 # ---- uninstall -----------------------------------------------------------------
 
-New-Server @((Printer 'Open PDF Printer' $Spool), (Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform PDF Printer' $Spool), (Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Uninstall-OpdsPrinter
 Check 'uninstall, both: printers' (Names) ''
-Check 'uninstall, both: calls' (Calls) "Remove-OpdsForms 'Open PDF Printer' | Remove-Printer Open PDF Printer | Remove-Printer Open PDF Studio | Remove-PrinterPort $Spool"
+Check 'uninstall, both: calls' (Calls) "Remove-OpdsForms 'Skiaform PDF Printer' | Remove-Printer Skiaform PDF Printer | Remove-Printer Skiaform Markup | Remove-PrinterPort $Spool"
 Check 'uninstall, both: the dialog port of Windows stays' ($Server.Ports -join ', ') 'PORTPROMPT:'
 
-New-Server @((Printer 'Open PDF Printer' 'PORTPROMPT:'), (Printer 'Open PDF Studio' 'USB001' 'Some Laser Driver'))
+New-Server @((Printer 'Skiaform PDF Printer' 'PORTPROMPT:'), (Printer 'Skiaform Markup' 'USB001' 'Some Laser Driver'))
 Uninstall-OpdsPrinter
-Check 'uninstall, a printer of the user named like the legacy one: printers' (Names) 'Open PDF Studio'
+Check 'uninstall, a printer of the user named like the legacy one: printers' (Names) 'Skiaform Markup'
 
-New-Server @((Printer 'Open PDF Studio' 'PORTPROMPT:'))
+New-Server @((Printer 'Skiaform Markup' 'PORTPROMPT:'))
 Uninstall-OpdsPrinter
 Check 'uninstall, legacy only: printers' (Names) ''
-Check 'uninstall, legacy only: calls' (Calls) "Remove-OpdsForms 'Open PDF Studio' | Remove-Printer Open PDF Studio"
+Check 'uninstall, legacy only: calls' (Calls) "Remove-OpdsForms 'Skiaform Markup' | Remove-Printer Skiaform Markup"
 
 New-Server @()
 Uninstall-OpdsPrinter

@@ -12,10 +12,10 @@ use serde::Serialize;
 /// The .desktop ids this app is installed under: the .deb/.rpm/AppImage
 /// bundle (productName), the Snap and older builds, and the Flatpak app id.
 pub const EIGEN_DESKTOP_IDS: &[&str] = &[
-    "Open PDF Studio.desktop",
-    "open-pdf-studio.desktop",
-    "open-pdf-studio_open-pdf-studio.desktop",
-    "org.openaec.OpenPdfStudio.desktop",
+    "Skiaform Markup.desktop",
+    "skiaform-markup.desktop",
+    "skiaform-markup_skiaform-markup.desktop",
+    "com.skiaform.markup.desktop",
 ];
 
 /// Is `desktop_id` (the output of `xdg-mime query default`) this app?
@@ -73,13 +73,13 @@ pub fn is_onze_pdf_app(prog_id: &str, open_opdracht: Option<&str>, eigen_exe: &s
     if prog.is_empty() {
         return false;
     }
-    if prog.contains("openpdfstudio") {
+    if prog.contains("skiaformmarkup") {
         return true;
     }
     let Some(opdracht) = open_opdracht else { return false };
     let opdracht = opdracht.to_lowercase();
     let exe = eigen_exe.trim().to_lowercase();
-    opdracht.contains("openpdfstudio") || (!exe.is_empty() && opdracht.contains(&exe))
+    opdracht.contains("skiaformmarkup") || (!exe.is_empty() && opdracht.contains(&exe))
 }
 
 /// Leest een tekstwaarde (REG_SZ of REG_EXPAND_SZ, niet uitgevouwen, zoals
@@ -127,17 +127,17 @@ pub fn lees_tekst(
 mod tests {
     use super::{beheerd_status, is_onze_desktop_id, is_onze_pdf_app, linux_status, StandaardAppStatus};
 
-    const EXE: &str = r"C:\Program Files\Open PDF Studio\open-pdf-studio.exe";
+    const EXE: &str = r"C:\Program Files\Skiaform Markup\skiaform-markup.exe";
 
     #[test]
     fn progid_van_de_app() {
-        assert!(is_onze_pdf_app("OpenPDFStudio.pdf", None, EXE));
+        assert!(is_onze_pdf_app("SkiaformMarkup.pdf", None, EXE));
     }
 
     #[test]
     fn open_opdracht_met_het_eigen_pad() {
-        let opdracht = r#""C:\Program Files\Open PDF Studio\open-pdf-studio.exe" "%1""#;
-        assert!(is_onze_pdf_app("Applications\\open-pdf-studio.exe", Some(opdracht), EXE));
+        let opdracht = r#""C:\Program Files\Skiaform Markup\skiaform-markup.exe" "%1""#;
+        assert!(is_onze_pdf_app("Applications\\skiaform-markup.exe", Some(opdracht), EXE));
     }
 
     #[test]
@@ -145,14 +145,14 @@ mod tests {
         let opdracht = r#""C:\Program Files\Andere Lezer\lezer.exe" "%1""#;
         assert!(!is_onze_pdf_app("AndereLezer.Document", Some(opdracht), EXE));
         assert!(!is_onze_pdf_app("AndereLezer.Document", None, EXE));
-        assert!(!is_onze_pdf_app("", Some(r#"open-pdf-studio.exe"#), EXE));
+        assert!(!is_onze_pdf_app("", Some(r#"skiaform-markup.exe"#), EXE));
     }
 
     #[test]
     fn eigen_desktop_ids() {
-        assert!(is_onze_desktop_id("Open PDF Studio.desktop\n"));
-        assert!(is_onze_desktop_id("org.openaec.OpenPdfStudio.desktop"));
-        assert!(is_onze_desktop_id("open-pdf-studio_open-pdf-studio.desktop"));
+        assert!(is_onze_desktop_id("Skiaform Markup.desktop\n"));
+        assert!(is_onze_desktop_id("com.skiaform.markup.desktop"));
+        assert!(is_onze_desktop_id("skiaform-markup_skiaform-markup.desktop"));
         assert!(!is_onze_desktop_id("org.example.AndereLezer.desktop"));
         assert!(!is_onze_desktop_id(""));
     }
@@ -162,7 +162,7 @@ mod tests {
         // Flatpak/Snap: niet na te gaan, niet te zetten; uitleg via reason.
         for s in ["flatpak", "snap"] {
             assert_eq!(
-                linux_status(Some(s), Some("Open PDF Studio.desktop")),
+                linux_status(Some(s), Some("Skiaform Markup.desktop")),
                 StandaardAppStatus { is_default: None, current: None, can_set: false, reason: Some(s) }
             );
         }
@@ -174,7 +174,7 @@ mod tests {
         assert!(ander.can_set);
         let geen = linux_status(None, Some(""));
         assert_eq!((geen.is_default, geen.current), (Some(false), None));
-        assert_eq!(linux_status(None, Some("open-pdf-studio.desktop")).is_default, Some(true));
+        assert_eq!(linux_status(None, Some("skiaform-markup.desktop")).is_default, Some(true));
         // JSON voor de JS-kant in camelCase.
         let json = serde_json::to_value(linux_status(Some("flatpak"), None)).unwrap();
         assert_eq!(json, serde_json::json!({"isDefault": null, "current": null, "canSet": false, "reason": "flatpak"}));

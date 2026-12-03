@@ -36,7 +36,7 @@ const A3 = [841.89, 1190.55];
 // ── names ────────────────────────────────────────────────────────────────
 
 test('the printer keeps its fixed name', () => {
-  assert.equal(PRINTER_NAME, 'Open PDF Printer');
+  assert.equal(PRINTER_NAME, 'Skiaform PDF Printer');
 });
 
 test('embeddedFileName: added files carry their real name after a double underscore', () => {

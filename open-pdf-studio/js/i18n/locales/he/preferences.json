@@ -234,7 +234,7 @@
     "windowsInstructions": "הגדרות Windows נפתחו.\n\nכדי להגדיר את Skiaform Markup כברירת מחדל:\n1. גלול למטה אל \"בחר יישומי ברירת מחדל לפי סוג קובץ\"\n2. מצא .pdf\n3. לחץ ובחר Skiaform Markup",
     "windowsFailed": "לא ניתן לפתוח את הגדרות Windows.\n\nאנא פתח ידנית הגדרות > יישומים > יישומי ברירת מחדל.",
     "macInstructions": "כדי להגדיר את Skiaform Markup כמציג PDF ברירת מחדל ב-macOS:\n\n1. לחץ לחיצה ימנית על קובץ PDF כלשהו ב-Finder\n2. בחר \"קבל מידע\"\n3. תחת \"פתח עם\", בחר Skiaform Markup\n4. לחץ על \"שנה הכל...\"",
-    "linuxInstructions": "כדי להגדיר את Skiaform Markup כמציג PDF ברירת מחדל ב-Linux:\n\nהפעל בטרמינל:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "כדי להגדיר את Skiaform Markup כמציג PDF ברירת מחדל ב-Linux:\n\nהפעל בטרמינל:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "בדוק Finder > קבל מידע",
     "notSet": "לא הוגדר",
     "chosenInSystemSettings": "נבחר בהגדרות המערכת",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "מדפסת וירטואלית",
-    "description": "\"Open PDF Printer\" היא מדפסת Windows שהופכת הדפסה מכל תוכנה לקובץ PDF ואוספת אותה בחלון המדפסת של יישום זה.",
+    "description": "\"Skiaform PDF Printer\" היא מדפסת Windows שהופכת הדפסה מכל תוכנה לקובץ PDF ואוספת אותה בחלון המדפסת של יישום זה.",
     "status": "מצב:",
     "installButton": "התקנת מדפסת וירטואלית",
     "removeButton": "הסרת מדפסת וירטואלית",

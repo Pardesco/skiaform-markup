@@ -206,9 +206,9 @@ mod tests {
     /// Wat `printers_json` voor `voorbeeld()` geeft, met `Kantoor "A3"` als
     /// standaardprinter. js/pdf/printerlijst-afnemers.test.mjs voert deze
     /// tekst door de afnemers in de app.
-    const VOORBEELD_JSON: &str = r#"[{"Name":"Kantoor \"A3\"","DriverName":"Generic PCL 6","PortName":"WSD-1234","Default":true,"PrinterStatus":3},{"Name":"Open PDF Printer","DriverName":"Microsoft Print To PDF","PortName":"PORTPROMPT:","Default":false,"PrinterStatus":3},{"Name":"\\\\server\\Plotter","DriverName":"Generic Plotter","PortName":"IP_10.0.0.9","Default":false,"PrinterStatus":1},{"Name":"Opvang","DriverName":"Microsoft Print To PDF","PortName":"C:\\Users\\a\\AppData\\Local\\OpenPDFPrinter\\spool\\latest.pdf","Default":false,"PrinterStatus":4}]"#;
+    const VOORBEELD_JSON: &str = r#"[{"Name":"Kantoor \"A3\"","DriverName":"Generic PCL 6","PortName":"WSD-1234","Default":true,"PrinterStatus":3},{"Name":"Skiaform PDF Printer","DriverName":"Microsoft Print To PDF","PortName":"PORTPROMPT:","Default":false,"PrinterStatus":3},{"Name":"\\\\server\\Plotter","DriverName":"Generic Plotter","PortName":"IP_10.0.0.9","Default":false,"PrinterStatus":1},{"Name":"Opvang","DriverName":"Microsoft Print To PDF","PortName":"C:\\Users\\a\\AppData\\Local\\SkiaformPrinter\\spool\\latest.pdf","Default":false,"PrinterStatus":4}]"#;
 
-    const SPOOLBESTAND: &str = r"C:\Users\a\AppData\Local\OpenPDFPrinter\spool\latest.pdf";
+    const SPOOLBESTAND: &str = r"C:\Users\a\AppData\Local\SkiaformPrinter\spool\latest.pdf";
     const VIRTUEEL: [&str; 2] = [PRINTERNAAM, OUDE_PRINTERNAAM];
 
     fn regel(naam: &str, driver: &str, poort: &str, status: u32) -> PrinterRegel {
@@ -218,7 +218,7 @@ mod tests {
     fn voorbeeld() -> Vec<PrinterRegel> {
         vec![
             regel("Kantoor \"A3\"", "Generic PCL 6", "WSD-1234", 0),
-            regel("Open PDF Printer", "Microsoft Print To PDF", "PORTPROMPT:", 0),
+            regel("Skiaform PDF Printer", "Microsoft Print To PDF", "PORTPROMPT:", 0),
             regel(r"\\server\Plotter", "Generic Plotter", "IP_10.0.0.9", 0x80),
             regel("Opvang", "Microsoft Print To PDF", SPOOLBESTAND, 0x400),
         ]
@@ -297,8 +297,8 @@ mod tests {
     fn virtuele_printer_op_naam() {
         assert!(heeft_printer(&voorbeeld(), &VIRTUEEL));
         assert!(heeft_printer(&[regel("open pdf studio", "Microsoft Print To PDF", "PORTPROMPT:", 0)], &VIRTUEEL));
-        assert!(!heeft_printer(&[regel("Open PDF Printer (kopie 1)", "x", "y", 0)], &VIRTUEEL));
-        assert!(!heeft_printer(&[regel(r"\\server\Open PDF Printer", "x", "y", 0)], &VIRTUEEL));
+        assert!(!heeft_printer(&[regel("Skiaform PDF Printer (kopie 1)", "x", "y", 0)], &VIRTUEEL));
+        assert!(!heeft_printer(&[regel(r"\\server\Skiaform PDF Printer", "x", "y", 0)], &VIRTUEEL));
         assert!(!heeft_printer(&[], &VIRTUEEL));
         assert!(zelfde_naam("Kantoor ÉÉN", "kantoor één"));
         assert!(!zelfde_naam("Kantoor", "Kantoor "));
@@ -307,7 +307,7 @@ mod tests {
     #[test]
     fn opvang_vergelijkt_de_poort_met_het_spoolbestand() {
         let eigen = [regel(
-            "Open PDF Printer",
+            "Skiaform PDF Printer",
             "Microsoft Print To PDF",
             r"c:\users\A\appdata\local\openpdfprinter\spool\LATEST.PDF ",
             0,
@@ -315,7 +315,7 @@ mod tests {
         assert!(vangt_in_spoolbestand(poort_van(&eigen, "open pdf printer"), SPOOLBESTAND));
         // Op PORTPROMPT: (opslaan-venster), ook al vangt een andere printer wel.
         assert_eq!(poort_van(&voorbeeld(), "Opvang"), Some(SPOOLBESTAND));
-        assert!(!vangt_in_spoolbestand(poort_van(&voorbeeld(), "Open PDF Printer"), SPOOLBESTAND));
+        assert!(!vangt_in_spoolbestand(poort_van(&voorbeeld(), "Skiaform PDF Printer"), SPOOLBESTAND));
         assert!(!vangt_in_spoolbestand(poort_van(&voorbeeld(), "Ontbreekt"), SPOOLBESTAND));
         assert!(!vangt_in_spoolbestand(Some(""), ""));
         assert!(!vangt_in_spoolbestand(None, ""));

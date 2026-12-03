@@ -98,7 +98,7 @@ export async function openPrintQueueWindow() {
     // Rust-kant parkeert het venster buiten beeld.
     const win = new W(label, headlessVensterOpties({
       url: 'index.html?view=printqueue',
-      title: 'Open PDF Printer',
+      title: 'Skiaform PDF Printer',
       width: 920,
       height: 620,
       minWidth: 560,

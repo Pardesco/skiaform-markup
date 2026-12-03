@@ -234,7 +234,7 @@
     "windowsInstructions": "Pengaturan Windows dibuka.\n\nUntuk mengatur Skiaform Markup sebagai bawaan:\n1. Gulir ke bawah ke \"Pilih aplikasi bawaan berdasarkan jenis file\"\n2. Temukan .pdf\n3. Klik dan pilih Skiaform Markup",
     "windowsFailed": "Tidak dapat membuka Pengaturan Windows.\n\nSilakan buka secara manual Pengaturan > Aplikasi > Aplikasi Bawaan.",
     "macInstructions": "Untuk mengatur Skiaform Markup sebagai penampil PDF bawaan di macOS:\n\n1. Klik kanan file PDF mana pun di Finder\n2. Pilih \"Dapatkan Info\"\n3. Di bawah \"Buka dengan\", pilih Skiaform Markup\n4. Klik \"Ubah Semua...\"",
-    "linuxInstructions": "Untuk mengatur Skiaform Markup sebagai penampil PDF bawaan di Linux:\n\nJalankan di terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Untuk mengatur Skiaform Markup sebagai penampil PDF bawaan di Linux:\n\nJalankan di terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Periksa Finder > Dapatkan Info",
     "notSet": "Belum diatur",
     "chosenInSystemSettings": "Dipilih di pengaturan sistem",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Printer Virtual",
-    "description": "\"Open PDF Printer\" adalah printer Windows yang mengubah cetakan dari program mana pun menjadi PDF dan mengumpulkannya di jendela printer aplikasi ini.",
+    "description": "\"Skiaform PDF Printer\" adalah printer Windows yang mengubah cetakan dari program mana pun menjadi PDF dan mengumpulkannya di jendela printer aplikasi ini.",
     "status": "Status:",
     "installButton": "Instal Printer Virtual",
     "removeButton": "Hapus Printer Virtual",

@@ -23,8 +23,8 @@ ICON = HERE.parent.parent / "icons" / "icon.png"
 FONTS = Path("C:/Windows/Fonts")
 
 # Brand colours, from styles/themes.css (default theme).
-DARK = (0x36, 0x36, 0x3E)  # --theme-bg
-ACCENT = (0xD9, 0x77, 0x06)  # --theme-accent
+DARK = (0x08, 0x09, 0x0B)  # --theme-bg
+ACCENT = (0xA7, 0x8B, 0xFA)  # --theme-accent
 WHITE = (0xFF, 0xFF, 0xFF)
 MUTED = (0xB4, 0xB4, 0xBA)
 

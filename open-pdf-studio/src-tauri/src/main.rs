@@ -8,7 +8,7 @@
 use clap::Parser;
 
 #[derive(Parser, Debug, Clone)]
-#[command(name = "open-pdf-studio", version)]
+#[command(name = "skiaform-markup", version)]
 struct Cli {
     /// Start an in-process MCP server on `--mcp-port` (default 9223). Off by default.
     /// Production builds refuse to start the server unless OPS_ENABLE_MCP=1.

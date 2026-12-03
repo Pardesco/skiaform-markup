@@ -29,7 +29,7 @@ fn main() {
             }
             // Zoals lib.rs: vp_spool_dir() is %LOCALAPPDATA%\OpenPDFPrinter\spool.
             let spoolbestand = dirs::data_local_dir()
-                .map(|d| d.join("OpenPDFPrinter").join("spool").join("latest.pdf").to_string_lossy().to_string())
+                .map(|d| d.join("SkiaformPrinter").join("spool").join("latest.pdf").to_string_lossy().to_string())
                 .unwrap_or_default();
             eprintln!("virtuele printer: {}", heeft_printer(&printers, &[PRINTERNAAM, OUDE_PRINTERNAAM]));
             eprintln!("opvang: {}", vangt_in_spoolbestand(poort_van(&printers, PRINTERNAAM), &spoolbestand));

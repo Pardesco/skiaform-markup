@@ -234,7 +234,7 @@
     "windowsInstructions": "Impostazioni di Windows aperte.\n\nPer impostare Skiaform Markup come predefinito:\n1. Scorrere verso il basso fino a \"Scegli app predefinite per tipo di file\"\n2. Trovare .pdf\n3. Fare clic e selezionare Skiaform Markup",
     "windowsFailed": "Impossibile aprire le Impostazioni di Windows.\n\nAprire manualmente Impostazioni > App > App predefinite.",
     "macInstructions": "Per impostare Skiaform Markup come visualizzatore PDF predefinito su macOS:\n\n1. Fare clic destro su qualsiasi file PDF nel Finder\n2. Selezionare \"Ottieni informazioni\"\n3. In \"Apri con\", selezionare Skiaform Markup\n4. Fare clic su \"Modifica tutto...\"",
-    "linuxInstructions": "Per impostare Skiaform Markup come visualizzatore PDF predefinito su Linux:\n\nEseguire nel terminale:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Per impostare Skiaform Markup come visualizzatore PDF predefinito su Linux:\n\nEseguire nel terminale:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Controllare Finder > Ottieni informazioni",
     "notSet": "Non impostato",
     "chosenInSystemSettings": "Scelto nelle impostazioni di sistema",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Stampante virtuale",
-    "description": "\"Open PDF Printer\" è una stampante Windows che trasforma una stampa da qualsiasi programma in un PDF e la raccoglie nella finestra della stampante di questa app.",
+    "description": "\"Skiaform PDF Printer\" è una stampante Windows che trasforma una stampa da qualsiasi programma in un PDF e la raccoglie nella finestra della stampante di questa app.",
     "status": "Stato:",
     "installButton": "Installa stampante virtuale",
     "removeButton": "Rimuovi stampante virtuale",

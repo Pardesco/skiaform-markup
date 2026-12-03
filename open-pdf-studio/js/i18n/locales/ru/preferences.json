@@ -234,7 +234,7 @@
     "windowsInstructions": "Параметры Windows открыты.\n\nЧтобы установить Skiaform Markup по умолчанию:\n1. Прокрутите вниз до \"Выбор приложений по умолчанию для типов файлов\"\n2. Найдите .pdf\n3. Нажмите и выберите Skiaform Markup",
     "windowsFailed": "Не удалось открыть параметры Windows.\n\nОткройте вручную: Параметры > Приложения > Приложения по умолчанию.",
     "macInstructions": "Чтобы установить Skiaform Markup как средство просмотра PDF по умолчанию в macOS:\n\n1. Щелкните правой кнопкой мыши любой PDF-файл в Finder\n2. Выберите \"Свойства\"\n3. В разделе \"Открывать в программе\" выберите Skiaform Markup\n4. Нажмите \"Изменить все...\"",
-    "linuxInstructions": "Чтобы установить Skiaform Markup как средство просмотра PDF по умолчанию в Linux:\n\nВыполните в терминале:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Чтобы установить Skiaform Markup как средство просмотра PDF по умолчанию в Linux:\n\nВыполните в терминале:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Проверьте Finder > Свойства",
     "notSet": "Не установлено",
     "chosenInSystemSettings": "Выбрано в настройках системы",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Виртуальный принтер",
-    "description": "«Open PDF Printer» — это принтер Windows, который превращает печать из любой программы в PDF и собирает её в окне принтера этого приложения.",
+    "description": "«Skiaform PDF Printer» — это принтер Windows, который превращает печать из любой программы в PDF и собирает её в окне принтера этого приложения.",
     "status": "Состояние:",
     "installButton": "Установить виртуальный принтер",
     "removeButton": "Удалить виртуальный принтер",

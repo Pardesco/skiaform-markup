@@ -234,7 +234,7 @@
     "windowsInstructions": "تم فتح إعدادات Windows.\n\nلتعيين Skiaform Markup كافتراضي:\n1. قم بالتمرير لأسفل إلى \"اختيار التطبيقات الافتراضية حسب نوع الملف\"\n2. ابحث عن .pdf\n3. انقر واختر Skiaform Markup",
     "windowsFailed": "تعذر فتح إعدادات Windows.\n\nيرجى فتح الإعدادات > التطبيقات > التطبيقات الافتراضية يدويًا.",
     "macInstructions": "لتعيين Skiaform Markup كعارض PDF الافتراضي على macOS:\n\n1. انقر بزر الماوس الأيمن على أي ملف PDF في Finder\n2. اختر \"الحصول على معلومات\"\n3. ضمن \"فتح باستخدام\"، اختر Skiaform Markup\n4. انقر على \"تغيير الكل...\"",
-    "linuxInstructions": "لتعيين Skiaform Markup كعارض PDF الافتراضي على Linux:\n\nقم بتشغيل في الطرفية:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "لتعيين Skiaform Markup كعارض PDF الافتراضي على Linux:\n\nقم بتشغيل في الطرفية:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "تحقق من Finder > الحصول على معلومات",
     "notSet": "غير معيّن",
     "chosenInSystemSettings": "تم الاختيار في إعدادات النظام",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "الطابعة الافتراضية",
-    "description": "«Open PDF Printer» هي طابعة في Windows تحوّل الطباعة من أي برنامج إلى ملف PDF وتجمعه في نافذة الطابعة في هذا التطبيق.",
+    "description": "«Skiaform PDF Printer» هي طابعة في Windows تحوّل الطباعة من أي برنامج إلى ملف PDF وتجمعه في نافذة الطابعة في هذا التطبيق.",
     "status": "الحالة:",
     "installButton": "تثبيت الطابعة الافتراضية",
     "removeButton": "إزالة الطابعة الافتراضية",

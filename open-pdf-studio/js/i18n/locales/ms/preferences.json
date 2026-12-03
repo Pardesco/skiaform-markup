@@ -234,7 +234,7 @@
     "windowsInstructions": "Tetapan Windows dibuka.\n\nUntuk menetapkan Skiaform Markup sebagai lalai:\n1. Tatal ke bawah ke \"Pilih aplikasi lalai mengikut jenis fail\"\n2. Cari .pdf\n3. Klik dan pilih Skiaform Markup",
     "windowsFailed": "Tidak dapat membuka Tetapan Windows.\n\nSila buka Tetapan > Aplikasi > Aplikasi Lalai secara manual.",
     "macInstructions": "Untuk menetapkan Skiaform Markup sebagai pemapar PDF lalai pada macOS:\n\n1. Klik kanan mana-mana fail PDF dalam Finder\n2. Pilih \"Dapatkan Maklumat\"\n3. Di bawah \"Buka dengan\", pilih Skiaform Markup\n4. Klik \"Tukar Semua...\"",
-    "linuxInstructions": "Untuk menetapkan Skiaform Markup sebagai pemapar PDF lalai pada Linux:\n\nJalankan dalam terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Untuk menetapkan Skiaform Markup sebagai pemapar PDF lalai pada Linux:\n\nJalankan dalam terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Semak Finder > Dapatkan Maklumat",
     "notSet": "Tidak ditetapkan",
     "chosenInSystemSettings": "Dipilih dalam tetapan sistem",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Pencetak Maya",
-    "description": "\"Open PDF Printer\" ialah pencetak Windows yang menukar cetakan daripada mana-mana program kepada PDF dan mengumpulkannya dalam tetingkap pencetak aplikasi ini.",
+    "description": "\"Skiaform PDF Printer\" ialah pencetak Windows yang menukar cetakan daripada mana-mana program kepada PDF dan mengumpulkannya dalam tetingkap pencetak aplikasi ini.",
     "status": "Status:",
     "installButton": "Pasang Pencetak Maya",
     "removeButton": "Buang Pencetak Maya",

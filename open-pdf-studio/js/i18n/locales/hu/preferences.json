@@ -234,7 +234,7 @@
     "windowsInstructions": "A Windows Beállítások megnyitva.\n\nA Skiaform Markup alapértelmezett beállításához:\n1. Görgessen le az \"Alapértelmezett alkalmazások kiválasztása fájltípus szerint\" részhez\n2. Keresse meg a .pdf bejegyzést\n3. Kattintson rá, és válassza a Skiaform Markup alkalmazást",
     "windowsFailed": "Nem sikerült megnyitni a Windows Beállításokat.\n\nKérem, nyissa meg manuálisan: Beállítások > Alkalmazások > Alapértelmezett alkalmazások.",
     "macInstructions": "A Skiaform Markup beállítása alapértelmezett PDF megjelenítőként macOS rendszeren:\n\n1. Kattintson jobb gombbal bármely PDF fájlra a Finderben\n2. Válassza az \"Információ\" menüpontot\n3. A \"Megnyitás ezzel\" alatt válassza a Skiaform Markup alkalmazást\n4. Kattintson a \"Mindent megváltoztat...\" gombra",
-    "linuxInstructions": "A Skiaform Markup beállítása alapértelmezett PDF megjelenítőként Linux rendszeren:\n\nFuttassa a terminálban:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "A Skiaform Markup beállítása alapértelmezett PDF megjelenítőként Linux rendszeren:\n\nFuttassa a terminálban:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Ellenőrizze a Finder > Információ részben",
     "notSet": "Nincs beállítva",
     "chosenInSystemSettings": "A rendszerbeállításokban kiválasztva",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Virtuális nyomtató",
-    "description": "Az „Open PDF Printer” egy Windows-nyomtató, amely bármely programból érkező nyomtatást PDF-fé alakít, és összegyűjti az alkalmazás nyomtatóablakában.",
+    "description": "Az „Skiaform PDF Printer” egy Windows-nyomtató, amely bármely programból érkező nyomtatást PDF-fé alakít, és összegyűjti az alkalmazás nyomtatóablakában.",
     "status": "Állapot:",
     "installButton": "Virtuális nyomtató telepítése",
     "removeButton": "Virtuális nyomtató eltávolítása",

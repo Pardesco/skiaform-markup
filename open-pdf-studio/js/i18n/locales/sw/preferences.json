@@ -234,7 +234,7 @@
     "windowsInstructions": "Mipangilio ya Windows imefunguliwa.\n\nIli kuweka Skiaform Markup kama chaguo-msingi:\n1. Sogeza chini hadi \"Chagua programu chaguo-msingi kwa aina ya faili\"\n2. Tafuta .pdf\n3. Bofya na uchague Skiaform Markup",
     "windowsFailed": "Haikuweza kufungua Mipangilio ya Windows.\n\nTafadhali fungua kwa mikono Mipangilio > Programu > Programu Chaguo-msingi.",
     "macInstructions": "Ili kuweka Skiaform Markup kama kitazamaji chaguo-msingi cha PDF kwenye macOS:\n\n1. Bofya-kulia faili yoyote ya PDF kwenye Finder\n2. Chagua \"Pata Taarifa\"\n3. Chini ya \"Fungua na\", chagua Skiaform Markup\n4. Bofya \"Badilisha Zote...\"",
-    "linuxInstructions": "Ili kuweka Skiaform Markup kama kitazamaji chaguo-msingi cha PDF kwenye Linux:\n\nEndesha kwenye terminali:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Ili kuweka Skiaform Markup kama kitazamaji chaguo-msingi cha PDF kwenye Linux:\n\nEndesha kwenye terminali:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Angalia Finder > Pata Taarifa",
     "notSet": "Haijawekwa",
     "chosenInSystemSettings": "Imechaguliwa katika mipangilio ya mfumo",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Printa Pepe",
-    "description": "\"Open PDF Printer\" ni printa ya Windows inayogeuza uchapishaji kutoka programu yoyote kuwa PDF na kuukusanya kwenye dirisha la printa la programu hii.",
+    "description": "\"Skiaform PDF Printer\" ni printa ya Windows inayogeuza uchapishaji kutoka programu yoyote kuwa PDF na kuukusanya kwenye dirisha la printa la programu hii.",
     "status": "Hali:",
     "installButton": "Weka Printa Pepe",
     "removeButton": "Ondoa Printa Pepe",

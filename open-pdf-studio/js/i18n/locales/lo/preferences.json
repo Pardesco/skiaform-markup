@@ -336,7 +336,7 @@
     "windowsInstructions": "ເປີດການຕັ້ງຄ່າ Windows ແລ້ວ.\n\nວິທີຕັ້ງ Skiaform Markup ເປັນຄ່າເລີ່ມຕົ້ນ:\n1. ເລື່ອນລົງໄປຫາ \"Choose default apps by file type\"\n2. ຊອກຫາ .pdf\n3. ຄລິກ ແລະ ເລືອກ Skiaform Markup",
     "windowsFailed": "ບໍ່ສາມາດເປີດການຕັ້ງຄ່າ Windows ໄດ້.\n\nກະລຸນາເປີດດ້ວຍຕົນເອງທີ່ Settings > Apps > Default Apps.",
     "macInstructions": "ວິທີຕັ້ງ Skiaform Markup ເປັນຕົວເປີດ PDF ເລີ່ມຕົ້ນໃນ macOS:\n\n1. ຄລິກຂວາໃສ່ໄຟລ໌ PDF ໃດກໍໄດ້ໃນ Finder\n2. ເລືອກ \"Get Info\"\n3. ພາຍໃຕ້ \"Open with\", ເລືອກ Skiaform Markup\n4. ຄລິກ \"Change All...\"",
-    "linuxInstructions": "ວິທີຕັ້ງ Skiaform Markup ເປັນຕົວເປີດ PDF ເລີ່ມຕົ້ນໃນ Linux:\n\nຮັນຄຳສັ່ງໃນ terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "ວິທີຕັ້ງ Skiaform Markup ເປັນຕົວເປີດ PDF ເລີ່ມຕົ້ນໃນ Linux:\n\nຮັນຄຳສັ່ງໃນ terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "ກວດເບິ່ງ Finder > Get Info",
     "notSet": "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ",
     "chosenInSystemSettings": "ເລືອກໄວ້ໃນການຕັ້ງຄ່າລະບົບ",
@@ -358,7 +358,7 @@
   },
   "virtualPrinter": {
     "title": "ເຄື່ອງພິມສະເໝືອນ",
-    "description": "\"Open PDF Printer\" ແມ່ນເຄື່ອງພິມ Windows ທີ່ປ່ຽນການພິມຈາກໂປຣແກຣມໃດກໍໄດ້ເປັນ PDF ແລະ ເກັບລວບລວມໄວ້ໃນໜ້າຕ່າງເຄື່ອງພິມຂອງແອັບນີ້.",
+    "description": "\"Skiaform PDF Printer\" ແມ່ນເຄື່ອງພິມ Windows ທີ່ປ່ຽນການພິມຈາກໂປຣແກຣມໃດກໍໄດ້ເປັນ PDF ແລະ ເກັບລວບລວມໄວ້ໃນໜ້າຕ່າງເຄື່ອງພິມຂອງແອັບນີ້.",
     "status": "ສະຖານະ:",
     "installButton": "ຕິດຕັ້ງເຄື່ອງພິມສະເໝືອນ",
     "removeButton": "ຖອນການຕິດຕັ້ງເຄື່ອງພິມສະເໝືອນ",

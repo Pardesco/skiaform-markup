@@ -72,7 +72,7 @@ static HERLAAD_GESTOPT: std::sync::atomic::AtomicBool = std::sync::atomic::Atomi
 
 /// De map met crashlogs: `<datamap>/OpenPDFStudio/logs`.
 pub fn crashlogmap() -> Option<PathBuf> {
-    crate::datamap::lokale_datamap().map(|d| d.join("OpenPDFStudio").join("logs"))
+    crate::datamap::lokale_datamap().map(|d| d.join("SkiaformMarkup").join("logs"))
 }
 
 pub fn nu_ms() -> u64 {

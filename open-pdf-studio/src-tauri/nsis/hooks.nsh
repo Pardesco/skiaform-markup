@@ -261,7 +261,7 @@ Var VPrinterState
   ${OrIf} $UpdateMode = 1
     ; Silent update: the page with the checkbox was never shown. Bring a
     ; printer that is already there up to date, never install a new one.
-    DetailPrint "Updating the 'Open PDF Printer' virtual printer, if installed..."
+    DetailPrint "Updating the 'Skiaform PDF Printer' virtual printer, if installed..."
     !insertmacro OPDS_RUN_PRINTER_SCRIPT "install-printer.ps1" "upgrade"
     ${If} $0 == 0
       DetailPrint "Virtual printer is up to date."
@@ -269,7 +269,7 @@ Var VPrinterState
       DetailPrint "Virtual printer update failed (exit code: $0)."
     ${EndIf}
   ${ElseIf} $VPrinterState == ${BST_CHECKED}
-    DetailPrint "Installing the 'Open PDF Printer' virtual printer..."
+    DetailPrint "Installing the 'Skiaform PDF Printer' virtual printer..."
     !insertmacro OPDS_RUN_PRINTER_SCRIPT "install-printer.ps1" ""
     ${If} $0 == 0
       DetailPrint "Virtual printer installed successfully."
@@ -310,7 +310,7 @@ Var VPrinterState
     UserInfo::GetAccountType
     Pop $0
     ${If} $0 == "Admin"
-      DetailPrint "Removing the 'Open PDF Printer' virtual printer..."
+      DetailPrint "Removing the 'Skiaform PDF Printer' virtual printer..."
       !insertmacro OPDS_RUN_PRINTER_SCRIPT "uninstall-printer.ps1" ""
       ${If} $0 == 0
         DetailPrint "Virtual printer removed."

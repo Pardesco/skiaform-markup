@@ -40,5 +40,5 @@ export function tekstvakRc(ann, { fontSize, fontFamily, color }) {
     if (stijl.length) h = `<span style="${stijl.join(';')}">${h}</span>`;
     return h;
   }).join('') || '&#160;') + '</p>').join('');
-  return `<?xml version="1.0"?><body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/" xfa:APIVersion="OpenPDFStudio" xfa:spec="2.0.2" style="font:${fontSize}pt ${fontFamily};color:${color}">${body}</body>`;
+  return `<?xml version="1.0"?><body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/" xfa:APIVersion="SkiaformMarkup" xfa:spec="2.0.2" style="font:${fontSize}pt ${fontFamily};color:${color}">${body}</body>`;
 }

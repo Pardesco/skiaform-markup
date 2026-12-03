@@ -158,8 +158,8 @@ test('virtuele printer: dezelfde namen en hetzelfde spoolbestand als installeren
   assert.match(opvang, /\.join\("latest\.pdf"\)/);
   assert.match(zonderCommentaar(functie(lib, 'virtual_printer_enable_catch')), /vp_spool_dir\(\)[^]*\.join\("latest\.pdf"\)/);
   const formulieren = lees('print_formulieren.rs');
-  assert.match(formulieren, /pub const PRINTERNAAM: &str = "Open PDF Printer";/);
-  assert.match(formulieren, /pub const OUDE_PRINTERNAAM: &str = "Open PDF Studio";/);
+  assert.match(formulieren, /pub const PRINTERNAAM: &str = "Skiaform PDF Printer";/);
+  assert.match(formulieren, /pub const OUDE_PRINTERNAAM: &str = "Skiaform Markup";/);
 });
 
 test('PowerShell start alleen nog na een klik van de gebruiker', () => {

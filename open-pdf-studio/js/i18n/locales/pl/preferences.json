@@ -234,7 +234,7 @@
     "windowsInstructions": "Ustawienia systemu Windows zostały otwarte.\n\nAby ustawić Skiaform Markup jako domyślny:\n1. Przewiń w dół do \"Wybierz domyślne aplikacje według typu pliku\"\n2. Znajdź .pdf\n3. Kliknij i wybierz Skiaform Markup",
     "windowsFailed": "Nie udało się otworzyć Ustawień systemu Windows.\n\nProsimy ręcznie otworzyć Ustawienia > Aplikacje > Aplikacje domyślne.",
     "macInstructions": "Aby ustawić Skiaform Markup jako domyślną przeglądarkę PDF na macOS:\n\n1. Kliknij prawym przyciskiem myszy dowolny plik PDF w Finderze\n2. Wybierz \"Informacje\"\n3. W sekcji \"Otwórz za pomocą\" wybierz Skiaform Markup\n4. Kliknij \"Zmień wszystko...\"",
-    "linuxInstructions": "Aby ustawić Skiaform Markup jako domyślną przeglądarkę PDF na Linux:\n\nUruchom w terminalu:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Aby ustawić Skiaform Markup jako domyślną przeglądarkę PDF na Linux:\n\nUruchom w terminalu:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Sprawdź Finder > Informacje",
     "notSet": "Nie ustawiono",
     "chosenInSystemSettings": "Wybrane w ustawieniach systemu",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Drukarka wirtualna",
-    "description": "„Open PDF Printer” to drukarka systemu Windows, która zamienia wydruk z dowolnego programu na plik PDF i zbiera go w oknie drukarki tej aplikacji.",
+    "description": "„Skiaform PDF Printer” to drukarka systemu Windows, która zamienia wydruk z dowolnego programu na plik PDF i zbiera go w oknie drukarki tej aplikacji.",
     "status": "Status:",
     "installButton": "Zainstaluj drukarkę wirtualną",
     "removeButton": "Usuń drukarkę wirtualną",

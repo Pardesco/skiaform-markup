@@ -234,7 +234,7 @@
     "windowsInstructions": "Đã mở Cài đặt Windows.\n\nĐể đặt Skiaform Markup làm mặc định:\n1. Cuộn xuống \"Chọn ứng dụng mặc định theo loại tệp\"\n2. Tìm .pdf\n3. Nhấp và chọn Skiaform Markup",
     "windowsFailed": "Không thể mở Cài đặt Windows.\n\nVui lòng mở thủ công Cài đặt > Ứng dụng > Ứng dụng Mặc định.",
     "macInstructions": "Để đặt Skiaform Markup làm trình xem PDF mặc định trên macOS:\n\n1. Nhấp chuột phải vào bất kỳ tệp PDF nào trong Finder\n2. Chọn \"Lấy Thông tin\"\n3. Trong \"Mở bằng\", chọn Skiaform Markup\n4. Nhấp \"Thay đổi Tất cả...\"",
-    "linuxInstructions": "Để đặt Skiaform Markup làm trình xem PDF mặc định trên Linux:\n\nChạy trong terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Để đặt Skiaform Markup làm trình xem PDF mặc định trên Linux:\n\nChạy trong terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Kiểm tra Finder > Lấy Thông tin",
     "notSet": "Chưa đặt",
     "chosenInSystemSettings": "Đã chọn trong cài đặt hệ thống",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Máy in Ảo",
-    "description": "\"Open PDF Printer\" là máy in Windows biến bản in từ bất kỳ chương trình nào thành PDF và thu thập vào cửa sổ máy in của ứng dụng này.",
+    "description": "\"Skiaform PDF Printer\" là máy in Windows biến bản in từ bất kỳ chương trình nào thành PDF và thu thập vào cửa sổ máy in của ứng dụng này.",
     "status": "Trạng thái:",
     "installButton": "Cài đặt Máy in Ảo",
     "removeButton": "Gỡ bỏ Máy in Ảo",

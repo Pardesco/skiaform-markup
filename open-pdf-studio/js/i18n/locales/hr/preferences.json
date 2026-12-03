@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows postavke su otvorene.\n\nZa postavljanje Skiaform Markup kao zadane aplikacije:\n1. Pomaknite se prema dolje do \"Odaberite zadane aplikacije po vrsti datoteke\"\n2. Pronađite .pdf\n3. Kliknite i odaberite Skiaform Markup",
     "windowsFailed": "Nije moguće otvoriti Windows postavke.\n\nMolimo ručno otvorite Postavke > Aplikacije > Zadane aplikacije.",
     "macInstructions": "Za postavljanje Skiaform Markup kao zadanog PDF preglednika na macOS:\n\n1. Desnom tipkom kliknite na bilo koji PDF u Finderu\n2. Odaberite \"Get Info\"\n3. Pod \"Open with\" odaberite Skiaform Markup\n4. Kliknite \"Change All...\"",
-    "linuxInstructions": "Za postavljanje Skiaform Markup kao zadanog PDF preglednika na Linuxu:\n\nPokrenite u terminalu:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "Za postavljanje Skiaform Markup kao zadanog PDF preglednika na Linuxu:\n\nPokrenite u terminalu:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Provjerite Finder > Get Info",
     "notSet": "Nije postavljeno",
     "chosenInSystemSettings": "Odabrano u postavkama sustava",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Virtualni pisač",
-    "description": "„Open PDF Printer“ je Windows pisač koji ispis iz bilo kojeg programa pretvara u PDF i prikuplja ga u prozoru pisača ove aplikacije.",
+    "description": "„Skiaform PDF Printer“ je Windows pisač koji ispis iz bilo kojeg programa pretvara u PDF i prikuplja ga u prozoru pisača ove aplikacije.",
     "status": "Status:",
     "installButton": "Instaliraj virtualni pisač",
     "removeButton": "Ukloni virtualni pisač",

@@ -147,7 +147,7 @@ fn handle_initialize() -> Value {
     json!({
         "protocolVersion": "2025-03-26",
         "serverInfo": {
-            "name": "open-pdf-studio",
+            "name": "skiaform-markup",
             "version": env!("CARGO_PKG_VERSION"),
         },
         "capabilities": {
@@ -3576,7 +3576,7 @@ async fn mcp_handler(
                 rpc_error(
                     id,
                     jsonrpc_error::INVALID_PARAMS,
-                    format!("tool '{gevraagd}' is not available in this Open PDF Studio configuration"),
+                    format!("tool '{gevraagd}' is not available in this Skiaform Markup configuration"),
                 )
             } else {
                 match handle_tools_call(&state, params).await {
@@ -4084,7 +4084,7 @@ mod tests {
     #[test]
     fn initialize_response_shape() {
         let v = handle_initialize();
-        assert_eq!(v["serverInfo"]["name"], "open-pdf-studio");
+        assert_eq!(v["serverInfo"]["name"], "skiaform-markup");
         assert_eq!(v["serverInfo"]["version"], env!("CARGO_PKG_VERSION"));
         assert_eq!(v["capabilities"]["tools"]["listChanged"], false);
         assert_eq!(v["protocolVersion"], "2025-03-26");

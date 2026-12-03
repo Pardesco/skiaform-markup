@@ -629,7 +629,7 @@ mod proef {
 
     /// De enige printer waarop een proef een opdracht mag starten, en alleen
     /// met een uitvoerbestand: de virtuele PDF-printer van de app.
-    const PROEF_PRINTER: &str = "Open PDF Studio";
+    const PROEF_PRINTER: &str = "Skiaform Markup";
     const PROEF_DRIVER: &str = "Microsoft Print To PDF";
 
     fn proefmap() -> PathBuf {
@@ -825,7 +825,7 @@ mod proef {
 
     /// De virtuele pdf-printers van de app: de huidige naam en die van oudere
     /// versies. Met de pdf-driver van Windows moeten A1 en A0 er exact uitkomen.
-    const PDF_PRINTERS: [&str; 2] = ["Open PDF Studio", "Open PDF Printer"];
+    const PDF_PRINTERS: [&str; 2] = ["Skiaform Markup", "Skiaform PDF Printer"];
 
     /// Uitvoer van de proef met grote en verlengde vellen. Alleen hierin mag
     /// `grote_en_verlengde_vellen_naar_pdf_bestand` schrijven.

@@ -234,7 +234,7 @@
     "windowsInstructions": "Windows-indstillinger åbnet.\n\nFor at angive Skiaform Markup som standard:\n1. Rul ned til \"Vælg standardapps efter filtype\"\n2. Find .pdf\n3. Klik og vælg Skiaform Markup",
     "windowsFailed": "Kunne ikke åbne Windows-indstillinger.\n\nÅbn venligst Indstillinger > Apps > Standardapps manuelt.",
     "macInstructions": "For at angive Skiaform Markup som standard PDF-fremviser på macOS:\n\n1. Højreklik på en vilkårlig PDF-fil i Finder\n2. Vælg \"Vis info\"\n3. Under \"Åbn med\" vælg Skiaform Markup\n4. Klik \"Skift alle...\"",
-    "linuxInstructions": "For at angive Skiaform Markup som standard PDF-fremviser på Linux:\n\nKør i terminal:\nxdg-mime default skiaform-markup.desktop application/pdf",
+    "linuxInstructions": "For at angive Skiaform Markup som standard PDF-fremviser på Linux:\n\nKør i terminal:\nxdg-mime default \"Skiaform Markup.desktop\" application/pdf",
     "checkFinder": "Tjek Finder > Vis info",
     "notSet": "Ikke angivet",
     "chosenInSystemSettings": "Valgt i systemindstillingerne",
@@ -256,7 +256,7 @@
   },
   "virtualPrinter": {
     "title": "Virtuel printer",
-    "description": "\"Open PDF Printer\" er en Windows-printer, der omdanner en udskrift fra et vilkårligt program til en PDF og samler den i printervinduet i denne app.",
+    "description": "\"Skiaform PDF Printer\" er en Windows-printer, der omdanner en udskrift fra et vilkårligt program til en PDF og samler den i printervinduet i denne app.",
     "status": "Status:",
     "installButton": "Installer virtuel printer",
     "removeButton": "Fjern virtuel printer",

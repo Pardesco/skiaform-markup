@@ -37,7 +37,7 @@ pub const AANTAL_BESTANDEN: usize = 5;
 
 /// Naam van het logbestand (de plug-in zet er `.log` achter). Vast gekozen:
 /// de productnaam, die de plug-in anders neemt, heeft spaties.
-pub const BESTANDSNAAM: &str = "open-pdf-studio";
+pub const BESTANDSNAAM: &str = "skiaform-markup";
 
 /// Modules waarvoor het gekozen niveau geldt: de app zelf.
 const EIGEN_MODULES: [&str; 2] = ["app_lib", "open_pdf_studio"];

@@ -387,7 +387,7 @@ pub fn stop_zonder_beeldscherm(args: &[String]) {
         }
         if !beeldscherm_beschikbaar(&Waarneming::van_systeem()) {
             eprintln!(
-                "open-pdf-studio: no display. Set WAYLAND_DISPLAY (for example under labwc) or DISPLAY, \
+                "skiaform-markup: no display. Set WAYLAND_DISPLAY (for example under labwc) or DISPLAY, \
                  or run under a headless compositor such as `WLR_BACKENDS=headless labwc`."
             );
             std::process::exit(2);
